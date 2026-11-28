@@ -143,6 +143,8 @@ const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
 let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], tab='home', expFilter='all';
+try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
+function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
 const root=$('#root');
 
@@ -222,11 +224,11 @@ async function joinCompany(code){
 
 function stopAll(){ unsubs.forEach(u=>{ try{u();}catch(e){} }); unsubs=[]; }
 async function openCompany(id){
-  stopAll(); cid=id;
+  stopAll(); cid=id; try{ localStorage.setItem('zb:cid:'+user.uid,id); }catch(e){}
   const cref=db.collection('companies').doc(cid);
   root.innerHTML=`<div class="login"><p class="muted">${t('loading')}</p></div>`;
   unsubs.push(cref.onSnapshot(s=>{ co=s.exists?{id:s.id,...s.data()}:null; render(); },()=>{}));
-  unsubs.push(cref.collection('members').onSnapshot(qs=>{ members=qs.docs.map(d=>({uid:d.id,...d.data()})); me=members.find(m=>m.uid===user.uid)||null; render(); startFunds(); },e=>{ console.error(e); }));
+  unsubs.push(cref.collection('members').onSnapshot(qs=>{ members=qs.docs.map(d=>({uid:d.id,...d.data()})); me=members.find(m=>m.uid===user.uid)||null; render(); startFunds(); },e=>{ console.error(e); try{ localStorage.removeItem('zb:cid:'+user.uid); }catch(x){} stopAll(); onboardView(); }));
 }
 let fundsUnsub=null, fundsMode='';
 function startFunds(){
@@ -265,7 +267,7 @@ function render(){
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='home'||tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">+</button>`:''}
   <nav>${[['home','🏠',t('tHome')],['exp','🧾',t('tExp')+(toApprove().length?' ('+toApprove().length+')':'')],['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
-  root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; render(); window.scrollTo(0,0); });
+  root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   bind();
 }
 function homeView(){
@@ -321,8 +323,8 @@ function bind(){
   const cs=$('#cSave'); if(cs) cs.onclick=async()=>{ const upd={name:$('#cN').value.trim()||co.name}; const f=$('#cL').files[0]; if(f) upd.logo=await shrink(f,160); try{ await db.collection('companies').doc(cid).update(upd); toast(t('coSaved')); }catch(e){ toast(t('noPerm')); } };
   const so=$('#so'); if(so) so.onclick=signOut;
   const fb=$('#fab'); if(fb) fb.onclick=expenseSheet;
-  const ga=$('#goAppr'); if(ga) ga.onclick=()=>{ tab='exp'; render(); };
-  root.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{ expFilter=b.dataset.ef; render(); });
+  const ga=$('#goAppr'); if(ga) ga.onclick=()=>setTab('exp');
+  root.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{ expFilter=b.dataset.ef; try{ sessionStorage.setItem('zb:ef',expFilter); }catch(e){} render(); });
   root.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>expDetail(b.dataset.exp));
   root.querySelectorAll('[data-appr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); decide(b.dataset.appr,'approved'); });
   root.querySelectorAll('[data-rej]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); rejectSheet(b.dataset.rej); });
@@ -431,16 +433,19 @@ function editSheet(uid){
     sh.querySelector('#eA').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({active:m.active===false}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
   });
 }
-async function signOut(){ stopAll(); try{ await auth.signOut(); }catch(e){} location.reload(); }
+async function signOut(){ stopAll(); try{ localStorage.removeItem('zb:cid:'+user.uid); sessionStorage.removeItem('zb:tab'); }catch(e){} try{ await auth.signOut(); }catch(e){} location.reload(); }
 
 async function boot(){
+  root.innerHTML=`<div class="login"><img src="${LOGO}" alt="" style="width:72px;height:72px"><p class="muted">${t('loading')}</p></div>`;
   for(let i=0;i<400&&!(window.firebase&&firebase.auth&&firebase.firestore);i++) await new Promise(r=>setTimeout(r,25));
   firebase.initializeApp(CFG); auth=firebase.auth(); db=firebase.firestore();
-  loginView();
+  try{ db.enablePersistence({synchronizeTabs:true}).catch(()=>{}); }catch(e){}
   auth.onAuthStateChanged(async u=>{
     user=u; if(!u){ stopAll(); loginView(); return; }
     root.innerHTML=`<div class="login"><p class="muted">${t('loading')}</p></div>`;
-    try{ const s=await db.collection('users').doc(u.uid).get(); const id=s.exists&&s.data().companyId;
+    try{ let cached=''; try{ cached=localStorage.getItem('zb:cid:'+u.uid)||''; }catch(e){}
+      if(cached){ openCompany(cached); return; }
+      const s=await db.collection('users').doc(u.uid).get(); const id=s.exists&&s.data().companyId;
       if(id){ const ms=await db.collection('companies').doc(id).collection('members').doc(u.uid).get(); if(ms.exists){ await openCompany(id); return; } }
       onboardView();
     }catch(e){ console.error(e); onboardView(); }
