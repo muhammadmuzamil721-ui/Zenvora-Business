@@ -8,6 +8,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="ms-zenvora-192.png">
 <link rel="icon" href="ms-zenvora-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F2F3F0;--card:#fff;--ink:#16202E;--muted:#667085;--line:#E3E5E0;--navy:#12203A;--gold:#C9A24A;--goldd:#9A7A2E;--green:#1E7651;--red:#B42318;--soft:#F7F7F4;--r:14px}
 @media (prefers-color-scheme:dark){:root{--bg:#0F1318;--card:#171C23;--ink:#ECEFF3;--muted:#98A2B3;--line:#2A313B;--soft:#1E242C;--navy:#0B1526}}
@@ -81,6 +83,51 @@ nav i{font-style:normal;font-size:1.25rem}
 .st-pending{background:#FFF4D6;color:#8A5A00}.st-approved{background:#E3F4EA;color:#11583B}.st-rejected{background:#FDE7E5;color:#B42318}
 .alert{background:#FFF4D6;color:#6B4600;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;border:none;width:100%;text-align:start}
 .rimg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0}
+
+/* ---------- redesign ---------- */
+:root{--bg:#F3F4F1;--card:#FFFFFF;--ink:#0F1B33;--muted:#5B6577;--line:#E1E4DE;--navy:#0F1B33;--navy2:#1B2B4D;--gold:#C9A24A;--goldl:#F3E7C7;--soft:#F6F7F4;--green:#1E7651;--red:#C0392B;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0C111B;--card:#141B28;--ink:#E8ECF3;--muted:#97A1B3;--line:#243045;--soft:#18212F;--navy:#0A1324;--navy2:#13213D;--goldl:#3A3020}}
+html,body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:6px 16px 120px}
+header{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 16px 10px;margin:0 -16px 6px}
+.clogo{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.cname{font-family:Sora,Manrope,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:-.01em}
+.ctag{font-size:.6rem;letter-spacing:.18em;color:var(--gold)}
+.bellb{width:44px;height:44px;border-color:var(--line);background:var(--card)}
+.wallet{position:relative;overflow:hidden;background:var(--navy);border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 28px -14px rgba(15,27,51,.55)}
+.wallet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
+.wallet::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(201,162,74,.10)}
+.wallet small{color:#AEB8CB;font-weight:600}
+.big{font-family:Sora,Manrope,sans-serif;font-size:2.15rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.trio{gap:8px;margin-top:14px}
+.trio div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px}
+.trio b{font-family:Sora,Manrope,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.qa button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:var(--ink);cursor:pointer}
+.qa button span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--goldl);color:var(--ink)}
+.qa svg{width:18px;height:18px}
+h3{font-family:Sora,Manrope,sans-serif;font-weight:600;font-size:.98rem;margin:22px 2px 8px;letter-spacing:-.005em}
+.card{border-radius:18px;padding:6px 14px}
+.card.wallet{padding:18px 18px 16px}
+.row{padding:12px 0}
+.av{border-radius:12px;background:var(--soft);font-family:Sora,Manrope,sans-serif;font-size:.85rem}
+.amt{font-family:Sora,Manrope,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{border-radius:12px;font-weight:700}
+.btn.pri{background:var(--navy);border-color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1404}
+.alert{background:var(--goldl);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;margin-top:10px}
+.fab{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 22px -8px rgba(201,162,74,.8)}
+.fab svg{width:26px;height:26px}
+nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(528px,calc(100% - 24px));border:1px solid var(--line);border-radius:22px;padding:6px;background:var(--card);box-shadow:0 12px 30px -12px rgba(15,27,51,.35);justify-content:space-between}
+nav button{flex:1;border-radius:16px;padding:7px 2px 6px;gap:3px;font-size:.68rem;font-weight:700;color:var(--muted);position:relative}
+nav button svg{width:22px;height:22px}
+nav button[aria-current="page"]{color:var(--ink);background:var(--goldl)}
+nav .nb{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:#D92D20;color:#fff;font-size:.62rem;display:grid;place-items:center;padding:0 4px}
+.sheet{border-radius:24px 24px 0 0}
+.sheet h2{font-family:Sora,Manrope,sans-serif;font-weight:700;letter-spacing:-.01em}
+.seg{border-radius:14px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.login h1{font-family:Sora,Manrope,sans-serif;letter-spacing:-.02em}
 </style>
 <script defer src="firebase-app-compat.js"></script>
 <script defer src="firebase-auth-compat.js"></script>
@@ -95,8 +142,18 @@ const LOGO="ms-zenvora-192.png";
 const ROLES=['finance','admin','hod','staff'];
 const NEXT={finance:'admin',admin:'hod',hod:'staff'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
+const IC={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
+ exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+ bills:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.6 3 2.4 3.5 5.2"/></svg>',
+ co:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
 const STR={
- en:{alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
+ en:{qaExp:'Expense',qaGive:'Give funds',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
   notifOn:'Turn on phone notifications',notifIsOn:'Phone notifications are on',notifDenied:'Notifications are blocked. Allow them in the browser / phone settings.',markRead:'Mark all as read',fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
   purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
   st_quotes:'Collecting quotes',st_po:'PO issued',st_received:'Received',st_paid:'Paid',st_cancelled:'Cancelled',cancelPR:'Cancel',noPR:'No purchase requests yet.',needQuotes:'Add at least one quotation',viewPO:'View PO',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / save PDF',
@@ -128,7 +185,7 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
+ ru:{qaExp:'Kharcha',qaGive:'Fund dein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
   notifOn:'Phone notifications on karein',notifIsOn:'Phone notifications on hain',notifDenied:'Notifications band hain. Browser / phone settings se Allow karein.',markRead:'Sab parh liye',fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
   purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
   st_quotes:'Quotes jama ho rahe',st_po:'PO jari',st_received:'Saaman mil gaya',st_paid:'Payment ho gayi',st_cancelled:'Cancel',cancelPR:'Cancel',noPR:'Abhi koi request nahi.',needQuotes:'Kam az kam ek quotation jorein',viewPO:'PO dekhein',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / PDF',
@@ -303,8 +360,8 @@ function render(){
   if(tab==='bills'&&!['finance','admin','hod'].includes(me.role)) tab='home';
   if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
-  ${(tab==='home'||tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">+</button>`:''}
-  <nav>${[['home','🏠',t('tHome')],['exp','🧾',t('tExp')+(toApprove().length?' ('+toApprove().length+')':'')],...(['finance','admin','hod'].includes(me.role)?[['bills','📅',t('tBills')+(billAlerts().length?' ('+billAlerts().length+')':'')]]:[]),['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
+  ${(tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
+  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['finance','admin','hod'].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
   checkNewAlerts();
@@ -313,8 +370,14 @@ function render(){
 function homeView(){
   const w=walletOf(user.uid); const team=teamOf(user.uid);
   const moves=funds.slice(0,15);
-  return `<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
+  return `<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept&&me.dept!==t('r_'+me.role)?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
    <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('given')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('spent')}</small><b>${fmt(w.sp)}</b></div><div><small>${t('pending')}</small><b>${fmt(w.pend)}</b></div></div></div>
+   <div class="qa">
+     <button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button>
+     ${me.role!=='staff'?`<button id="qaGive"><span>${IC.send}</span>${esc(t('qaGive'))}</button>`:`<button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}
+     ${['finance','admin','hod'].includes(me.role)?`<button id="qaBills"><span>${IC.bills}</span>${esc(t('tBills'))}</button>`:`<button id="qaTeam"><span>${IC.team}</span>${esc(t('tTeam'))}</button>`}
+     ${canManage()?`<button id="qaRep"><span>${IC.chart}</span>${esc(t('reports'))}</button>`:`<button id="qaCo"><span>${IC.co}</span>${esc(t('tCo'))}</button>`}
+   </div>
    ${toApprove().length?`<button class="alert" id="goAppr">⏳ ${esc(t('pendingN',toApprove().length))} ›</button>`:''}
    ${canManage()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
    ${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).length?`<h3>${t('myAdv')}</h3><div class="card">${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).map(a=>`<div class="row"><div class="mid"><b>${fmt(a.amt)}</b><small>${esc(a.date||'')}${a.ded?' · '+t('advDed')+' '+fmt(a.ded):''}</small></div><div class="amt">${esc(t('advLeft',fmt(advLeft(a))))}</div></div>`).join('')}</div>`:''}
@@ -380,6 +443,8 @@ function bind(){
   root.querySelectorAll('[data-appr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); decide(b.dataset.appr,'approved'); });
   root.querySelectorAll('[data-rej]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); rejectSheet(b.dataset.rej); });
   const gb=$('#goBills'); if(gb) gb.onclick=()=>setTab('bills');
+  const q=id=>$('#'+id); if(q('qaExp')) q('qaExp').onclick=expenseSheet; if(q('qaMine')) q('qaMine').onclick=()=>setTab('exp'); if(q('qaBills')) q('qaBills').onclick=()=>setTab('bills'); if(q('qaTeam')) q('qaTeam').onclick=()=>setTab('team'); if(q('qaRep')) q('qaRep').onclick=reportSheet; if(q('qaCo')) q('qaCo').onclick=()=>setTab('co');
+  if(q('qaGive')) q('qaGive').onclick=()=>{ const tm=teamOf(user.uid); if(tm.length===1) giveSheet(tm[0].uid); else { const el=document.querySelector('[data-give]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); else setTab('team'); } };
   const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
   root.querySelectorAll('[data-billedit]').forEach(b=>b.onclick=()=>billSheet(b.dataset.billedit));
   root.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>paySheet(b.dataset.pay));
