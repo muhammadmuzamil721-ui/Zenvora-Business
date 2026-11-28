@@ -58,6 +58,9 @@ nav i{font-style:normal;font-size:1.25rem}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 .sheet h2{font-size:1.1rem;margin:0 0 12px;padding-inline-end:44px}
 .sheet{position:relative}
+.bellb{position:relative;margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#D92D20;color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+.al-new{background:rgba(201,162,74,.12);border-radius:10px;padding-inline:8px;margin-inline:-8px}
 .sx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:1rem;cursor:pointer;z-index:2;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2430;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:30;max-width:90%}
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
@@ -93,7 +96,8 @@ const ROLES=['finance','admin','hod','staff'];
 const NEXT={finance:'admin',admin:'hod',hod:'staff'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
 const STR={
- en:{fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
+ en:{alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
+  notifOn:'Turn on phone notifications',notifIsOn:'Phone notifications are on',notifDenied:'Notifications are blocked. Allow them in the browser / phone settings.',markRead:'Mark all as read',fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
   purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
   st_quotes:'Collecting quotes',st_po:'PO issued',st_received:'Received',st_paid:'Paid',st_cancelled:'Cancelled',cancelPR:'Cancel',noPR:'No purchase requests yet.',needQuotes:'Add at least one quotation',viewPO:'View PO',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / save PDF',
   assets:'Assets',addAsset:'Add asset',aName:'Item',aNamePh:'Split AC 1.5 ton',aTag:'Tag',aLoc:'Location',aLocPh:'2nd floor, MD office',aTo:'Assigned to',aCost:'Cost (Rs)',aDate:'Purchase date',aWarr:'Warranty until',noAssets:'No assets yet.',warrSoon:'Warranty ending soon',editAsset:'Edit asset',nobody:'— nobody —',
@@ -124,7 +128,8 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
+ ru:{alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
+  notifOn:'Phone notifications on karein',notifIsOn:'Phone notifications on hain',notifDenied:'Notifications band hain. Browser / phone settings se Allow karein.',markRead:'Sab parh liye',fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
   purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
   st_quotes:'Quotes jama ho rahe',st_po:'PO jari',st_received:'Saaman mil gaya',st_paid:'Payment ho gayi',st_cancelled:'Cancel',cancelPR:'Cancel',noPR:'Abhi koi request nahi.',needQuotes:'Kam az kam ek quotation jorein',viewPO:'PO dekhein',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / PDF',
   assets:'Assets',addAsset:'Asset jorein',aName:'Cheez',aNamePh:'Split AC 1.5 ton',aTag:'Tag',aLoc:'Jagah',aLocPh:'Doosri manzil, MD office',aTo:'Kis ke paas',aCost:'Qeemat (Rs)',aDate:'Khareedne ki tareekh',aWarr:'Warranty kab tak',noAssets:'Abhi koi asset nahi.',warrSoon:'Warranty khatam hone wali',editAsset:'Asset badlein',nobody:'— koi nahi —',
@@ -269,7 +274,7 @@ function startFunds(){
   unsubs.push(C.collection('vendors').onSnapshot(qs=>{ vendors=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
   if(['finance','admin','hod'].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
   unsubs.push(C.collection('vehicles').onSnapshot(qs=>{ vehicles=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.reg).localeCompare(b.reg)); render(); },()=>{}));
-  if(['finance','admin','hod'].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); },()=>{})); }
+  if(['finance','admin','hod'].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); render(); },()=>{})); }
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
@@ -288,7 +293,8 @@ const canManage=()=>me&&(me.role==='finance'||me.role==='admin');
 
 function header(){
   const logo=co&&co.logo?`<img class="clogo" src="${esc(co.logo)}" alt="">`:`<div class="clogo">${esc(initials(co&&co.name))}</div>`;
-  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div></header>`;
+  const n=alertCount();
+  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div><button class="bellb" id="bell" aria-label="${esc(t('alerts'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bdg">${n>99?'99+':n}</span>`:''}</button></header>`;
 }
 function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
 function render(){
@@ -300,6 +306,8 @@ function render(){
   ${(tab==='home'||tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">+</button>`:''}
   <nav>${[['home','🏠',t('tHome')],['exp','🧾',t('tExp')+(toApprove().length?' ('+toApprove().length+')':'')],...(['finance','admin','hod'].includes(me.role)?[['bills','📅',t('tBills')+(billAlerts().length?' ('+billAlerts().length+')':'')]]:[]),['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
+  checkNewAlerts();
   bind();
 }
 function homeView(){
@@ -511,6 +519,51 @@ function editSheet(uid){
   });
 }
 const limitOf=r=>co&&co.limits&&+co.limits[r]||0;
+const seenKey=()=>'zb:seen:'+(user?user.uid:'');
+const getSeen=()=>{ try{ return +localStorage.getItem(seenKey())||0; }catch(e){ return 0; } };
+function alertItems(){
+  const seen=getSeen(); const out=[];
+  toApprove().forEach(x=>out.push({ic:'⏳',text:t('alApprove',nameOf(x.by),fmt(x.amt)),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.ts||0,keep:true,go:()=>{ setTab('exp'); expDetail(x.id); }}));
+  exps.filter(x=>x.by===user.uid&&x.status!=='pending'&&x.decidedBy&&x.decidedBy!==user.uid).forEach(x=>out.push({ic:x.status==='approved'?'✅':'❌',text:x.status==='approved'?t('alMineOk',fmt(x.amt),nameOf(x.decidedBy)):t('alMineNo',fmt(x.amt),nameOf(x.decidedBy),x.reason),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.decidedAt||0,go:()=>{ setTab('exp'); expDetail(x.id); }}));
+  funds.filter(f=>f.to===user.uid&&f.from!==user.uid).forEach(f=>out.push({ic:'💰',text:t('alFund',nameOf(f.from),fmt(f.amt)),sub:(f.note||'')+(f.date?' · '+f.date:''),ts:f.ts||0,go:()=>setTab('home')}));
+  if(canManage()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
+    assets.filter(a=>a.warranty&&daysBetween(today(),a.warranty)<=30&&daysBetween(today(),a.warranty)>=0).forEach(a=>out.push({ic:'⚠️',text:t('alWarr',a.tag+' · '+a.name),sub:a.warranty,ts:0,keep:true,go:()=>assetSheet()})); }
+  out.forEach(x=>{ x.isNew=x.keep||x.ts>seen; });
+  return out.sort((a,b)=>(b.keep-a.keep)||(b.ts-a.ts)).slice(0,60);
+}
+const alertCount=()=>{ try{ return alertItems().filter(x=>x.isNew).length; }catch(e){ return 0; } };
+function bellSheet(){
+  const items=alertItems();
+  const perm=('Notification' in window)?Notification.permission:'na';
+  openSheet(`<h2>🔔 ${t('alerts')}</h2>
+   ${perm==='default'?`<button class="btn gold full" id="nOn" style="margin-bottom:10px">🔔 ${t('notifOn')}</button>`:perm==='denied'?`<p class="muted" style="font-size:.85rem">${t('notifDenied')}</p>`:''}
+   <div class="card">${items.length?items.map((x,i)=>`<div class="row ${x.isNew?'al-new':''}" data-al="${i}" style="cursor:pointer"><div class="av">${x.ic}</div><div class="mid"><b style="white-space:normal">${esc(x.text)}</b><small>${esc(x.sub||'')}</small></div><span class="muted">›</span></div>`).join(''):`<div class="empty">${t('noAlerts')}</div>`}</div>`,(sh,close)=>{
+    sh.querySelectorAll('[data-al]').forEach(r=>r.onclick=()=>{ const it=items[+r.dataset.al]; close(); setTimeout(()=>it.go&&it.go(),60); });
+    const n=sh.querySelector('#nOn'); if(n) n.onclick=async()=>{ try{ const p=await Notification.requestPermission(); toast(p==='granted'?t('notifIsOn'):t('notifDenied')); if(p==='granted') n.remove(); }catch(e){} };
+  });
+  try{ localStorage.setItem(seenKey(),String(Date.now())); }catch(e){}
+  setTimeout(render,50);
+}
+/* live alerts: sound + phone notification for new things while the app is open */
+let alertReady=false, knownAlerts=new Set();
+function chime(){ try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); const C=window.AudioContext||window.webkitAudioContext; if(!C) return; const ac=chime.ac||(chime.ac=new C()); if(ac.state==='suspended') ac.resume(); [[880,0],[1320,.16]].forEach(([f,d])=>{ const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=f; g.gain.setValueAtTime(0.0001,ac.currentTime+d); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+d+0.28); o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+d); o.stop(ac.currentTime+d+0.3); }); }catch(e){} }
+document.addEventListener('pointerdown',()=>{ try{ const C=window.AudioContext||window.webkitAudioContext; if(C&&!chime.ac) chime.ac=new C(); }catch(e){} },{once:true,capture:true});
+async function phoneNotify(title,body){
+  try{ if(!('Notification' in window)||Notification.permission!=='granted') return;
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    const opt={body,icon:'ms-zenvora-192.png',badge:'ms-zenvora-192.png',tag:'zb-'+Date.now(),renotify:true,vibrate:[200,100,200]};
+    if(reg&&reg.showNotification) await reg.showNotification(title,opt); else new Notification(title,opt);
+  }catch(e){}
+}
+function checkNewAlerts(){
+  if(!me) return; const items=alertItems().filter(x=>x.ts);
+  const keys=items.map(x=>x.ic+'|'+x.text+'|'+x.ts);
+  if(!alertReady){ keys.forEach(k=>knownAlerts.add(k)); return; }
+  const fresh=items.filter((x,i)=>!knownAlerts.has(keys[i])&&x.ts>Date.now()-10*60000);
+  keys.forEach(k=>knownAlerts.add(k));
+  if(fresh.length){ chime(); fresh.slice(0,3).forEach(x=>phoneNotify((co&&co.name)||'MS ZENVORA Business',x.text)); }
+}
+setTimeout(()=>{ alertReady=true; },4000);
 function vehStats(v,month){
   const all=exps.filter(x=>x.vehicle===v.id&&x.status!=='rejected');
   const fuel=all.filter(x=>x.cat==='fuel'&&x.odo>0).sort((a,b)=>a.odo-b.odo);
@@ -731,6 +784,7 @@ async function exportExcel(month,d){
 async function signOut(){ stopAll(); try{ localStorage.removeItem('zb:cid:'+user.uid); sessionStorage.removeItem('zb:tab'); }catch(e){} try{ await auth.signOut(); }catch(e){} location.reload(); }
 
 async function boot(){
+  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
   root.innerHTML=`<div class="login"><img src="${LOGO}" alt="" style="width:72px;height:72px"><p class="muted">${t('loading')}</p></div>`;
   for(let i=0;i<400&&!(window.firebase&&firebase.auth&&firebase.firestore);i++) await new Promise(r=>setTimeout(r,25));
   firebase.initializeApp(CFG); auth=firebase.auth(); db=firebase.firestore();
