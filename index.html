@@ -38,7 +38,7 @@ h3{font-size:1rem;margin:18px 2px 8px}
 .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mid small{color:var(--muted)}
 .pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
-.r-finance{background:#E8EEF9;color:#1D3A7A}.r-admin{background:#F6EFDD;color:#7A5A12}.r-hod{background:#E6F4EE;color:#11583B}.r-staff{background:#EFEFF2;color:#454A57}
+.r-hr{background:#F1E8FB;color:#5B2A86}.r-finance{background:#E8EEF9;color:#1D3A7A}.r-admin{background:#F6EFDD;color:#7A5A12}.r-hod{background:#E6F4EE;color:#11583B}.r-staff{background:#EFEFF2;color:#454A57}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
 .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.gold{background:var(--gold);color:#1b1404;border-color:var(--gold)}
@@ -60,6 +60,12 @@ nav i{font-style:normal;font-size:1.25rem}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 .sheet h2{font-size:1.1rem;margin:0 0 12px;padding-inline-end:44px}
 .sheet{position:relative}
+header>div{min-width:0;flex:1}
+header .cname,header .ctag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mswitch{flex:none;margin-inline-start:auto;display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.mswitch button{border:none;background:none;padding:6px 10px;border-radius:9px;font-weight:700;font-size:.78rem;color:var(--muted);cursor:pointer}
+.mswitch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mswitch+.bellb{margin-inline-start:8px}
 .bellb{position:relative;margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
 .bdg{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#D92D20;color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
 .al-new{background:rgba(201,162,74,.12);border-radius:10px;padding-inline:8px;margin-inline:-8px}
@@ -139,7 +145,9 @@ nav .nb{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17p
 (function(){
 const CFG={apiKey:"AIzaSyDC2X3UTG_DifAkuSIbybg5FcHIWYrN5xQ",authDomain:"zenvora-business.firebaseapp.com",projectId:"zenvora-business",storageBucket:"zenvora-business.firebasestorage.app",messagingSenderId:"670625202834",appId:"1:670625202834:web:968a3adf3764b7d9765c4b"};
 const LOGO="ms-zenvora-192.png";
-const ROLES=['finance','admin','hod','staff'];
+let APP='biz';
+const BIZ_URL='https://muhammadmuzamil721-ui.github.io/Zenvora-Business/', HR_URL='https://muhammadmuzamil721-ui.github.io/Zenvora-HR/';
+const ROLES=['finance','admin','hr','hod','staff'];
 const NEXT={finance:'admin',admin:'hod',hod:'staff'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
 const IC={
@@ -153,7 +161,7 @@ const IC={
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
 const STR={
- en:{tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Attendance',segLeave:'Leave',segRoster:'Roster',segPay:'Salary',segMe:'My HR',
+ en:{r_hr:'HR Manager',modeFin:'Finance',modeHR:'HR',inviteHR:'Invite an HR Manager',hrTag:'MS ZENVORA HR',hrHome:'HR home',headcount:'Employees',todayAtt:'Today’s attendance',notMarked:'Not marked yet',markNow:'Mark attendance',pendLeaves:n=>`${n} leave requests waiting`,docsDue:'Documents expiring',openBiz:'Open MS ZENVORA Business',openHR:'Open MS ZENVORA HR',needCo:'Create your company in MS ZENVORA Business first, or join with a code.',tHrEmp:'Staff',tHrAtt:'Attendance',tHrLeave:'Leave',tHrPay:'Salary',tHrMe:'My HR',segAttDay:'Daily',tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Attendance',segLeave:'Leave',segRoster:'Roster',segPay:'Salary',segMe:'My HR',
   addEmp:'Add employee',editEmp:'Edit employee',eName:'Full name',eDesig:'Designation',eDesigPh:'Security guard, Driver',eJoin:'Joining date',ePhone:'Phone',eCnic:'CNIC',eEmerg:'Emergency contact',eBasic:'Basic salary (Rs)',
   eAllow:'Allowances (Rs / month)',alPetrol:'Petrol',alMobile:'Mobile',alFood:'Food',alOther:'Other',eShift:'Usual shift',eOff:'Weekly off',eQuota:'Leave days per year',eLink:'App user (optional)',eDocs:'Documents',docType:'Document',docNo:'Number',docExp:'Expires on',addDoc:'Add document',
   eActive:'Working',eLeft:'Left',noEmp:'No employees yet. Add guards, drivers and office staff, even if they don’t use the app.',empSaved:'Employee saved',
@@ -194,7 +202,7 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Haziri',segLeave:'Chutti',segRoster:'Roster',segPay:'Salary',segMe:'Mera HR',
+ ru:{r_hr:'HR Manager',modeFin:'Finance',modeHR:'HR',inviteHR:'HR Manager bulayein',hrTag:'MS ZENVORA HR',hrHome:'HR home',headcount:'Employees',todayAtt:'Aaj ki haziri',notMarked:'Abhi nahi lagi',markNow:'Haziri lagayein',pendLeaves:n=>`${n} chutti ki darkhwastein intezar mein`,docsDue:'Documents khatam hone wale',openBiz:'MS ZENVORA Business kholein',openHR:'MS ZENVORA HR kholein',needCo:'Pehle MS ZENVORA Business mein company banayein, ya code se shamil hon.',tHrEmp:'Staff',tHrAtt:'Haziri',tHrLeave:'Chutti',tHrPay:'Salary',tHrMe:'Mera HR',segAttDay:'Rozana',tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Haziri',segLeave:'Chutti',segRoster:'Roster',segPay:'Salary',segMe:'Mera HR',
   addEmp:'Employee jorein',editEmp:'Employee badlein',eName:'Poora naam',eDesig:'Ohda',eDesigPh:'Security guard, Driver',eJoin:'Joining ki tareekh',ePhone:'Phone',eCnic:'CNIC',eEmerg:'Emergency contact',eBasic:'Basic salary (Rs)',
   eAllow:'Allowances (Rs / mahina)',alPetrol:'Petrol',alMobile:'Mobile',alFood:'Khana',alOther:'Doosra',eShift:'Aam shift',eOff:'Hafte ki chutti',eQuota:'Saal ki chuttiyan',eLink:'App user (ikhtiyari)',eDocs:'Documents',docType:'Document',docNo:'Number',docExp:'Khatam hone ki tareekh',addDoc:'Document jorein',
   eActive:'Kaam par',eLeft:'Chhor gaya',noEmp:'Abhi koi employee nahi. Guards, drivers aur office staff jorein, chahe woh app istemal na karte hon.',empSaved:'Employee save ho gaya',
@@ -248,8 +256,8 @@ function toast(m){ const d=document.createElement('div'); d.className='toast'; d
 
 let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], emps=[], leaves=[], myLeaves=[], hrSeg='', tab='home', expFilter='all';
 try{ hrSeg=sessionStorage.getItem('zb:hr')||''; }catch(e){}
-try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
-function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
+try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab:biz'); if(['home','exp','bills','team','co','emp','att','leave','pay'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
+function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab:'+APP,k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
 const root=$('#root');
 
@@ -297,7 +305,7 @@ function onboardView(mode){
   <h2 style="margin:8px 2px 2px">${t('welcome')}, ${esc(nm)}</h2><p class="muted" style="margin:0 2px 14px">${t('setupQ')}</p>
   <button class="card" id="oc" style="width:100%;text-align:start;cursor:pointer"><b>🏢 ${t('createCo')}</b><br><small class="muted">${t('createCoSub')}</small></button>
   <button class="card" id="oj" style="width:100%;text-align:start;cursor:pointer"><b>🔑 ${t('joinCo')}</b><br><small class="muted">${t('joinCoSub')}</small></button></div>`;
-  $('#oc').onclick=()=>onboardView('create'); $('#oj').onclick=()=>onboardView('join'); $('#so').onclick=signOut;
+  if($('#oc')) $('#oc').onclick=()=>onboardView('create'); $('#oj').onclick=()=>onboardView('join'); $('#so').onclick=signOut;
 }
 async function shrink(file,S){
   const url=URL.createObjectURL(file);
@@ -352,13 +360,13 @@ function startFunds(){
   unsubs.push(C.collection('vehicles').onSnapshot(qs=>{ vehicles=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.reg).localeCompare(b.reg)); render(); },()=>{}));
   if(['finance','admin','hod'].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); render(); },()=>{})); }
   const ec=C.collection('employees');
-  const eqry=canManage()?ec:me.role==='hod'?ec.where('dept','==',me.dept||'—'):ec.where('memberUid','==',user.uid);
+  const eqry=hrManage()?ec:me.role==='hod'?ec.where('dept','==',me.dept||'—'):ec.where('memberUid','==',user.uid);
   unsubs.push(eqry.onSnapshot(qs=>{ emps=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
   if(me.role==='hod'){ unsubs.push(ec.where('memberUid','==',user.uid).onSnapshot(qs=>{ qs.docs.forEach(d=>{ if(!emps.some(e=>e.id===d.id)) emps.push({id:d.id,...d.data()}); }); render(); },()=>{})); }
   const lc=C.collection('leaves');
-  unsubs.push((canManage()?lc:lc.where('approver','==',user.uid)).onSnapshot(qs=>{ leaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
+  unsubs.push((hrManage()?lc:lc.where('approver','==',user.uid)).onSnapshot(qs=>{ leaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(lc.where('by','==',user.uid).onSnapshot(qs=>{ myLeaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
-  const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
+  const aq=(canManage()||(me&&me.role==='hr'))?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
   if(['finance','admin','hod'].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
@@ -370,28 +378,69 @@ function ancestors(u){ const out=[]; let m=byUid(u), guard=0; while(m&&m.parent&
 function walletOf(u){ let rec=0,giv=0,sp=0,pend=0; funds.forEach(f=>{ if(f.to===u) rec+=+f.amt||0; if(f.from===u) giv+=+f.amt||0; }); exps.forEach(x=>{ if(x.by!==u) return; if(x.status==='approved') sp+=+x.amt||0; else if(x.status==='pending') pend+=+x.amt||0; }); return {rec,giv,sp,pend,bal:rec-giv-sp-pend}; }
 const toApprove=()=>exps.filter(x=>x.status==='pending'&&x.approver===user.uid);
 const catName=k=>(t('cats')||{})[k]||k;
-const teamOf=u=>members.filter(m=>m.parent===u&&m.active!==false);
+const teamOf=u=>members.filter(m=>m.parent===u&&m.active!==false&&m.role!=='hr');
 function descendants(u){ const out=[]; const walk=x=>teamOf(x).forEach(m=>{ out.push(m); walk(m.uid); }); walk(u); return out; }
 const canManage=()=>me&&(me.role==='finance'||me.role==='admin');
 
 function header(){
   const logo=co&&co.logo?`<img class="clogo" src="${esc(co.logo)}" alt="">`:`<div class="clogo">${esc(initials(co&&co.name))}</div>`;
   const n=alertCount();
-  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div><button class="bellb" id="bell" aria-label="${esc(t('alerts'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bdg">${n>99?'99+':n}</span>`:''}</button></header>`;
+  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div>${modes().length>1?`<div class="mswitch">${modes().map(m=>`<button data-mode="${m}" aria-pressed="${APP===m}">${m==='hr'?t('modeHR'):t('modeFin')}</button>`).join('')}</div>`:''}<button class="bellb" id="bell" aria-label="${esc(t('alerts'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bdg">${n>99?'99+':n}</span>`:''}</button></header>`;
 }
 function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
 function render(){
   if(!co||!me){ return; }
+  pickMode();
+  if(APP==='hr') return renderHR();
   let body='';
   if(tab==='bills'&&!['finance','admin','hod'].includes(me.role)) tab='home';
   if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['finance','admin','hod'].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tHR'),leavesToApprove().length],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['finance','admin','hod'].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
+  root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   checkNewAlerts();
   bind();
+}
+function renderHR(){
+  const hr=isHR();
+  const tabs=hr?[['home',t('tHome')],['emp',t('tHrEmp')],['att',t('tHrAtt')],['leave',t('tHrLeave'),leavesToApprove().length],...(hrManage()?[['pay',t('tHrPay')]]:[]),['co',t('tCo')]]:[['home',t('tHrMe')],['co',t('tCo')]];
+  if(!tabs.some(x=>x[0]===tab)) tab='home';
+  const icon={home:IC.home,emp:IC.team,att:IC.bills,leave:IC.exp,pay:IC.chart,co:IC.co};
+  let body='';
+  if(!hr||tab==='home') body=hr?hrHomeView():meHRView();
+  if(hr&&tab==='emp') body=empListView();
+  if(hr&&tab==='att') body=`<div class="seg" style="margin-top:6px">${[['att',t('segAttDay')],['roster',t('segRoster')]].map(([k,l])=>`<button data-hr="${k}" aria-pressed="${(hrSeg==='roster'?'roster':'att')===k}">${l}</button>`).join('')}</div>${hrSeg==='roster'?'<div id="rsBox"></div>':'<div id="attBox"></div>'}`;
+  if(hr&&tab==='leave') body=leaveView();
+  if(hr&&tab==='pay') body='<div id="payBox"></div>';
+  if(tab==='co') body=hrCoView();
+  root.innerHTML=`<div class="wrap">${header()}${body}</div>
+  <nav>${tabs.map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
+  root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  checkNewAlerts(); bind();
+  root.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{ const k=b.dataset.hq; if(k==='emp+') empSheet(); else if(k==='lv') leaveSheet(); else setTab(k); });
+}
+function hrHomeView(){
+  const act=emps.filter(e=>e.active!==false); const docs=act.flatMap(e=>docAlerts(e)); const pl=leavesToApprove().length;
+  return `<div class="card wallet"><small>${t('headcount')}${me.role==='hod'&&me.dept?' · '+esc(me.dept):''}</small><div class="big">${act.length}</div>
+    <div class="trio">${(Array.isArray(co.depts)?co.depts:[]).filter(d=>act.some(e=>e.dept===d)).slice(0,4).map(d=>`<div><small>${esc(d)}</small><b>${act.filter(e=>e.dept===d).length}</b></div>`).join('')}</div></div>
+   <div class="qa">
+     <button data-hq="att"><span>${IC.bills}</span>${esc(t('tHrAtt'))}</button>
+     <button data-hq="lv"><span>${IC.exp}</span>${esc(t('tHrLeave'))}</button>
+     ${hrManage()?`<button data-hq="emp+"><span>${IC.plus}</span>${esc(t('tHrEmp'))}</button><button data-hq="pay"><span>${IC.chart}</span>${esc(t('tHrPay'))}</button>`:`<button data-hq="emp"><span>${IC.team}</span>${esc(t('tHrEmp'))}</button><button data-hq="co"><span>${IC.co}</span>${esc(t('tCo'))}</button>`}
+   </div>
+   ${pl?`<button class="alert" data-hq="leave">🏖 ${esc(t('pendLeaves',pl))} ›</button>`:''}
+   ${docs.length?`<h3>${t('docsDue')}</h3><div class="card">${docs.sort((a,b)=>a.n-b.n).slice(0,8).map(d=>`<div class="row"><div class="av">🪪</div><div class="mid"><b style="white-space:normal">${esc(d.text)}</b></div></div>`).join('')}</div>`:''}
+   ${myEmp()?meHRView():''}`;
+}
+function hrCoView(){
+  return `<h3>${t('lang')}</h3><div class="card"><div class="seg" style="margin:8px 0">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
+   <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>
+`;
 }
 function homeView(){
   const w=walletOf(user.uid); const team=teamOf(user.uid);
@@ -432,7 +481,11 @@ function billsView(){
    <h3>${t('monthly')}</h3><div class="card">${list.filter(x=>x.b.kind!=='renewal').map(row).join('')||`<div class="empty">${t('noBills')}</div>`}</div>
    <h3>${t('renewal')}</h3><div class="card">${list.filter(x=>x.b.kind==='renewal').map(row).join('')||`<div class="empty">—</div>`}</div>`;
 }
-const isHR=()=>me&&['finance','admin','hod'].includes(me.role);
+const isHR=()=>me&&['finance','admin','hr','hod'].includes(me.role);
+const hrManage=()=>me&&['finance','admin','hr'].includes(me.role);
+const modes=()=>me&&me.role==='hr'?['hr']:['biz','hr'];
+function pickMode(){ if(!me) return; let m=''; try{ m=localStorage.getItem('zb:mode:'+user.uid)||''; }catch(e){} const av=modes(); APP=av.includes(m)?m:av[0]; }
+function setMode(m){ APP=m; try{ localStorage.setItem('zb:mode:'+user.uid,m); }catch(e){} tab='home'; try{ sessionStorage.setItem('zb:tab:'+APP,'home'); history.replaceState(null,'','#home'); }catch(e){} render(); window.scrollTo(0,0); }
 const myEmp=()=>emps.find(e=>e.memberUid===user.uid);
 const leavesToApprove=()=>leaves.filter(l=>l.status==='pending'&&l.approver===user.uid);
 const SH={M:'shM',E:'shE',N:'shN',O:'shO'};
@@ -447,15 +500,15 @@ function hrView(){
 }
 function empListView(){
   const list=emps.slice().sort((a,b)=>(a.active===false)-(b.active===false)||String(a.dept).localeCompare(b.dept)||String(a.name).localeCompare(b.name));
-  return `${canManage()?`<button class="btn pri full" id="empNew" style="margin:6px 0 12px">➕ ${t('addEmp')}</button>`:''}
-   <div class="card">${list.length?list.map(e=>{ const da=docAlerts(e); return `<div class="row" ${canManage()?`data-emp="${esc(e.id)}" style="cursor:pointer"`:''}><div class="av" style="${e.active===false?'opacity:.4':''}">${esc(initials(e.name))}</div><div class="mid"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}${e.dept?' · '+esc(e.dept):''}${e.memberUid?' · 📱':''}${da.length?' · ⚠️ '+esc(da[0].text):''}</small></div>${e.basic&&canManage()?`<div class="amt">${fmt(e.basic)}</div>`:''}</div>`; }).join(''):`<div class="empty">${t('noEmp')}</div>`}</div>`;
+  return `${hrManage()?`<button class="btn pri full" id="empNew" style="margin:6px 0 12px">➕ ${t('addEmp')}</button>`:''}
+   <div class="card">${list.length?list.map(e=>{ const da=docAlerts(e); return `<div class="row" ${hrManage()?`data-emp="${esc(e.id)}" style="cursor:pointer"`:''}><div class="av" style="${e.active===false?'opacity:.4':''}">${esc(initials(e.name))}</div><div class="mid"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}${e.dept?' · '+esc(e.dept):''}${e.memberUid?' · 📱':''}${da.length?' · ⚠️ '+esc(da[0].text):''}</small></div>${e.basic&&hrManage()?`<div class="amt">${fmt(e.basic)}</div>`:''}</div>`; }).join(''):`<div class="empty">${t('noEmp')}</div>`}</div>`;
 }
 function docAlerts(e){ const out=[]; (e.docs||[]).forEach(d=>{ if(!d.expiry) return; const n=daysBetween(today(),d.expiry); if(n<0) out.push({text:t('docExpired',e.name,d.type),n}); else if(n<=30) out.push({text:t('docAlert',e.name,d.type),n}); }); return out; }
 function leaveDays(a,b){ return Math.max(1,daysBetween(a,b)+1); }
 function leaveUsed(eid){ const y=today().slice(0,4); return leaves.concat(myLeaves).filter((l,i,arr)=>arr.findIndex(x=>x.id===l.id)===i&&l.eid===eid&&l.status==='approved'&&String(l.from).startsWith(y)&&l.type!=='unpaid').reduce((s,l)=>s+(+l.days||0),0); }
 function leaveRow(l,act){ const e=emps.find(x=>x.id===l.eid); return `<div class="row"><div class="mid"><b>${esc(e?e.name:(l.byName||nameOf(l.by)))} · ${esc(t('lvDays',l.days))}</b><small>${esc(l.from)} → ${esc(l.to)} · ${esc(t('lv'+l.type[0].toUpperCase()+l.type.slice(1)))}${l.reason?' · '+esc(l.reason):''}</small></div><span class="st st-${l.status}">${t(l.status)}</span>${act&&l.status==='pending'?`<button class="btn sm" data-lvno="${esc(l.id)}">✕</button><button class="btn sm gold" data-lvok="${esc(l.id)}">✓</button>`:''}</div>`; }
 function leaveView(){
-  const appr=leavesToApprove(); const all=canManage()?leaves:leaves.filter(l=>l.approver===user.uid||l.dept===me.dept);
+  const appr=leavesToApprove(); const all=hrManage()?leaves:leaves.filter(l=>l.approver===user.uid||l.dept===me.dept);
   return `<button class="btn pri full" id="lvNew" style="margin:6px 0 12px">➕ ${t('lvReq')}</button>
    ${appr.length?`<h3>${t('lvToApprove')}</h3><div class="card">${appr.map(l=>leaveRow(l,true)).join('')}</div>`:''}
    <h3>${t('segLeave')}</h3><div class="card">${all.filter(l=>!appr.includes(l)).slice(0,40).map(l=>leaveRow(l,false)).join('')||`<div class="empty">${t('lvNone')}</div>`}</div>`;
@@ -469,12 +522,12 @@ function meHRView(){
    <h3>${t('paySlips')}</h3><div class="card" id="mySlips"><div class="empty">${t('loading')}</div></div>`;
 }
 function peopleView(){ return teamPeople(); }
-function teamView(){ return hrView(); }
+function teamView(){ return teamPeople(); }
 function teamPeople(){
   const nextRole=NEXT[me.role];
   const list=me.role==='finance'||me.role==='admin'?members.slice():[me,...descendants(me.uid)];
   list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
-  return `${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}
+  return `${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:8px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}${canManage()?`<button class="btn full" id="invHR" style="margin-bottom:12px">👥 ${t('inviteHR')}</button>`:''}
    ${codes.length?`<h3>${t('myCodes')}</h3><div class="card">${codes.map(c=>`<div class="row"><div class="mid"><b class="code" style="font-size:1.05rem">${esc(c.code)}</b><small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''}</small></div><button class="btn sm" data-sharecode="${esc(c.code)}">${t('share')}</button><button class="btn sm" data-delcode="${esc(c.code)}">✕</button></div>`).join('')}</div>`:''}
    <h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${canManage()&&m.uid!==user.uid?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}<div class="amt" style="min-width:74px">${fmt(w.bal)}</div></div>`; }).join('')}</div>`;
 }
@@ -490,7 +543,8 @@ function coView(){
 }
 function bind(){
   root.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>giveSheet(b.dataset.give));
-  const inv=$('#inv'); if(inv) inv.onclick=inviteSheet;
+  const inv=$('#inv'); if(inv) inv.onclick=()=>inviteSheet();
+  const ih=$('#invHR'); if(ih) ih.onclick=()=>inviteSheet('hr');
   const ac=$('#addCo'); if(ac) ac.onclick=()=>giveSheet(user.uid,true);
   root.querySelectorAll('[data-sharecode]').forEach(b=>b.onclick=()=>shareCode(b.dataset.sharecode));
   root.querySelectorAll('[data-delcode]').forEach(b=>b.onclick=async()=>{ try{ await db.collection('invites').doc(b.dataset.delcode).delete(); }catch(e){ toast(t('err')); } });
@@ -621,11 +675,11 @@ function giveSheet(to,fromCo){
       catch(e){ console.error(e); toast(t('err')); } };
   });
 }
-function inviteSheet(){
-  const role=NEXT[me.role]; if(!role) return;
+function inviteSheet(asRole){
+  const role=asRole||NEXT[me.role]; if(!role) return;
   const depts=Array.isArray(co.depts)?co.depts:[];
   const fixedDept=me.role==='hod'?me.dept:'';
-  let dept=fixedDept||(role==='admin'?'Admin':depts[0]||'');
+  let dept=fixedDept||(role==='admin'?'Admin':role==='hr'?(depts.includes('HR')?'HR':'Admin'):depts[0]||'');
   openSheet(`<h2>${esc(t('inviteAs',t('r_'+role)))}</h2>
    ${fixedDept?`<p class="muted">${t('dept')}: <b>${esc(fixedDept)}</b></p>`:`<div class="field"><label>${t('dept')}</label><div class="chips" id="dc">${depts.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join('')}</div></div>`}
    <button class="btn pri full" id="mk">${t('makeCode')}</button><div id="out"></div>`,(sh,close)=>{
@@ -662,9 +716,11 @@ function alertItems(){
   toApprove().forEach(x=>out.push({ic:'⏳',text:t('alApprove',nameOf(x.by),fmt(x.amt)),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.ts||0,keep:true,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   exps.filter(x=>x.by===user.uid&&x.status!=='pending'&&x.decidedBy&&x.decidedBy!==user.uid).forEach(x=>out.push({ic:x.status==='approved'?'✅':'❌',text:x.status==='approved'?t('alMineOk',fmt(x.amt),nameOf(x.decidedBy)):t('alMineNo',fmt(x.amt),nameOf(x.decidedBy),x.reason),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.decidedAt||0,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   funds.filter(f=>f.to===user.uid&&f.from!==user.uid).forEach(f=>out.push({ic:'💰',text:t('alFund',nameOf(f.from),fmt(f.amt)),sub:(f.note||'')+(f.date?' · '+f.date:''),ts:f.ts||0,go:()=>setTab('home')}));
-  leavesToApprove().forEach(l=>{ const e=emps.find(x=>x.id===l.eid); out.push({ic:'🏖',text:(e?e.name:l.byName)+' · '+t('lvDays',l.days),sub:l.from+' → '+l.to,ts:l.ts||0,keep:true,go:()=>{ hrSeg='leave'; setTab('team'); }}); });
-  if(isHR()) emps.filter(e=>e.active!==false).forEach(e=>docAlerts(e).forEach(a=>out.push({ic:'🪪',text:a.text,sub:'',ts:0,keep:true,go:()=>{ hrSeg='emp'; setTab('team'); }})));
-  myLeaves.filter(l=>l.status!=='pending'&&l.decidedBy&&l.decidedBy!==user.uid).forEach(l=>out.push({ic:l.status==='approved'?'✅':'❌',text:t('lvMine')+': '+t(l.status),sub:l.from+' → '+l.to,ts:l.decidedAt||0,go:()=>{ hrSeg='me'; setTab('team'); }}));
+  if(APP==='hr'){
+  leavesToApprove().forEach(l=>{ const e=emps.find(x=>x.id===l.eid); out.push({ic:'🏖',text:(e?e.name:l.byName)+' · '+t('lvDays',l.days),sub:l.from+' → '+l.to,ts:l.ts||0,keep:true,go:()=>setTab('leave')}); });
+  if(isHR()) emps.filter(e=>e.active!==false).forEach(e=>docAlerts(e).forEach(a=>out.push({ic:'🪪',text:a.text,sub:'',ts:0,keep:true,go:()=>setTab('emp')})));
+  myLeaves.filter(l=>l.status!=='pending'&&l.decidedBy&&l.decidedBy!==user.uid).forEach(l=>out.push({ic:l.status==='approved'?'✅':'❌',text:t('lvMine')+': '+t(l.status),sub:l.from+' → '+l.to,ts:l.decidedAt||0,go:()=>setTab('home')}));
+  out.forEach(x=>{ x.isNew=x.keep||x.ts>getSeen(); }); return out.sort((a,b)=>(b.keep-a.keep)||(b.ts-a.ts)).slice(0,60); }
   if(canManage()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
     assets.filter(a=>a.warranty&&daysBetween(today(),a.warranty)<=30&&daysBetween(today(),a.warranty)>=0).forEach(a=>out.push({ic:'⚠️',text:t('alWarr',a.tag+' · '+a.name),sub:a.warranty,ts:0,keep:true,go:()=>assetSheet()})); }
   out.forEach(x=>{ x.isNew=x.keep||x.ts>seen; });
@@ -854,7 +910,7 @@ async function attView(){
   draw();
 }
 function leaveSheet(){
-  const pick=isHR()?emps.filter(e=>e.active!==false&&(canManage()||e.dept===me.dept)):[];
+  const pick=isHR()?emps.filter(e=>e.active!==false&&(hrManage()||e.dept===me.dept)):[];
   const mine=myEmp();
   openSheet(`<h2>${t('lvReq')}</h2>
    ${pick.length?`<div class="field"><label for="lvE">${t('lvFor')}</label><select id="lvE">${mine?`<option value="${esc(mine.id)}">${esc(mine.name)} (${t('you')})</option>`:''}${pick.filter(e=>!mine||e.id!==mine.id).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div>`:''}
@@ -909,7 +965,7 @@ async function calcPayroll(month){
 async function payView(){
   const box=$('#payBox'); if(!box) return; let month=payView.month||curMonth();
   const draw=async()=>{
-    if(!canManage()){ box.innerHTML=`<div class="card"><div class="empty">${t('onlyFinance')}</div></div>`; return; }
+    if(!hrManage()){ box.innerHTML=`<div class="card"><div class="empty">${t('onlyFinance')}</div></div>`; return; }
     const rows=await calcPayroll(month); const tot=rows.reduce((s,r)=>s+r.net,0);
     box.innerHTML=`<div class="field" style="margin-top:6px"><label for="pyM">${t('payCalc')}</label><input id="pyM" type="month" value="${month}"></div>
      <div class="card wallet"><small>${t('payNet')}</small><div class="big">${fmt(tot)}</div><small>${rows.length} · ${t('segEmp')}</small></div>
