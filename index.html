@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MS ZENVORA Business</title>
+<meta name="theme-color" content="#12203A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ms-zenvora-192.png">
+<link rel="icon" href="ms-zenvora-192.png">
+<style>
+:root{--bg:#F2F3F0;--card:#fff;--ink:#16202E;--muted:#667085;--line:#E3E5E0;--navy:#12203A;--gold:#C9A24A;--goldd:#9A7A2E;--green:#1E7651;--red:#B42318;--soft:#F7F7F4;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1318;--card:#171C23;--ink:#ECEFF3;--muted:#98A2B3;--line:#2A313B;--soft:#1E242C;--navy:#0B1526}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 96px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.clogo{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none}
+.cname{font-weight:800;font-size:1.15rem;line-height:1.15}
+.ctag{font-size:.62rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.hbtn{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.wallet{background:var(--navy);color:#fff;border:none}
+.wallet small{color:#c9cfd8}
+.big{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.trio div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
+.trio b{display:block;font-size:1rem}
+h3{font-size:1rem;margin:18px 2px 8px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none;color:var(--navy)}
+.mid{flex:1;min-width:0}
+.mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid small{color:var(--muted)}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.r-finance{background:#E8EEF9;color:#1D3A7A}.r-admin{background:#F6EFDD;color:#7A5A12}.r-hod{background:#E6F4EE;color:#11583B}.r-staff{background:#EFEFF2;color:#454A57}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.gold{background:var(--gold);color:#1b1404;border-color:var(--gold)}
+.btn.sm{padding:6px 10px;font-size:.85rem;border-radius:10px}
+.btn.full{width:100%}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.82rem;color:var(--muted);margin:0 2px 4px;font-weight:600}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 12px}
+.amt{text-align:end;font-weight:700;white-space:nowrap}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:16px 8px;font-size:.92rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--muted);gap:2px;cursor:pointer;padding:4px 14px}
+nav button[aria-current="page"]{color:var(--navy);font-weight:700}
+@media (prefers-color-scheme:dark){nav button[aria-current="page"]{color:var(--gold)}}
+nav i{font-style:normal;font-size:1.25rem}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.sheet h2{font-size:1.1rem;margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2430;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:30;max-width:90%}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.login img{width:120px;height:120px;border-radius:50%}
+.login h1{margin:14px 0 2px;font-size:1.7rem}
+.tg{font-size:.72rem;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.tg2{font-size:.68rem;letter-spacing:.2em;color:var(--muted);margin-top:4px;font-weight:700}
+.gbtn{margin-top:28px;display:flex;align-items:center;gap:10px;justify-content:center;width:100%;max-width:360px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.code{font:800 1.6rem ui-monospace,monospace;letter-spacing:.2em;direction:ltr}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:none;background:none;padding:8px;border-radius:9px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+</style>
+<script defer src="firebase-app-compat.js"></script>
+<script defer src="firebase-auth-compat.js"></script>
+<script defer src="firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+const CFG={apiKey:"AIzaSyDC2X3UTG_DifAkuSIbybg5FcHIWYrN5xQ",authDomain:"zenvora-business.firebaseapp.com",projectId:"zenvora-business",storageBucket:"zenvora-business.firebasestorage.app",messagingSenderId:"670625202834",appId:"1:670625202834:web:968a3adf3764b7d9765c4b"};
+const LOGO="ms-zenvora-192.png";
+const ROLES=['finance','admin','hod','staff'];
+const NEXT={finance:'admin',admin:'hod',hod:'staff'};
+const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
+const STR={
+ en:{coAcct:'Company account',addCoFunds:'Add company funds',addCoHint:'Money that came into your hands from the company bank or owner.',saveBtn:'Save',reportsToLbl:'Reports to',tag:'YOUR BUSINESS. YOUR CONTROL.',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Sign in with Google',signing:'Signing in…',loading:'Loading…',
+  welcome:'Welcome',setupQ:'How do you want to start?',createCo:'Create a company',createCoSub:'You will be the Finance owner',joinCo:'Join with a code',joinCoSub:'Your company gave you a code',
+  coName:'Company name',coLogo:'Company logo (optional)',create:'Create company',back:'Back',codeLbl:'Invite code',join:'Join',badCode:'Wrong or expired code',
+  r_finance:'Finance',r_admin:'Admin Head',r_hod:'HOD',r_staff:'Staff',
+  tHome:'Home',tTeam:'Team',tCo:'Company',myWallet:'My wallet',received:'Received',given:'Given onward',balance:'Balance',
+  myTeam:'My team',noTeam:'No one reports to you yet. Invite from the Team tab.',give:'Give funds',recent:'Recent fund movements',noMoves:'No fund movements yet.',
+  giveTitle:n=>`Give funds to ${n}`,amount:'Amount (Rs)',note:'Note (optional)',notePh:'Monthly petty cash',send:'Give',sent:'Funds given',enterAmt:'Enter an amount',
+  people:'People',invite:'Invite someone',inviteAs:r=>`Invite a new ${r}`,dept:'Department',makeCode:'Create code',codeReady:'Share this code. They sign in with Google and choose “Join with a code”.',share:'Share',copied:'Copied',
+  myCodes:'Active codes',delCode:'Delete',noCodes:'No active codes.',reportsTo:n=>`Reports to ${n}`,you:'You',
+  depts:'Departments',addDept:'Add department',deptPh:'e.g. IT',saved:'Saved',logo:'Logo',change:'Change',coSaved:'Company updated',
+  account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
+  from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
+  shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
+ ru:{coAcct:'Company account',addCoFunds:'Company fund jorein',addCoHint:'Jo paisa company ke bank ya maalik se aap ke haath aaya.',saveBtn:'Save karein',reportsToLbl:'Kis ke neeche',tag:'YOUR BUSINESS. YOUR CONTROL.',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Google se login karein',signing:'Login ho raha hai…',loading:'Load ho raha hai…',
+  welcome:'Khush aamdeed',setupQ:'Kaise shuru karna hai?',createCo:'Company banayein',createCoSub:'Aap Finance (owner) honge',joinCo:'Code se shamil hon',joinCoSub:'Company ne aap ko code diya hai',
+  coName:'Company ka naam',coLogo:'Company ka logo (ikhtiyari)',create:'Company banayein',back:'Wapas',codeLbl:'Invite code',join:'Shamil hon',badCode:'Code ghalat ya purana hai',
+  r_finance:'Finance',r_admin:'Admin Head',r_hod:'HOD',r_staff:'Staff',
+  tHome:'Home',tTeam:'Team',tCo:'Company',myWallet:'Mera batwa',received:'Mila',given:'Aage diya',balance:'Baqi',
+  myTeam:'Meri team',noTeam:'Abhi koi aap ke neeche nahi. Team tab se bulayein.',give:'Fund dein',recent:'Haal ke fund',noMoves:'Abhi koi fund nahi.',
+  giveTitle:n=>`${n} ko fund dein`,amount:'Raqam (Rs)',note:'Note (ikhtiyari)',notePh:'Mahana petty cash',send:'Dein',sent:'Fund de diya',enterAmt:'Raqam likhein',
+  people:'Log',invite:'Kisi ko bulayein',inviteAs:r=>`Naya ${r} bulayein`,dept:'Department',makeCode:'Code banayein',codeReady:'Yeh code bhejein. Woh Google se login kar ke “Code se shamil hon” chunein.',share:'Bhejein',copied:'Copy ho gaya',
+  myCodes:'Chalu codes',delCode:'Hatayein',noCodes:'Koi chalu code nahi.',reportsTo:n=>`${n} ke neeche`,you:'Aap',
+  depts:'Departments',addDept:'Department jorein',deptPh:'jaise IT',saved:'Save ho gaya',logo:'Logo',change:'Badlein',coSaved:'Company update ho gayi',
+  account:'Account',signout:'Sign out',lang:'Zaban',editMember:'Member badlein',role:'Role',active:'Active',deactivate:'Band karein',activate:'Chalu karein',
+  from:'Kis se',to:'Kis ko',err:'Kuch ghalat ho gaya. Internet check kar ke dobara try karein.',noPerm:'Aap ko is ki ijazat nahi.',onlyFinance:'Yeh sirf Finance aur Admin Head kar sakte hain.',
+  shareText:(c,co,u)=>`Aap ko MS ZENVORA Business par ${co} mein bulaya gaya hai. ${u} kholein, Google se login karein, “Code se shamil hon” chun kar yeh code daalein: ${c}`}
+};
+let lang='en'; try{ const l=localStorage.getItem('zb:lang'); if(STR[l]) lang=l; }catch(e){}
+const t=(k,...a)=>{ const v=STR[lang][k]!==undefined?STR[lang][k]:STR.en[k]; return typeof v==='function'?v(...a):v; };
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'Rs '+Math.round(+n||0).toLocaleString('en-PK');
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'?';
+const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], codes=[], tab='home';
+let unsubs=[];
+const root=$('#root');
+
+function loginView(busy){
+  root.innerHTML=`<div class="login"><img src="${LOGO}" alt=""><h1>MS ZENVORA</h1><div class="tg2" style="color:var(--gold);letter-spacing:.3em">BUSINESS</div><div class="tg" style="margin-top:10px">${t('tag')}</div><div class="tg2">${t('sub')}</div>
+  <button class="gbtn" id="gl" ${busy?'disabled':''}><b style="font-size:1.1rem">G</b>${esc(busy?t('signing'):t('signin'))}</button>
+  <div class="chips" style="margin-top:18px;justify-content:center">${['en','ru'].map(l=>`<button class="chip" data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>`;
+  const b=$('#gl'); if(b&&!busy) b.onclick=signIn;
+  root.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>{ setLang(x.dataset.lang); loginView(); });
+}
+function setLang(l){ lang=l; try{ localStorage.setItem('zb:lang',l); }catch(e){} }
+async function signIn(){
+  loginView(true);
+  try{ const p=new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'}); await auth.signInWithPopup(p); }
+  catch(e){ if(e&&e.code==='auth/popup-blocked'){ try{ await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()); return; }catch(e2){} } toast(t('err')); loginView(); }
+}
+
+function onboardView(mode){
+  const nm=cleanName(user.displayName||'');
+  if(mode==='create'){
+    root.innerHTML=`<div class="wrap"><header><img class="clogo" src="${LOGO}" alt=""><div><div class="cname">MS ZENVORA</div><div class="ctag">BUSINESS</div></div></header>
+    <div class="card"><h2 style="margin:0 0 12px;font-size:1.1rem">${t('createCo')}</h2>
+    <div class="field"><label for="coN">${t('coName')}</label><input id="coN" maxlength="60" placeholder="MS Safe-Vision"></div>
+    <div class="field"><label for="coL">${t('coLogo')}</label><input id="coL" type="file" accept="image/*"></div>
+    <div id="coPrev"></div>
+    <button class="btn pri full" id="coGo">${t('create')}</button>
+    <button class="btn full" id="bk" style="margin-top:8px">${t('back')}</button></div></div>`;
+    let logo='';
+    $('#coL').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; logo=await shrink(f,160); $('#coPrev').innerHTML=`<img src="${logo}" alt="" style="width:64px;height:64px;border-radius:12px;margin-bottom:12px">`; };
+    $('#bk').onclick=()=>onboardView();
+    $('#coGo').onclick=async()=>{ const n=$('#coN').value.trim(); if(!n){ $('#coN').focus(); return; } $('#coGo').disabled=true; try{ await createCompany(n,logo); }catch(e){ console.error(e); toast(t('err')); $('#coGo').disabled=false; } };
+    return;
+  }
+  if(mode==='join'){
+    root.innerHTML=`<div class="wrap"><header><img class="clogo" src="${LOGO}" alt=""><div><div class="cname">MS ZENVORA</div><div class="ctag">BUSINESS</div></div></header>
+    <div class="card"><h2 style="margin:0 0 12px;font-size:1.1rem">${t('joinCo')}</h2>
+    <div class="field"><label for="jc">${t('codeLbl')}</label><input id="jc" maxlength="10" style="text-transform:uppercase;letter-spacing:.2em;font-weight:700" placeholder="ABC123"></div>
+    <button class="btn pri full" id="jGo">${t('join')}</button>
+    <button class="btn full" id="bk" style="margin-top:8px">${t('back')}</button></div></div>`;
+    $('#bk').onclick=()=>onboardView();
+    $('#jGo').onclick=async()=>{ $('#jGo').disabled=true; try{ await joinCompany($('#jc').value); }catch(e){ console.error(e); toast(String(e&&e.message)==='bad'?t('badCode'):t('err')); $('#jGo').disabled=false; } };
+    return;
+  }
+  root.innerHTML=`<div class="wrap"><header><img class="clogo" src="${LOGO}" alt=""><div><div class="cname">MS ZENVORA</div><div class="ctag">BUSINESS</div></div><button class="hbtn" id="so" aria-label="${t('signout')}">⎋</button></header>
+  <h2 style="margin:8px 2px 2px">${t('welcome')}, ${esc(nm)}</h2><p class="muted" style="margin:0 2px 14px">${t('setupQ')}</p>
+  <button class="card" id="oc" style="width:100%;text-align:start;cursor:pointer"><b>🏢 ${t('createCo')}</b><br><small class="muted">${t('createCoSub')}</small></button>
+  <button class="card" id="oj" style="width:100%;text-align:start;cursor:pointer"><b>🔑 ${t('joinCo')}</b><br><small class="muted">${t('joinCoSub')}</small></button></div>`;
+  $('#oc').onclick=()=>onboardView('create'); $('#oj').onclick=()=>onboardView('join'); $('#so').onclick=signOut;
+}
+async function shrink(file,S){
+  const url=URL.createObjectURL(file);
+  try{ const im=await new Promise((r,j)=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=j; i.src=url; });
+    const sc=Math.min(1,S/Math.max(im.naturalWidth,im.naturalHeight)); const c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*sc); c.height=Math.round(im.naturalHeight*sc);
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.85);
+  } finally{ URL.revokeObjectURL(url); }
+}
+function genCode(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; crypto.getRandomValues(new Uint8Array(6)).forEach(v=>c+=a[v%a.length]); return c; }
+function meInfo(){ return {name:cleanName(user.displayName||user.email||''),email:user.email||''}; }
+
+async function createCompany(name,logo){
+  const ref=db.collection('companies').doc(); const m=meInfo();
+  const b=db.batch();
+  b.set(ref,{name,logo:logo||'',ownerUid:user.uid,depts:DEF_DEPTS,createdAt:Date.now()});
+  b.set(ref.collection('members').doc(user.uid),{...m,role:'finance',dept:'Finance',parent:'',active:true,joinedAt:Date.now(),code:''});
+  b.set(db.collection('users').doc(user.uid),{companyId:ref.id},{merge:true});
+  await b.commit(); await openCompany(ref.id);
+}
+async function joinCompany(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.length<4) throw new Error('bad');
+  const inv=await db.collection('invites').doc(code).get(); if(!inv.exists) throw new Error('bad');
+  const v=inv.data(); const m=meInfo();
+  const b=db.batch();
+  b.set(db.collection('companies').doc(v.cid).collection('members').doc(user.uid),{...m,role:v.role,dept:v.dept||'',parent:v.parent,active:true,joinedAt:Date.now(),code});
+  b.set(db.collection('users').doc(user.uid),{companyId:v.cid},{merge:true});
+  await b.commit(); await openCompany(v.cid);
+}
+
+function stopAll(){ unsubs.forEach(u=>{ try{u();}catch(e){} }); unsubs=[]; }
+async function openCompany(id){
+  stopAll(); cid=id;
+  const cref=db.collection('companies').doc(cid);
+  root.innerHTML=`<div class="login"><p class="muted">${t('loading')}</p></div>`;
+  unsubs.push(cref.onSnapshot(s=>{ co=s.exists?{id:s.id,...s.data()}:null; render(); },()=>{}));
+  unsubs.push(cref.collection('members').onSnapshot(qs=>{ members=qs.docs.map(d=>({uid:d.id,...d.data()})); me=members.find(m=>m.uid===user.uid)||null; render(); startFunds(); },e=>{ console.error(e); }));
+}
+let fundsUnsub=null, fundsMode='';
+function startFunds(){
+  if(!me) return; const mode=me.role==='finance'?'all':'mine'; if(fundsUnsub&&fundsMode===mode) return;
+  if(fundsUnsub){ try{fundsUnsub();}catch(e){} } fundsMode=mode;
+  const col=db.collection('companies').doc(cid).collection('funds');
+  const q=mode==='all'?col:col.where('viewers','array-contains',user.uid);
+  fundsUnsub=q.onSnapshot(qs=>{ funds=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },e=>console.error(e));
+  unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
+  if(['finance','admin','hod'].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
+}
+
+const byUid=u=>members.find(m=>m.uid===u);
+const nameOf=u=>{ if(u==='_co') return t('coAcct'); const m=byUid(u); return m?(m.uid===user.uid?t('you'):m.name||m.email):'—'; };
+function ancestors(u){ const out=[]; let m=byUid(u), guard=0; while(m&&m.parent&&guard++<10){ out.push(m.parent); m=byUid(m.parent); } return out; }
+function walletOf(u){ let rec=0,giv=0; funds.forEach(f=>{ if(f.to===u) rec+=+f.amt||0; if(f.from===u) giv+=+f.amt||0; }); return {rec,giv,bal:rec-giv}; }
+const teamOf=u=>members.filter(m=>m.parent===u&&m.active!==false);
+function descendants(u){ const out=[]; const walk=x=>teamOf(x).forEach(m=>{ out.push(m); walk(m.uid); }); walk(u); return out; }
+const canManage=()=>me&&(me.role==='finance'||me.role==='admin');
+
+function header(){
+  const logo=co&&co.logo?`<img class="clogo" src="${esc(co.logo)}" alt="">`:`<div class="clogo">${esc(initials(co&&co.name))}</div>`;
+  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div></header>`;
+}
+function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
+function render(){
+  if(!co||!me){ return; }
+  let body='';
+  if(tab==='home') body=homeView(); else if(tab==='team') body=teamView(); else body=coView();
+  root.innerHTML=`<div class="wrap">${header()}${body}</div>
+  <nav>${[['home','🏠',t('tHome')],['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
+  root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; render(); window.scrollTo(0,0); });
+  bind();
+}
+function homeView(){
+  const w=walletOf(user.uid); const team=teamOf(user.uid);
+  const moves=funds.slice(0,15);
+  return `<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
+   <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('given')}</small><b>${fmt(w.giv)}</b></div></div></div>
+   ${me.role==='finance'?`<button class="btn full" id="addCo" style="margin-bottom:4px">🏦 ${t('addCoFunds')}</button>`:''}
+   ${me.role!=='staff'?`<h3>${t('myTeam')}</h3><div class="card">${team.length?team.map(m=>{ const mw=walletOf(m.uid); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}</small></div><div class="amt">${fmt(mw.bal)}</div><button class="btn sm gold" data-give="${esc(m.uid)}">${t('give')}</button></div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`:''}
+   <h3>${t('recent')}</h3><div class="card">${moves.length?moves.map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt ${f.to===user.uid?'pos':f.from===user.uid?'neg':''}">${fmt(f.amt)}</div></div>`).join(''):`<div class="empty">${t('noMoves')}</div>`}</div>`;
+}
+function teamView(){
+  const nextRole=NEXT[me.role];
+  const list=me.role==='finance'||me.role==='admin'?members.slice():[me,...descendants(me.uid)];
+  list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
+  return `${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}
+   ${codes.length?`<h3>${t('myCodes')}</h3><div class="card">${codes.map(c=>`<div class="row"><div class="mid"><b class="code" style="font-size:1.05rem">${esc(c.code)}</b><small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''}</small></div><button class="btn sm" data-sharecode="${esc(c.code)}">${t('share')}</button><button class="btn sm" data-delcode="${esc(c.code)}">✕</button></div>`).join('')}</div>`:''}
+   <h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${canManage()&&m.uid!==user.uid?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}<div class="amt" style="min-width:74px">${fmt(w.bal)}</div></div>`; }).join('')}</div>`;
+}
+function coView(){
+  const depts=Array.isArray(co.depts)?co.depts:[];
+  return `${canManage()?`<h3>${t('logo')} / ${t('coName')}</h3><div class="card"><div class="field"><label for="cN">${t('coName')}</label><input id="cN" maxlength="60" value="${esc(co.name)}"></div><div class="field"><label for="cL">${t('logo')}</label><input id="cL" type="file" accept="image/*"></div><button class="btn pri" id="cSave">${t('saveBtn')}</button></div>`:''}
+   <h3>${t('depts')}</h3><div class="card"><div class="chips">${depts.map(d=>`<span class="chip">${esc(d)}${canManage()?` <button data-deldept="${esc(d)}" style="border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>`:''}</span>`).join('')}</div>
+   ${canManage()?`<div style="display:flex;gap:8px;margin-top:12px"><input id="dN" maxlength="30" placeholder="${esc(t('deptPh'))}" style="flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px"><button class="btn" id="dAdd">${t('addDept')}</button></div>`:''}</div>
+   <h3>${t('lang')}</h3><div class="card"><div class="seg">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
+   <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>`;
+}
+function bind(){
+  root.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>giveSheet(b.dataset.give));
+  const inv=$('#inv'); if(inv) inv.onclick=inviteSheet;
+  const ac=$('#addCo'); if(ac) ac.onclick=()=>giveSheet(user.uid,true);
+  root.querySelectorAll('[data-sharecode]').forEach(b=>b.onclick=()=>shareCode(b.dataset.sharecode));
+  root.querySelectorAll('[data-delcode]').forEach(b=>b.onclick=async()=>{ try{ await db.collection('invites').doc(b.dataset.delcode).delete(); }catch(e){ toast(t('err')); } });
+  root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editSheet(b.dataset.edit));
+  root.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ setLang(b.dataset.lang); render(); });
+  root.querySelectorAll('[data-deldept]').forEach(b=>b.onclick=async()=>{ try{ await db.collection('companies').doc(cid).update({depts:(co.depts||[]).filter(d=>d!==b.dataset.deldept)}); }catch(e){ toast(t('noPerm')); } });
+  const da=$('#dAdd'); if(da) da.onclick=async()=>{ const v=$('#dN').value.trim(); if(!v) return; if((co.depts||[]).includes(v)) return; try{ await db.collection('companies').doc(cid).update({depts:[...(co.depts||[]),v]}); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+  const cs=$('#cSave'); if(cs) cs.onclick=async()=>{ const upd={name:$('#cN').value.trim()||co.name}; const f=$('#cL').files[0]; if(f) upd.logo=await shrink(f,160); try{ await db.collection('companies').doc(cid).update(upd); toast(t('coSaved')); }catch(e){ toast(t('noPerm')); } };
+  const so=$('#so'); if(so) so.onclick=signOut;
+}
+function openSheet(html,mount){
+  const bg=document.createElement('div'); bg.className='sheet-bg'; bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(bg); bg.addEventListener('click',e=>{ if(e.target===bg) bg.remove(); });
+  const close=()=>bg.remove(); mount&&mount(bg.firstChild,close); return close;
+}
+function giveSheet(to,fromCo){
+  const m=byUid(to); if(!m) return;
+  openSheet(`<h2>${esc(fromCo?t('addCoFunds'):t('giveTitle',m.name||m.email))}</h2>${fromCo?`<p class="muted" style="margin-top:-6px">${t('addCoHint')}</p>`:''}
+   <div class="field"><label for="gA">${t('amount')}</label><input id="gA" type="number" inputmode="numeric" min="1"></div>
+   <div class="field"><label for="gN">${t('note')}</label><input id="gN" maxlength="80" placeholder="${esc(t('notePh'))}"></div>
+   <button class="btn gold full" id="gGo">${t('send')}</button>`,(sh,close)=>{
+    sh.querySelector('#gA').focus();
+    sh.querySelector('#gGo').onclick=async()=>{ const a=Math.round(+sh.querySelector('#gA').value||0); if(!(a>0)){ toast(t('enterAmt')); return; }
+      const viewers=[...new Set([user.uid,to,...ancestors(user.uid),...ancestors(to)])];
+      try{ await db.collection('companies').doc(cid).collection('funds').add({from:fromCo?'_co':user.uid,by:user.uid,to,amt:a,note:sh.querySelector('#gN').value.trim().slice(0,80),date:today(),ts:Date.now(),viewers}); close(); toast(t('sent')); }
+      catch(e){ console.error(e); toast(t('err')); } };
+  });
+}
+function inviteSheet(){
+  const role=NEXT[me.role]; if(!role) return;
+  const depts=Array.isArray(co.depts)?co.depts:[];
+  const fixedDept=me.role==='hod'?me.dept:'';
+  let dept=fixedDept||(role==='admin'?'Admin':depts[0]||'');
+  openSheet(`<h2>${esc(t('inviteAs',t('r_'+role)))}</h2>
+   ${fixedDept?`<p class="muted">${t('dept')}: <b>${esc(fixedDept)}</b></p>`:`<div class="field"><label>${t('dept')}</label><div class="chips" id="dc">${depts.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join('')}</div></div>`}
+   <button class="btn pri full" id="mk">${t('makeCode')}</button><div id="out"></div>`,(sh,close)=>{
+    sh.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ dept=b.dataset.d; sh.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    sh.querySelector('#mk').onclick=async()=>{ const code=genCode(); sh.querySelector('#mk').disabled=true;
+      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,createdAt:Date.now()});
+        sh.querySelector('#out').innerHTML=`<div class="card" style="margin-top:12px;text-align:center"><div class="code">${code}</div><p class="muted" style="font-size:.9rem">${t('codeReady')}</p><button class="btn gold" id="sh">${t('share')}</button></div>`;
+        sh.querySelector('#sh').onclick=()=>shareCode(code);
+      }catch(e){ console.error(e); toast(t('err')); sh.querySelector('#mk').disabled=false; } };
+  });
+}
+function shareCode(code){
+  const msg=t('shareText',code,co.name,location.origin+location.pathname);
+  if(navigator.share) navigator.share({text:msg}).catch(()=>{}); else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function editSheet(uid){
+  const m=byUid(uid); if(!m||!canManage()) return;
+  const depts=Array.isArray(co.depts)?co.depts:[];
+  const parents=members.filter(x=>x.uid!==uid&&ROLES.indexOf(x.role)<ROLES.indexOf(m.role)&&x.active!==false);
+  openSheet(`<h2>${t('editMember')}: ${esc(m.name)}</h2>
+   <div class="field"><label for="eR">${t('role')}</label><select id="eR">${ROLES.map(r=>`<option value="${r}" ${m.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select></div>
+   <div class="field"><label for="eD">${t('dept')}</label><select id="eD"><option value="">—</option>${depts.map(d=>`<option ${m.dept===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+   <div class="field"><label for="eP">${t('reportsToLbl')}</label><select id="eP">${parents.map(p=>`<option value="${esc(p.uid)}" ${m.parent===p.uid?'selected':''}>${esc(p.name)} (${t('r_'+p.role)})</option>`).join('')}</select></div>
+   <div style="display:flex;gap:8px"><button class="btn pri" id="eS" style="flex:1">${t('saveBtn')}</button><button class="btn" id="eA">${m.active===false?t('activate'):t('deactivate')}</button></div>`,(sh,close)=>{
+    sh.querySelector('#eS').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({role:sh.querySelector('#eR').value,dept:sh.querySelector('#eD').value,parent:sh.querySelector('#eP').value||m.parent}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+    sh.querySelector('#eA').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({active:m.active===false}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+  });
+}
+async function signOut(){ stopAll(); try{ await auth.signOut(); }catch(e){} location.reload(); }
+
+async function boot(){
+  for(let i=0;i<400&&!(window.firebase&&firebase.auth&&firebase.firestore);i++) await new Promise(r=>setTimeout(r,25));
+  firebase.initializeApp(CFG); auth=firebase.auth(); db=firebase.firestore();
+  loginView();
+  auth.onAuthStateChanged(async u=>{
+    user=u; if(!u){ stopAll(); loginView(); return; }
+    root.innerHTML=`<div class="login"><p class="muted">${t('loading')}</p></div>`;
+    try{ const s=await db.collection('users').doc(u.uid).get(); const id=s.exists&&s.data().companyId;
+      if(id){ const ms=await db.collection('companies').doc(id).collection('members').doc(u.uid).get(); if(ms.exists){ await openCompany(id); return; } }
+      onboardView();
+    }catch(e){ console.error(e); onboardView(); }
+  });
+}
+boot();
+})();
+</script>
+</body>
+</html>

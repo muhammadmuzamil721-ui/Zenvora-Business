@@ -1,0 +1,17 @@
+{
+  "name": "MS ZENVORA Business",
+  "short_name": "ZENVORA Biz",
+  "id": "/Zenvora-Business/",
+  "description": "Your Business. Your Control. Expense and petty cash management.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F3F0",
+  "theme_color": "#12203A",
+  "icons": [
+    {"src": "ms-zenvora-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ms-zenvora-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ms-zenvora-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
