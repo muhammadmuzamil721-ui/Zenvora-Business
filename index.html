@@ -91,7 +91,11 @@ const ROLES=['finance','admin','hod','staff'];
 const NEXT={finance:'admin',admin:'hod',hod:'staff'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
 const STR={
- en:{tBills:'Bills',monthly:'Monthly',renewal:'Renewal',addBill:'Add bill / renewal',billName:'Name',billNamePh:'K-Electric, Generator AMC',kind:'Type',dueDay:'Due day each month (1-31)',dueDate:'Next due date',every:'Renews every (months)',billAmt:'Usual amount (Rs)',vendor:'Vendor',noVendor:'— none —',
+ en:{fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
+  purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
+  st_quotes:'Collecting quotes',st_po:'PO issued',st_received:'Received',st_paid:'Paid',st_cancelled:'Cancelled',cancelPR:'Cancel',noPR:'No purchase requests yet.',needQuotes:'Add at least one quotation',viewPO:'View PO',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / save PDF',
+  assets:'Assets',addAsset:'Add asset',aName:'Item',aNamePh:'Split AC 1.5 ton',aTag:'Tag',aLoc:'Location',aLocPh:'2nd floor, MD office',aTo:'Assigned to',aCost:'Cost (Rs)',aDate:'Purchase date',aWarr:'Warranty until',noAssets:'No assets yet.',warrSoon:'Warranty ending soon',editAsset:'Edit asset',nobody:'— nobody —',
+  limits:'Expense limits',limitHint:'Largest single expense each role can submit. Leave 0 for no limit.',overLimit:n=>`Your limit is ${n} per expense. Ask your senior to submit it.`,tBills:'Bills',monthly:'Monthly',renewal:'Renewal',addBill:'Add bill / renewal',billName:'Name',billNamePh:'K-Electric, Generator AMC',kind:'Type',dueDay:'Due day each month (1-31)',dueDate:'Next due date',every:'Renews every (months)',billAmt:'Usual amount (Rs)',vendor:'Vendor',noVendor:'— none —',
   payBill:'Pay',paidMonth:'Paid this month',dueIn:d=>d<0?`${-d} days late`:d===0?'Due today':`Due in ${d} days`,billPaid:'Payment recorded',noBills:'No bills yet. Add electricity, gas, rent, AMCs and licenses.',delBill:'Delete',editBill:'Edit bill',billsDue:n=>`${n} bills / renewals need attention`,
   vendors:'Vendors',addVendor:'Add vendor',vName:'Vendor name',vType:'What they supply',vTypePh:'Guards, AC service, diesel',vPhone:'Phone',noVendors:'No vendors yet.',
   advances:'Staff advances',addAdv:'Give an advance',advTo:'To',advAmt:'Advance amount',advDed:'Monthly deduction',advLeft:x=>`${x} left`,recover:'Record deduction',recovered:'Deduction recorded',noAdv:'No advances.',myAdv:'My advances',advDone:'Fully recovered',
@@ -118,7 +122,11 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{tBills:'Bills',monthly:'Mahana',renewal:'Renewal',addBill:'Bill / renewal jorein',billName:'Naam',billNamePh:'K-Electric, Generator AMC',kind:'Qisam',dueDay:'Har mahine ki tareekh (1-31)',dueDate:'Agli tareekh',every:'Har kitne mahine baad',billAmt:'Aam raqam (Rs)',vendor:'Vendor',noVendor:'— koi nahi —',
+ ru:{fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
+  purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
+  st_quotes:'Quotes jama ho rahe',st_po:'PO jari',st_received:'Saaman mil gaya',st_paid:'Payment ho gayi',st_cancelled:'Cancel',cancelPR:'Cancel',noPR:'Abhi koi request nahi.',needQuotes:'Kam az kam ek quotation jorein',viewPO:'PO dekhein',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / PDF',
+  assets:'Assets',addAsset:'Asset jorein',aName:'Cheez',aNamePh:'Split AC 1.5 ton',aTag:'Tag',aLoc:'Jagah',aLocPh:'Doosri manzil, MD office',aTo:'Kis ke paas',aCost:'Qeemat (Rs)',aDate:'Khareedne ki tareekh',aWarr:'Warranty kab tak',noAssets:'Abhi koi asset nahi.',warrSoon:'Warranty khatam hone wali',editAsset:'Asset badlein',nobody:'— koi nahi —',
+  limits:'Kharche ki hadd',limitHint:'Har role ek kharche mein zyada se zyada kitna bhej sakta hai. 0 = koi hadd nahi.',overLimit:n=>`Aap ki hadd ${n} fi kharcha hai. Apne senior se bhejwayein.`,tBills:'Bills',monthly:'Mahana',renewal:'Renewal',addBill:'Bill / renewal jorein',billName:'Naam',billNamePh:'K-Electric, Generator AMC',kind:'Qisam',dueDay:'Har mahine ki tareekh (1-31)',dueDate:'Agli tareekh',every:'Har kitne mahine baad',billAmt:'Aam raqam (Rs)',vendor:'Vendor',noVendor:'— koi nahi —',
   payBill:'Pay',paidMonth:'Is mahine bhar diya',dueIn:d=>d<0?`${-d} din late`:d===0?'Aaj dena hai':`${d} din mein`,billPaid:'Payment darj ho gayi',noBills:'Abhi koi bill nahi. Bijli, gas, kiraya, AMC aur license jorein.',delBill:'Delete',editBill:'Bill badlein',billsDue:n=>`${n} bills / renewals par dhyan dein`,
   vendors:'Vendors',addVendor:'Vendor jorein',vName:'Vendor ka naam',vType:'Kya dete hain',vTypePh:'Guards, AC service, diesel',vPhone:'Phone',noVendors:'Abhi koi vendor nahi.',
   advances:'Staff advance',addAdv:'Advance dein',advTo:'Kis ko',advAmt:'Advance ki raqam',advDed:'Mahana katauti',advLeft:x=>`${x} baqi`,recover:'Katauti darj karein',recovered:'Katauti darj ho gayi',noAdv:'Koi advance nahi.',myAdv:'Mera advance',advDone:'Poora wapas',
@@ -156,7 +164,7 @@ const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'')
 const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
-let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], tab='home', expFilter='all';
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], tab='home', expFilter='all';
 try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
 function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
@@ -258,6 +266,8 @@ function startFunds(){
   const C=db.collection('companies').doc(cid);
   unsubs.push(C.collection('vendors').onSnapshot(qs=>{ vendors=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
   if(['finance','admin','hod'].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
+  unsubs.push(C.collection('vehicles').onSnapshot(qs=>{ vehicles=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.reg).localeCompare(b.reg)); render(); },()=>{}));
+  if(['finance','admin','hod'].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); },()=>{})); }
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
@@ -336,7 +346,7 @@ function coView(){
   return `${canManage()?`<h3>${t('logo')} / ${t('coName')}</h3><div class="card"><div class="field"><label for="cN">${t('coName')}</label><input id="cN" maxlength="60" value="${esc(co.name)}"></div><div class="field"><label for="cL">${t('logo')}</label><input id="cL" type="file" accept="image/*"></div><button class="btn pri" id="cSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('depts')}</h3><div class="card"><div class="chips">${depts.map(d=>`<span class="chip">${esc(d)}${canManage()?` <button data-deldept="${esc(d)}" style="border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>`:''}</span>`).join('')}</div>
    ${canManage()?`<div style="display:flex;gap:8px;margin-top:12px"><input id="dN" maxlength="30" placeholder="${esc(t('deptPh'))}" style="flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px"><button class="btn" id="dAdd">${t('addDept')}</button></div>`:''}</div>
-   ${canManage()?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>x[0]!=='closing'||me.role==='finance').map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
+   ${['finance','admin','hod'].includes(me.role)?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['fleet','🚗',t('fleet')],['purchase','🛒',t('purchase')],['assets','🪑',t('assets')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['limits','📏',t('limits')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>me.role==='hod'?['fleet','purchase','assets'].includes(x[0]):(x[0]!=='closing'||me.role==='finance')).map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
    ${canManage()?`<h3>${t('policy')}</h3><div class="card"><div class="field"><label for="rMin">${t('receiptMin')}</label><input id="rMin" type="number" inputmode="numeric" min="0" value="${esc(co.receiptMin==null?1000:co.receiptMin)}"></div><button class="btn" id="rSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('lang')}</h3><div class="card"><div class="seg">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
    <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>`;
@@ -363,7 +373,7 @@ function bind(){
   const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
   root.querySelectorAll('[data-billedit]').forEach(b=>b.onclick=()=>billSheet(b.dataset.billedit));
   root.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>paySheet(b.dataset.pay));
-  root.querySelectorAll('[data-hub]').forEach(b=>b.onclick=()=>({reports:reportSheet,vendors:vendorSheet,advances:advSheet,closing:closingSheet,activity:activitySheet})[b.dataset.hub]());
+  root.querySelectorAll('[data-hub]').forEach(b=>b.onclick=()=>({reports:reportSheet,vendors:vendorSheet,advances:advSheet,closing:closingSheet,activity:activitySheet,fleet:fleetSheet,purchase:purchaseSheet,assets:assetSheet,limits:limitSheet})[b.dataset.hub]());
   const rs=$('#rSave'); if(rs) rs.onclick=async()=>{ try{ await db.collection('companies').doc(cid).update({receiptMin:Math.max(0,Math.round(+$('#rMin').value||0))}); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
 }
 const rMin=()=>co&&co.receiptMin!=null?+co.receiptMin:1000;
@@ -386,21 +396,25 @@ function expenseSheet(){
    <div class="field"><label for="xA">${t('amount')}</label><input id="xA" type="number" inputmode="numeric" min="1"></div>
    <div class="field"><label>${t('cat')}</label><div class="chips" id="xc">${cats.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${esc(catName(k))}</button>`).join('')}</div></div>
    <div class="field"><label for="xN">${t('desc')}</label><input id="xN" maxlength="80" placeholder="${esc(t('descPh'))}"></div>
+   <div id="vehF" hidden>${vehicles.length?`<div class="field"><label for="xVh">${t('vehicle')}</label><select id="xVh"><option value="">—</option>${vehicles.map(v=>`<option value="${esc(v.id)}">${esc(v.reg)}${v.model?' · '+esc(v.model):''}</option>`).join('')}</select></div><div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="xO">${t('odo')}</label><input id="xO" type="number" inputmode="numeric"></div><div class="field" style="flex:1" id="litF"><label for="xL">${t('liters')}</label><input id="xL" type="number" inputmode="decimal" step="0.1"></div></div>`:''}</div>
    ${vendors.length?`<div class="field"><label for="xV">${t('vendor')}</label><select id="xV"><option value="">${t('noVendor')}</option>${vendors.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></div>`:''}
    <div class="field"><label for="xD">${t('date')}</label><input id="xD" type="date" value="${today()}" max="${today()}"></div>
    <div class="field"><label for="xR" id="xRl">${t('receiptOpt')}</label><input id="xR" type="file" accept="image/*" capture="environment"><div id="xRp"></div></div>
    <button class="btn gold full" id="xGo">${me.parent?t('submit'):t('submitSelf')}</button>`,(sh,close)=>{
     const lbl=()=>{ const a=+sh.querySelector('#xA').value||0; sh.querySelector('#xRl').textContent=a>=rMin()&&rMin()>0?t('receiptReq',fmt(rMin())):t('receiptOpt'); };
     sh.querySelector('#xA').oninput=lbl; sh.querySelector('#xA').focus();
-    sh.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; sh.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    const vehVis=()=>{ const f=sh.querySelector('#vehF'); if(f) f.hidden=!(vehicles.length&&['fuel','repair','maint'].includes(cat)); const l=sh.querySelector('#litF'); if(l) l.hidden=cat!=='fuel'; };
+    sh.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; sh.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b)); vehVis(); }); vehVis();
     sh.querySelector('#xR').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; receipt=await shrink(f,1000); sh.querySelector('#xRp').innerHTML=`<img class="rimg" src="${receipt}" alt="">`; };
     sh.querySelector('#xGo').onclick=async()=>{
       const amt=Math.round(+sh.querySelector('#xA').value||0); if(!(amt>0)){ toast(t('enterAmt')); return; }
       if(amt>=rMin()&&rMin()>0&&!receipt){ toast(t('needReceipt')); return; }
       const dt=sh.querySelector('#xD').value||today(); if(!closedOk(dt)){ toast(t('monthClosed')); return; }
+      const lim=limitOf(me.role); if(lim>0&&amt>lim){ toast(t('overLimit',fmt(lim))); return; }
       const approver=me.parent||''; const status=approver?'pending':'approved';
       const viewers=[...new Set([user.uid,...ancestors(user.uid)])];
       const doc={by:user.uid,byName:me.name||'',dept:me.dept||'',amt,cat,note:sh.querySelector('#xN').value.trim().slice(0,80),date:dt,receipt,status,approver,viewers,ts:Date.now(),vendor:(sh.querySelector('#xV')||{}).value||''};
+      if(['fuel','repair','maint'].includes(cat)&&sh.querySelector('#xVh')&&sh.querySelector('#xVh').value){ doc.vehicle=sh.querySelector('#xVh').value; doc.odo=Math.round(+sh.querySelector('#xO').value||0); if(cat==='fuel') doc.liters=Math.round((+sh.querySelector('#xL').value||0)*10)/10; }
       if(!approver){ doc.decidedBy=user.uid; doc.decidedAt=Date.now(); }
       sh.querySelector('#xGo').disabled=true;
       try{ await db.collection('companies').doc(cid).collection('expenses').add(doc); logAct('expense',catName(cat)+(doc.note?' · '+doc.note:''),amt); close(); toast(approver?t('subSent',nameOf(approver)):t('subSaved')); }
@@ -483,6 +497,106 @@ function editSheet(uid){
    <div style="display:flex;gap:8px"><button class="btn pri" id="eS" style="flex:1">${t('saveBtn')}</button><button class="btn" id="eA">${m.active===false?t('activate'):t('deactivate')}</button></div>`,(sh,close)=>{
     sh.querySelector('#eS').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({role:sh.querySelector('#eR').value,dept:sh.querySelector('#eD').value,parent:sh.querySelector('#eP').value||m.parent}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
     sh.querySelector('#eA').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({active:m.active===false}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+  });
+}
+const limitOf=r=>co&&co.limits&&+co.limits[r]||0;
+function vehStats(v,month){
+  const all=exps.filter(x=>x.vehicle===v.id&&x.status!=='rejected');
+  const fuel=all.filter(x=>x.cat==='fuel'&&x.odo>0).sort((a,b)=>a.odo-b.odo);
+  let km=0,lit=0; for(let i=1;i<fuel.length;i++){ km+=fuel[i].odo-fuel[i-1].odo; lit+=+fuel[i].liters||0; }
+  const inM=x=>String(x.date||'').startsWith(month);
+  const mf=fuel.filter(inM); let mkm=0; const before=fuel.filter(x=>String(x.date)<month+'-01').pop(); const seq=before?[before,...mf]:mf; if(seq.length>1) mkm=seq[seq.length-1].odo-seq[0].odo;
+  return {avg:lit>0?Math.round(km/lit*10)/10:0,fuelM:all.filter(x=>x.cat==='fuel'&&inM(x)).reduce((s,x)=>s+(+x.amt||0),0),maintM:all.filter(x=>x.cat!=='fuel'&&inM(x)).reduce((s,x)=>s+(+x.amt||0),0),kmM:mkm,last:fuel.length?fuel[fuel.length-1].odo:(+v.odoStart||0)};
+}
+function fleetSheet(){
+  const m=curMonth();
+  const draw=()=>`<h2>🚗 ${t('fleet')}</h2>${vehicles.length?vehicles.map(v=>{ const st=vehStats(v,m); return `<div class="card"><b>${esc(v.reg)}</b> <small class="muted">${esc(v.model||'')}${v.driver?' · '+esc(nameOf(v.driver)):''}</small>
+     <div class="trio" style="grid-template-columns:1fr 1fr"><div style="background:var(--soft)"><small class="muted">${t('fuelMonth')}</small><b>${fmt(st.fuelM)}</b></div><div style="background:var(--soft)"><small class="muted">${t('kmMonth')}</small><b>${st.kmM.toLocaleString()} km</b></div><div style="background:var(--soft)"><small class="muted">${t('avg')}</small><b>${st.avg?t('kmpl',st.avg):'—'}</b></div><div style="background:var(--soft)"><small class="muted">${t('maintMonth')}</small><b>${fmt(st.maintM)}</b></div></div>
+     <small class="muted">${t('lastOdo')}: ${st.last.toLocaleString()} km</small></div>`; }).join(''):`<div class="empty">${t('noVeh')}</div>`}
+   ${canManage()?`<h3>${t('addVeh')}</h3><div class="field"><label for="vR">${t('vReg')}</label><input id="vR" maxlength="20" placeholder="LEA-1234"></div><div class="field"><label for="vM">${t('vModel')}</label><input id="vM" maxlength="40" placeholder="Toyota Corolla 2020"></div><div class="field"><label for="vO">${t('odo')}</label><input id="vO" type="number" inputmode="numeric"></div><div class="field"><label for="vDr">${t('vDriver')}</label><select id="vDr"><option value="">${t('nobody')}</option>${members.map(x=>`<option value="${esc(x.uid)}">${esc(x.name)}</option>`).join('')}</select></div><button class="btn pri full" id="vAddV">${t('addVeh')}</button>`:''}`;
+  openSheet(draw(),(sh)=>{ const bindF=()=>{ const b=sh.querySelector('#vAddV'); if(b) b.onclick=async()=>{ const reg=sh.querySelector('#vR').value.trim().toUpperCase(); if(!reg) return;
+      try{ await db.collection('companies').doc(cid).collection('vehicles').add({reg,model:sh.querySelector('#vM').value.trim(),odoStart:Math.round(+sh.querySelector('#vO').value||0),driver:sh.querySelector('#vDr').value,ts:Date.now()}); logAct('vehicle',reg,0); setTimeout(()=>{ sh.innerHTML=draw(); bindF(); },400); toast(t('saved')); }catch(e){ toast(t('noPerm')); } }; }; bindF(); });
+}
+function purchaseSheet(){
+  const C=()=>db.collection('companies').doc(cid).collection('purchases');
+  const list=()=>`<h2>🛒 ${t('purchase')}</h2><button class="btn pri full" id="prNew" style="margin-bottom:12px">➕ ${t('newPR')}</button>
+   <div class="card">${prs.length?prs.map(r=>`<div class="row" data-pr="${esc(r.id)}" style="cursor:pointer"><div class="mid"><b>${esc(r.title)}</b><small>${esc(r.dept||'')} · ${esc(nameOf(r.by))}${r.poNo?' · '+esc(r.poNo):''}</small></div><span class="st ${r.status==='paid'?'st-approved':r.status==='cancelled'?'st-rejected':'st-pending'}">${t('st_'+r.status)}</span>${r.chosen!=null&&r.quotes&&r.quotes[r.chosen]?`<div class="amt">${fmt(r.quotes[r.chosen].amt)}</div>`:''}</div>`).join(''):`<div class="empty">${t('noPR')}</div>`}</div>`;
+  const detail=r=>{ const qs=r.quotes||[]; const low=qs.length?Math.min(...qs.map(q=>+q.amt||0)):0;
+    return `<button class="btn sm" id="prBack">‹ ${t('back')}</button><h2 style="margin-top:10px">${esc(r.title)}</h2><p class="muted" style="margin-top:-6px">${esc(r.details||'')}</p>
+     <p><span class="st ${r.status==='paid'?'st-approved':r.status==='cancelled'?'st-rejected':'st-pending'}">${t('st_'+r.status)}</span> ${r.poNo?'<b>'+esc(r.poNo)+'</b>':''}</p>
+     <h3>${t('quotes')} (${qs.length})</h3><div class="card">${qs.map((q,i)=>`<div class="row"><div class="mid"><b>${esc(q.vendor)}</b><small>${esc(q.note||'')}${+q.amt===low&&qs.length>1?' · ✅ '+t('lowest'):''}${r.chosen===i?' · ⭐ PO':''}</small></div><div class="amt">${fmt(q.amt)}</div>${r.status==='quotes'&&canManage()?`<button class="btn sm gold" data-pick="${i}">${t('choose').split(' ')[0]}</button>`:''}</div>`).join('')||`<div class="empty">${t('needQuotes')}</div>`}</div>
+     ${r.status==='quotes'&&qs.length<5?`<div style="display:flex;gap:8px"><input id="qV" maxlength="40" placeholder="${esc(t('qVendor'))}" style="flex:2;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px"><input id="qA" type="number" inputmode="numeric" placeholder="${esc(t('qAmt'))}" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px"><button class="btn" id="qAdd">＋</button></div>`:''}
+     <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+      ${r.status!=='quotes'&&r.status!=='cancelled'?`<button class="btn" id="poView">📄 ${t('viewPO')}</button>`:''}
+      ${r.status==='po'&&canManage()?`<button class="btn pri" id="prRecv">📦 ${t('markRecv')}</button>`:''}
+      ${r.status==='received'&&canManage()?`<button class="btn gold" id="prPay">💳 ${t('payPR')}</button>`:''}
+      ${['quotes','po'].includes(r.status)&&(canManage()||r.by===user.uid)?`<button class="btn" id="prCancel" style="color:var(--red)">${t('cancelPR')}</button>`:''}
+     </div>`; };
+  openSheet(list(),(sh)=>{
+    let cur=null;
+    const go=html=>{ sh.innerHTML=html; bind(); };
+    const refresh=()=>setTimeout(()=>{ if(cur){ const r=prs.find(x=>x.id===cur); if(r) go(detail(r)); } else go(list()); },450);
+    const bind=()=>{
+      const n=sh.querySelector('#prNew'); if(n) n.onclick=()=>go(`<button class="btn sm" id="prBack">‹ ${t('back')}</button><h2 style="margin-top:10px">${t('newPR')}</h2><div class="field"><label for="prT">${t('prTitle')}</label><input id="prT" maxlength="60" placeholder="${esc(t('prTitlePh'))}"></div><div class="field"><label for="prD">${t('prQty')}</label><input id="prD" maxlength="120"></div><button class="btn pri full" id="prSave">${t('saveBtn')}</button>`);
+      const bk=sh.querySelector('#prBack'); if(bk) bk.onclick=()=>{ cur=null; go(list()); };
+      const sv=sh.querySelector('#prSave'); if(sv) sv.onclick=async()=>{ const title=sh.querySelector('#prT').value.trim(); if(!title) return; try{ const ref=await C().add({title,details:sh.querySelector('#prD').value.trim(),dept:me.dept||'',by:user.uid,status:'quotes',quotes:[],ts:Date.now()}); logAct('purchase',title,0); cur=ref.id; refresh(); }catch(e){ toast(t('noPerm')); } };
+      sh.querySelectorAll('[data-pr]').forEach(x=>x.onclick=()=>{ cur=x.dataset.pr; const r=prs.find(y=>y.id===cur); if(r) go(detail(r)); });
+      const r=cur&&prs.find(y=>y.id===cur); if(!r) return;
+      const qa=sh.querySelector('#qAdd'); if(qa) qa.onclick=async()=>{ const v=sh.querySelector('#qV').value.trim(), a=Math.round(+sh.querySelector('#qA').value||0); if(!v||!(a>0)) return; try{ await C().doc(r.id).update({quotes:[...(r.quotes||[]),{vendor:v,amt:a}]}); refresh(); }catch(e){ toast(t('noPerm')); } };
+      sh.querySelectorAll('[data-pick]').forEach(x=>x.onclick=async()=>{ const i=+x.dataset.pick; const poNo='PO-'+today().replace(/-/g,'').slice(2)+'-'+String(prs.filter(p=>p.poNo).length+1).padStart(3,'0');
+        try{ await C().doc(r.id).update({chosen:i,status:'po',poNo,poDate:today(),poBy:user.uid}); logAct('po',poNo+' · '+r.quotes[i].vendor,r.quotes[i].amt); toast(t('poIssued',poNo)); refresh(); }catch(e){ toast(t('noPerm')); } });
+      const pv=sh.querySelector('#poView'); if(pv) pv.onclick=()=>printPO(r);
+      const rc=sh.querySelector('#prRecv'); if(rc) rc.onclick=async()=>{ try{ await C().doc(r.id).update({status:'received',grnDate:today(),grnBy:user.uid}); logAct('grn',r.poNo||r.title,0); refresh(); }catch(e){ toast(t('noPerm')); } };
+      const cn=sh.querySelector('#prCancel'); if(cn) cn.onclick=async()=>{ try{ await C().doc(r.id).update({status:'cancelled'}); refresh(); }catch(e){ toast(t('noPerm')); } };
+      const pp=sh.querySelector('#prPay'); if(pp) pp.onclick=async()=>{ const q=r.quotes[r.chosen]; const dt=today(); if(!closedOk(dt)){ toast(t('monthClosed')); return; }
+        const approver=me.parent||''; const status=approver?'pending':'approved'; const viewers=[...new Set([user.uid,...ancestors(user.uid)])];
+        const doc={by:user.uid,byName:me.name||'',dept:r.dept||me.dept||'',amt:+q.amt,cat:'other',note:(r.poNo?r.poNo+' · ':'')+r.title+' · '+q.vendor,date:dt,receipt:'',status,approver,viewers,ts:Date.now(),vendor:'',prId:r.id};
+        if(!approver){ doc.decidedBy=user.uid; doc.decidedAt=Date.now(); }
+        try{ await db.collection('companies').doc(cid).collection('expenses').add(doc); await C().doc(r.id).update({status:'paid',paidDate:dt}); logAct('pay',r.poNo||r.title,+q.amt); toast(t('prPaid')); refresh(); }catch(e){ toast(t('err')); } };
+    };
+    bind();
+  });
+}
+function printPO(r){
+  const q=r.quotes[r.chosen]; const w=window.open('','_blank'); if(!w) return;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.poNo)}</title><style>body{font:14px system-ui,sans-serif;margin:40px;color:#111}h1{margin:0}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}.r{text-align:right}</style></head><body>
+   <div style="display:flex;justify-content:space-between;align-items:center">${co.logo?`<img src="${co.logo}" style="height:60px">`:''}<div class="r"><h1>${esc(t('poTitle'))}</h1><b>${esc(r.poNo)}</b><br>${esc(r.poDate||'')}</div></div>
+   <p><b>${esc(co.name)}</b></p><p>To: <b>${esc(q.vendor)}</b></p>
+   <table><tr><th>Item</th><th>Details</th><th class="r">Amount (Rs)</th></tr><tr><td>${esc(r.title)}</td><td>${esc(r.details||'')}</td><td class="r">${Math.round(q.amt).toLocaleString('en-PK')}</td></tr>
+   <tr><th colspan="2" class="r">Total</th><th class="r">${Math.round(q.amt).toLocaleString('en-PK')}</th></tr></table>
+   <p style="margin-top:40px">Department: ${esc(r.dept||'')} · Requested by: ${esc(nameOf(r.by))} · Approved by: ${esc(nameOf(r.poBy))}</p>
+   <p style="margin-top:60px">______________________<br>Authorized signature</p><p style="color:#888;font-size:11px">Generated by MS ZENVORA Business</p>
+   <script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close();
+}
+function assetSheet(){
+  const C=()=>db.collection('companies').doc(cid).collection('assets');
+  const soon=a=>a.warranty&&daysBetween(today(),a.warranty)<=30&&daysBetween(today(),a.warranty)>=0;
+  const list=()=>`<h2>🪑 ${t('assets')} (${assets.length})</h2>${canManage()?`<button class="btn pri full" id="asNew" style="margin-bottom:12px">➕ ${t('addAsset')}</button>`:''}
+   <div class="card">${assets.length?assets.map(a=>`<div class="row" ${canManage()?`data-as="${esc(a.id)}" style="cursor:pointer"`:''}><div class="av" style="font-size:.7rem">${esc(a.tag)}</div><div class="mid"><b>${esc(a.name)}</b><small>${esc(a.location||'')}${a.to?' · '+esc(nameOf(a.to)):''}${soon(a)?' · ⚠️ '+t('warrSoon'):''}</small></div>${a.cost?`<div class="amt">${fmt(a.cost)}</div>`:''}</div>`).join(''):`<div class="empty">${t('noAssets')}</div>`}</div>`;
+  const form=a=>`<button class="btn sm" id="asBack">‹ ${t('back')}</button><h2 style="margin-top:10px">${a?t('editAsset'):t('addAsset')}</h2>
+   <div class="field"><label for="asN">${t('aName')}</label><input id="asN" maxlength="50" placeholder="${esc(t('aNamePh'))}" value="${esc(a?a.name:'')}"></div>
+   <div class="field"><label for="asL">${t('aLoc')}</label><input id="asL" maxlength="50" placeholder="${esc(t('aLocPh'))}" value="${esc(a?a.location||'':'')}"></div>
+   <div class="field"><label for="asT">${t('aTo')}</label><select id="asT"><option value="">${t('nobody')}</option>${members.map(m=>`<option value="${esc(m.uid)}" ${a&&a.to===m.uid?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="asC">${t('aCost')}</label><input id="asC" type="number" inputmode="numeric" value="${a&&a.cost?a.cost:''}"></div><div class="field" style="flex:1"><label for="asD">${t('aDate')}</label><input id="asD" type="date" value="${a&&a.date?a.date:today()}"></div></div>
+   <div class="field"><label for="asW">${t('aWarr')}</label><input id="asW" type="date" value="${a&&a.warranty?a.warranty:''}"></div>
+   <button class="btn pri full" id="asSave">${t('saveBtn')}</button>`;
+  openSheet(list(),(sh)=>{ let cur=null;
+    const go=h=>{ sh.innerHTML=h; bind(); };
+    const bind=()=>{
+      const n=sh.querySelector('#asNew'); if(n) n.onclick=()=>{ cur=null; go(form(null)); };
+      sh.querySelectorAll('[data-as]').forEach(x=>x.onclick=()=>{ cur=x.dataset.as; go(form(assets.find(a=>a.id===cur))); });
+      const bk=sh.querySelector('#asBack'); if(bk) bk.onclick=()=>go(list());
+      const sv=sh.querySelector('#asSave'); if(sv) sv.onclick=async()=>{ const name=sh.querySelector('#asN').value.trim(); if(!name) return;
+        const d={name,location:sh.querySelector('#asL').value.trim(),to:sh.querySelector('#asT').value,cost:Math.round(+sh.querySelector('#asC').value||0),date:sh.querySelector('#asD').value,warranty:sh.querySelector('#asW').value};
+        try{ if(cur) await C().doc(cur).update(d); else { const n2=assets.reduce((m,a)=>Math.max(m,+String(a.tag||'').replace(/\D/g,'')||0),0)+1; d.tag='A-'+String(n2).padStart(3,'0'); d.ts=Date.now(); await C().add(d); logAct('asset',d.tag+' · '+name,d.cost); }
+          toast(t('saved')); setTimeout(()=>go(list()),450); }catch(e){ toast(t('noPerm')); } };
+    }; bind(); });
+}
+function limitSheet(){
+  const L=co.limits||{};
+  openSheet(`<h2>📏 ${t('limits')}</h2><p class="muted" style="margin-top:-6px">${t('limitHint')}</p>${['admin','hod','staff'].map(r=>`<div class="field"><label for="lm_${r}">${t('r_'+r)}</label><input id="lm_${r}" type="number" inputmode="numeric" min="0" value="${+L[r]||0}"></div>`).join('')}<button class="btn pri full" id="lmS">${t('saveBtn')}</button>`,(sh,close)=>{
+    sh.querySelector('#lmS').onclick=async()=>{ const nl={}; ['admin','hod','staff'].forEach(r=>{ nl[r]=Math.max(0,Math.round(+sh.querySelector('#lm_'+r).value||0)); });
+      try{ await db.collection('companies').doc(cid).update({limits:nl}); logAct('limits',JSON.stringify(nl),0); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
   });
 }
 function billSheet(id){
@@ -579,7 +693,7 @@ function reportSheet(){
     return `<h2>📊 ${t('reports')}</h2><div class="field"><label for="rm">${t('month')}</label><input id="rm" type="month" value="${month}"></div>
      ${d.length?`<div class="card wallet"><small>${t('total')}</small><div class="big">${fmt(tot)}</div><small>${d.length} · ${t('fundsGiven')}: ${fmt(funds.filter(f=>String(f.date||'').startsWith(month)&&f.from!=='_co').reduce((s,f)=>s+(+f.amt||0),0))}</small></div>
      <button class="btn gold full" id="xl">📥 ${t('excel')}</button>
-     ${block(t('byDept'),sumBy(d,x=>x.dept))}${block(t('byCat'),sumBy(d,x=>catName(x.cat)))}${block(t('byPerson'),sumBy(d,x=>x.byName||nameOf(x.by)))}${vendors.length?block(t('byVendor'),sumBy(d.filter(x=>x.vendor),x=>vendorName(x.vendor))):''}`:`<div class="empty">${t('noData')}</div>`}`; };
+     ${block(t('byDept'),sumBy(d,x=>x.dept))}${block(t('byCat'),sumBy(d,x=>catName(x.cat)))}${block(t('byPerson'),sumBy(d,x=>x.byName||nameOf(x.by)))}${vendors.length?block(t('byVendor'),sumBy(d.filter(x=>x.vendor),x=>vendorName(x.vendor))):''}${vehicles.length?block(t('fleet'),sumBy(d.filter(x=>x.vehicle),x=>(vehicles.find(v=>v.id===x.vehicle)||{}).reg)):''}`:`<div class="empty">${t('noData')}</div>`}`; };
   openSheet(draw(),(sh)=>{
     const bindR=()=>{ sh.querySelector('#rm').onchange=e=>{ month=e.target.value||curMonth(); sh.innerHTML=draw(); bindR(); };
       const x=sh.querySelector('#xl'); if(x) x.onclick=()=>exportExcel(month,data()); };
@@ -590,7 +704,7 @@ function loadXlsx(){ return window.XLSX?Promise.resolve():new Promise((res,rej)=
 async function exportExcel(month,d){
   toast(t('makingXl'));
   try{ await loadXlsx();
-    const rows=d.map(x=>({Date:x.date,Person:x.byName||nameOf(x.by),Department:x.dept||'',Category:catName(x.cat),Details:x.note||'',Vendor:vendorName(x.vendor),Amount:+x.amt||0,Status:x.status,ApprovedBy:nameOf(x.decidedBy||''),Receipt:x.receipt?'Yes':'No'}));
+    const rows=d.map(x=>({Vehicle:x.vehicle?((vehicles.find(v=>v.id===x.vehicle)||{}).reg||''):'',Km:x.odo||'',Liters:x.liters||'',Date:x.date,Person:x.byName||nameOf(x.by),Department:x.dept||'',Category:catName(x.cat),Details:x.note||'',Vendor:vendorName(x.vendor),Amount:+x.amt||0,Status:x.status,ApprovedBy:nameOf(x.decidedBy||''),Receipt:x.receipt?'Yes':'No'}));
     const wb=XLSX.utils.book_new();
     const add=(name,arr)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(arr),name);
     add('Expenses',rows);
@@ -598,6 +712,7 @@ async function exportExcel(month,d){
     add('By Category',sumBy(d,x=>catName(x.cat)).map(([k,v])=>({Category:k,Amount:v})));
     add('By Person',sumBy(d,x=>x.byName||nameOf(x.by)).map(([k,v])=>({Person:k,Amount:v})));
     add('By Vendor',sumBy(d.filter(x=>x.vendor),x=>vendorName(x.vendor)).map(([k,v])=>({Vendor:k,Amount:v})));
+    add('By Vehicle',sumBy(d.filter(x=>x.vehicle),x=>(vehicles.find(v=>v.id===x.vehicle)||{}).reg).map(([k,v])=>({Vehicle:k,Amount:v})));
     add('Funds',funds.filter(f=>String(f.date||'').startsWith(month)).map(f=>({Date:f.date,From:nameOf(f.from),To:nameOf(f.to),Amount:+f.amt||0,Note:f.note||''})));
     XLSX.writeFile(wb,`${(co.name||'Company').replace(/[^A-Za-z0-9 -]/g,'')} - Expenses ${month}.xlsx`);
   }catch(e){ console.error(e); toast(t('err')); }
