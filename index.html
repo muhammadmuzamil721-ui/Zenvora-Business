@@ -56,7 +56,9 @@ nav button[aria-current="page"]{color:var(--navy);font-weight:700}
 nav i{font-style:normal;font-size:1.25rem}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
-.sheet h2{font-size:1.1rem;margin:0 0 12px}
+.sheet h2{font-size:1.1rem;margin:0 0 12px;padding-inline-end:44px}
+.sheet{position:relative}
+.sx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:1rem;cursor:pointer;z-index:2;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2430;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:30;max-width:90%}
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 .login img{width:120px;height:120px;border-radius:50%}
@@ -448,11 +450,20 @@ function expDetail(id){
     const d=sh.querySelector('#dD'); if(d) d.onclick=async()=>{ if(!confirm(t('delQ'))) return; try{ await db.collection('companies').doc(cid).collection('expenses').doc(id).delete(); close(); }catch(e){ toast(t('err')); } };
   });
 }
+const sheetStack=[]; let ignorePop=0;
 function openSheet(html,mount){
-  const bg=document.createElement('div'); bg.className='sheet-bg'; bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
-  document.body.appendChild(bg); bg.addEventListener('click',e=>{ if(e.target===bg) bg.remove(); });
-  const close=()=>bg.remove(); mount&&mount(bg.firstChild,close); return close;
+  const bg=document.createElement('div'); bg.className='sheet-bg';
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="sx" aria-label="${esc(t('close'))}">✕</button><div class="sc">${html}</div></div>`;
+  document.body.appendChild(bg);
+  let done=false;
+  const close=(fromPop)=>{ if(done) return; done=true; bg.remove(); const i=sheetStack.indexOf(close); if(i>=0) sheetStack.splice(i,1); if(!fromPop){ try{ if(history.state&&history.state.zbSheet){ ignorePop++; history.back(); } }catch(e){} } };
+  bg.addEventListener('click',e=>{ if(e.target===bg) close(); });
+  bg.querySelector('.sx').onclick=()=>close();
+  sheetStack.push(close); try{ history.pushState({zbSheet:true},''); }catch(e){}
+  mount&&mount(bg.querySelector('.sc'),()=>close()); return ()=>close();
 }
+window.addEventListener('popstate',()=>{ if(ignorePop>0){ ignorePop--; return; } const c=sheetStack[sheetStack.length-1]; if(c) c(true); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const c=sheetStack[sheetStack.length-1]; if(c) c(); } });
 function giveSheet(to,fromCo){
   const m=byUid(to); if(!m) return;
   openSheet(`<h2>${esc(fromCo?t('addCoFunds'):t('giveTitle',m.name||m.email))}</h2>${fromCo?`<p class="muted" style="margin-top:-6px">${t('addCoHint')}</p>`:''}
