@@ -153,7 +153,16 @@ const IC={
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
 const STR={
- en:{qaExp:'Expense',qaGive:'Give funds',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
+ en:{tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Attendance',segLeave:'Leave',segRoster:'Roster',segPay:'Salary',segMe:'My HR',
+  addEmp:'Add employee',editEmp:'Edit employee',eName:'Full name',eDesig:'Designation',eDesigPh:'Security guard, Driver',eJoin:'Joining date',ePhone:'Phone',eCnic:'CNIC',eEmerg:'Emergency contact',eBasic:'Basic salary (Rs)',
+  eAllow:'Allowances (Rs / month)',alPetrol:'Petrol',alMobile:'Mobile',alFood:'Food',alOther:'Other',eShift:'Usual shift',eOff:'Weekly off',eQuota:'Leave days per year',eLink:'App user (optional)',eDocs:'Documents',docType:'Document',docNo:'Number',docExp:'Expires on',addDoc:'Add document',
+  eActive:'Working',eLeft:'Left',noEmp:'No employees yet. Add guards, drivers and office staff, even if they don’t use the app.',empSaved:'Employee saved',
+  shM:'Morning',shE:'Evening',shN:'Night',shO:'Off',days7:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  attP:'Present',attA:'Absent',attL:'Late',attH:'Leave',attO:'Off',attSave:'Save attendance',attSaved:'Attendance saved',allPresent:'Mark all present',attSum:(p,a,l,h)=>`P ${p} · A ${a} · Late ${l} · Leave ${h}`,
+  lvReq:'Request leave',lvFor:'Employee',lvFrom:'From',lvTo:'To',lvType:'Type',lvCasual:'Casual',lvSick:'Sick',lvAnnual:'Annual',lvUnpaid:'Unpaid',lvReason:'Reason',lvSent:'Leave request sent',lvAdded:'Leave added',lvBal:(u,q)=>`Used ${u} of ${q} days this year`,lvNone:'No leave requests.',lvMine:'My leave',lvToApprove:'Leave waiting for you',lvDays:n=>`${n} day${n==1?'':'s'}`,
+  rsGen:'Fill from usual shifts',rsSaved:'Roster saved',rsTap:'Tap a box to change: Morning → Evening → Night → Off',rsMine:'My duty this month',
+  payCalc:'Salary for',payBasic:'Basic',payAllow:'Allowances',payAbs:'Absent cut',payAdv:'Advance cut',payNet:'Net',payFinal:'Publish salary slips',payDone:m=>`Salary slips for ${m} published`,payQ:m=>`Publish salary slips for ${m}? Staff will see their own slip.`,paySlips:'My salary slips',noSlips:'No salary slips yet.',
+  payNote:'Absent cut = basic ÷ 30 × absent days (3 lates = 1 absent). Advance cut = deductions recorded this month.',docAlert:(n,d)=>`${n}: ${d} expiring`,docExpired:(n,d)=>`${n}: ${d} expired`,myProfile:'My profile',notLinked:'Your HR record isn’t linked yet. Ask Admin to link it.',qaExp:'Expense',qaGive:'Give funds',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
   notifOn:'Turn on phone notifications',notifIsOn:'Phone notifications are on',notifDenied:'Notifications are blocked. Allow them in the browser / phone settings.',markRead:'Mark all as read',fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
   purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
   st_quotes:'Collecting quotes',st_po:'PO issued',st_received:'Received',st_paid:'Paid',st_cancelled:'Cancelled',cancelPR:'Cancel',noPR:'No purchase requests yet.',needQuotes:'Add at least one quotation',viewPO:'View PO',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / save PDF',
@@ -185,7 +194,16 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{qaExp:'Kharcha',qaGive:'Fund dein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
+ ru:{tHR:'Team & HR',segPeople:'App users',segEmp:'Employees',segAtt:'Haziri',segLeave:'Chutti',segRoster:'Roster',segPay:'Salary',segMe:'Mera HR',
+  addEmp:'Employee jorein',editEmp:'Employee badlein',eName:'Poora naam',eDesig:'Ohda',eDesigPh:'Security guard, Driver',eJoin:'Joining ki tareekh',ePhone:'Phone',eCnic:'CNIC',eEmerg:'Emergency contact',eBasic:'Basic salary (Rs)',
+  eAllow:'Allowances (Rs / mahina)',alPetrol:'Petrol',alMobile:'Mobile',alFood:'Khana',alOther:'Doosra',eShift:'Aam shift',eOff:'Hafte ki chutti',eQuota:'Saal ki chuttiyan',eLink:'App user (ikhtiyari)',eDocs:'Documents',docType:'Document',docNo:'Number',docExp:'Khatam hone ki tareekh',addDoc:'Document jorein',
+  eActive:'Kaam par',eLeft:'Chhor gaya',noEmp:'Abhi koi employee nahi. Guards, drivers aur office staff jorein, chahe woh app istemal na karte hon.',empSaved:'Employee save ho gaya',
+  shM:'Subah',shE:'Shaam',shN:'Raat',shO:'Chutti',days7:['Itwar','Pir','Mangal','Budh','Jumerat','Jumma','Hafta'],
+  attP:'Hazir',attA:'Ghair hazir',attL:'Late',attH:'Chutti',attO:'Off',attSave:'Haziri save karein',attSaved:'Haziri save ho gayi',allPresent:'Sab hazir',attSum:(p,a,l,h)=>`H ${p} · GH ${a} · Late ${l} · Chutti ${h}`,
+  lvReq:'Chutti ki darkhwast',lvFor:'Employee',lvFrom:'Kab se',lvTo:'Kab tak',lvType:'Qisam',lvCasual:'Casual',lvSick:'Bimari',lvAnnual:'Saalana',lvUnpaid:'Bina tankhwah',lvReason:'Wajah',lvSent:'Darkhwast bhej di',lvAdded:'Chutti jor di',lvBal:(u,q)=>`Is saal ${q} mein se ${u} din istemal`,lvNone:'Koi darkhwast nahi.',lvMine:'Meri chuttiyan',lvToApprove:'Aap ki approval ke liye chuttiyan',lvDays:n=>`${n} din`,
+  rsGen:'Aam shift se bharein',rsSaved:'Roster save ho gaya',rsTap:'Dabba dabayein: Subah → Shaam → Raat → Chutti',rsMine:'Is mahine meri duty',
+  payCalc:'Salary mahina',payBasic:'Basic',payAllow:'Allowances',payAbs:'Ghair hazri katauti',payAdv:'Advance katauti',payNet:'Net',payFinal:'Salary slips jari karein',payDone:m=>`${m} ki salary slips jari ho gayin`,payQ:m=>`${m} ki salary slips jari karein? Har staff apni slip dekh sakega.`,paySlips:'Meri salary slips',noSlips:'Abhi koi slip nahi.',
+  payNote:'Ghair hazri katauti = basic ÷ 30 × ghair hazir din (3 late = 1 ghair hazir). Advance katauti = is mahine darj katauti.',docAlert:(n,d)=>`${n}: ${d} khatam hone wala`,docExpired:(n,d)=>`${n}: ${d} khatam ho gaya`,myProfile:'Meri profile',notLinked:'Aap ka HR record abhi juda nahi. Admin se jorwayein.',qaExp:'Kharcha',qaGive:'Fund dein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
   notifOn:'Phone notifications on karein',notifIsOn:'Phone notifications on hain',notifDenied:'Notifications band hain. Browser / phone settings se Allow karein.',markRead:'Sab parh liye',fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
   purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
   st_quotes:'Quotes jama ho rahe',st_po:'PO jari',st_received:'Saaman mil gaya',st_paid:'Payment ho gayi',st_cancelled:'Cancel',cancelPR:'Cancel',noPR:'Abhi koi request nahi.',needQuotes:'Kam az kam ek quotation jorein',viewPO:'PO dekhein',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / PDF',
@@ -228,7 +246,8 @@ const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'')
 const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
-let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], tab='home', expFilter='all';
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], emps=[], leaves=[], myLeaves=[], hrSeg='', tab='home', expFilter='all';
+try{ hrSeg=sessionStorage.getItem('zb:hr')||''; }catch(e){}
 try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
 function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
@@ -332,6 +351,13 @@ function startFunds(){
   if(['finance','admin','hod'].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
   unsubs.push(C.collection('vehicles').onSnapshot(qs=>{ vehicles=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.reg).localeCompare(b.reg)); render(); },()=>{}));
   if(['finance','admin','hod'].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); render(); },()=>{})); }
+  const ec=C.collection('employees');
+  const eqry=canManage()?ec:me.role==='hod'?ec.where('dept','==',me.dept||'—'):ec.where('memberUid','==',user.uid);
+  unsubs.push(eqry.onSnapshot(qs=>{ emps=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
+  if(me.role==='hod'){ unsubs.push(ec.where('memberUid','==',user.uid).onSnapshot(qs=>{ qs.docs.forEach(d=>{ if(!emps.some(e=>e.id===d.id)) emps.push({id:d.id,...d.data()}); }); render(); },()=>{})); }
+  const lc=C.collection('leaves');
+  unsubs.push((canManage()?lc:lc.where('approver','==',user.uid)).onSnapshot(qs=>{ leaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
+  unsubs.push(lc.where('by','==',user.uid).onSnapshot(qs=>{ myLeaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
@@ -361,7 +387,7 @@ function render(){
   if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['finance','admin','hod'].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['finance','admin','hod'].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tHR'),leavesToApprove().length],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
   checkNewAlerts();
@@ -406,7 +432,45 @@ function billsView(){
    <h3>${t('monthly')}</h3><div class="card">${list.filter(x=>x.b.kind!=='renewal').map(row).join('')||`<div class="empty">${t('noBills')}</div>`}</div>
    <h3>${t('renewal')}</h3><div class="card">${list.filter(x=>x.b.kind==='renewal').map(row).join('')||`<div class="empty">—</div>`}</div>`;
 }
-function teamView(){
+const isHR=()=>me&&['finance','admin','hod'].includes(me.role);
+const myEmp=()=>emps.find(e=>e.memberUid===user.uid);
+const leavesToApprove=()=>leaves.filter(l=>l.status==='pending'&&l.approver===user.uid);
+const SH={M:'shM',E:'shE',N:'shN',O:'shO'};
+function hrView(){
+  const segs=isHR()?['people','emp','att','leave','roster','pay','me']:['me','people'];
+  if(!segs.includes(hrSeg)) hrSeg=segs[0];
+  const lab={people:t('segPeople'),emp:t('segEmp'),att:t('segAtt'),leave:t('segLeave')+(leavesToApprove().length?' ('+leavesToApprove().length+')':''),roster:t('segRoster'),pay:t('segPay'),me:t('segMe')};
+  const bar=`<div class="chips" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:6px">${segs.map(k=>`<button class="chip" data-hr="${k}" aria-pressed="${hrSeg===k}" style="white-space:nowrap">${esc(lab[k])}</button>`).join('')}</div>`;
+  let body='';
+  if(hrSeg==='people') body=peopleView(); else if(hrSeg==='emp') body=empListView(); else if(hrSeg==='att') body=`<div id="attBox"></div>`; else if(hrSeg==='leave') body=leaveView(); else if(hrSeg==='roster') body=`<div id="rsBox"></div>`; else if(hrSeg==='pay') body=`<div id="payBox"></div>`; else body=meHRView();
+  return bar+body;
+}
+function empListView(){
+  const list=emps.slice().sort((a,b)=>(a.active===false)-(b.active===false)||String(a.dept).localeCompare(b.dept)||String(a.name).localeCompare(b.name));
+  return `${canManage()?`<button class="btn pri full" id="empNew" style="margin:6px 0 12px">➕ ${t('addEmp')}</button>`:''}
+   <div class="card">${list.length?list.map(e=>{ const da=docAlerts(e); return `<div class="row" ${canManage()?`data-emp="${esc(e.id)}" style="cursor:pointer"`:''}><div class="av" style="${e.active===false?'opacity:.4':''}">${esc(initials(e.name))}</div><div class="mid"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}${e.dept?' · '+esc(e.dept):''}${e.memberUid?' · 📱':''}${da.length?' · ⚠️ '+esc(da[0].text):''}</small></div>${e.basic&&canManage()?`<div class="amt">${fmt(e.basic)}</div>`:''}</div>`; }).join(''):`<div class="empty">${t('noEmp')}</div>`}</div>`;
+}
+function docAlerts(e){ const out=[]; (e.docs||[]).forEach(d=>{ if(!d.expiry) return; const n=daysBetween(today(),d.expiry); if(n<0) out.push({text:t('docExpired',e.name,d.type),n}); else if(n<=30) out.push({text:t('docAlert',e.name,d.type),n}); }); return out; }
+function leaveDays(a,b){ return Math.max(1,daysBetween(a,b)+1); }
+function leaveUsed(eid){ const y=today().slice(0,4); return leaves.concat(myLeaves).filter((l,i,arr)=>arr.findIndex(x=>x.id===l.id)===i&&l.eid===eid&&l.status==='approved'&&String(l.from).startsWith(y)&&l.type!=='unpaid').reduce((s,l)=>s+(+l.days||0),0); }
+function leaveRow(l,act){ const e=emps.find(x=>x.id===l.eid); return `<div class="row"><div class="mid"><b>${esc(e?e.name:(l.byName||nameOf(l.by)))} · ${esc(t('lvDays',l.days))}</b><small>${esc(l.from)} → ${esc(l.to)} · ${esc(t('lv'+l.type[0].toUpperCase()+l.type.slice(1)))}${l.reason?' · '+esc(l.reason):''}</small></div><span class="st st-${l.status}">${t(l.status)}</span>${act&&l.status==='pending'?`<button class="btn sm" data-lvno="${esc(l.id)}">✕</button><button class="btn sm gold" data-lvok="${esc(l.id)}">✓</button>`:''}</div>`; }
+function leaveView(){
+  const appr=leavesToApprove(); const all=canManage()?leaves:leaves.filter(l=>l.approver===user.uid||l.dept===me.dept);
+  return `<button class="btn pri full" id="lvNew" style="margin:6px 0 12px">➕ ${t('lvReq')}</button>
+   ${appr.length?`<h3>${t('lvToApprove')}</h3><div class="card">${appr.map(l=>leaveRow(l,true)).join('')}</div>`:''}
+   <h3>${t('segLeave')}</h3><div class="card">${all.filter(l=>!appr.includes(l)).slice(0,40).map(l=>leaveRow(l,false)).join('')||`<div class="empty">${t('lvNone')}</div>`}</div>`;
+}
+function meHRView(){
+  const e=myEmp();
+  return `${e?`<h3>${t('myProfile')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(e.name))}</div><div class="mid"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}${e.dept?' · '+esc(e.dept):''}${e.join?' · '+esc(e.join):''}</small></div></div><div class="row"><div class="mid"><small>${esc(t('lvBal',leaveUsed(e.id),+e.quota||20))}</small></div></div></div>`:`<div class="card"><div class="empty">${t('notLinked')}</div></div>`}
+   <button class="btn pri full" id="lvNew" style="margin:12px 0">➕ ${t('lvReq')}</button>
+   <h3>${t('lvMine')}</h3><div class="card">${myLeaves.map(l=>leaveRow(l,false)).join('')||`<div class="empty">${t('lvNone')}</div>`}</div>
+   <h3>${t('rsMine')}</h3><div class="card" id="myRs"><div class="empty">${t('loading')}</div></div>
+   <h3>${t('paySlips')}</h3><div class="card" id="mySlips"><div class="empty">${t('loading')}</div></div>`;
+}
+function peopleView(){ return teamPeople(); }
+function teamView(){ return hrView(); }
+function teamPeople(){
   const nextRole=NEXT[me.role];
   const list=me.role==='finance'||me.role==='admin'?members.slice():[me,...descendants(me.uid)];
   list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
@@ -443,6 +507,13 @@ function bind(){
   root.querySelectorAll('[data-appr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); decide(b.dataset.appr,'approved'); });
   root.querySelectorAll('[data-rej]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); rejectSheet(b.dataset.rej); });
   const gb=$('#goBills'); if(gb) gb.onclick=()=>setTab('bills');
+  root.querySelectorAll('[data-hr]').forEach(b=>b.onclick=()=>{ hrSeg=b.dataset.hr; try{ sessionStorage.setItem('zb:hr',hrSeg); }catch(e){} render(); });
+  const en=$('#empNew'); if(en) en.onclick=()=>empSheet();
+  root.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>empSheet(b.dataset.emp));
+  const ln=$('#lvNew'); if(ln) ln.onclick=leaveSheet;
+  root.querySelectorAll('[data-lvok]').forEach(b=>b.onclick=()=>decideLeave(b.dataset.lvok,'approved'));
+  root.querySelectorAll('[data-lvno]').forEach(b=>b.onclick=()=>decideLeave(b.dataset.lvno,'rejected'));
+  if($('#attBox')) attView(); if($('#rsBox')) rosterView(); if($('#payBox')) payView(); if($('#myRs')) myHRLoad();
   const q=id=>$('#'+id); if(q('qaExp')) q('qaExp').onclick=expenseSheet; if(q('qaMine')) q('qaMine').onclick=()=>setTab('exp'); if(q('qaBills')) q('qaBills').onclick=()=>setTab('bills'); if(q('qaTeam')) q('qaTeam').onclick=()=>setTab('team'); if(q('qaRep')) q('qaRep').onclick=reportSheet; if(q('qaCo')) q('qaCo').onclick=()=>setTab('co');
   if(q('qaGive')) q('qaGive').onclick=()=>{ const tm=teamOf(user.uid); if(tm.length===1) giveSheet(tm[0].uid); else { const el=document.querySelector('[data-give]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); else setTab('team'); } };
   const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
@@ -591,6 +662,9 @@ function alertItems(){
   toApprove().forEach(x=>out.push({ic:'⏳',text:t('alApprove',nameOf(x.by),fmt(x.amt)),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.ts||0,keep:true,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   exps.filter(x=>x.by===user.uid&&x.status!=='pending'&&x.decidedBy&&x.decidedBy!==user.uid).forEach(x=>out.push({ic:x.status==='approved'?'✅':'❌',text:x.status==='approved'?t('alMineOk',fmt(x.amt),nameOf(x.decidedBy)):t('alMineNo',fmt(x.amt),nameOf(x.decidedBy),x.reason),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.decidedAt||0,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   funds.filter(f=>f.to===user.uid&&f.from!==user.uid).forEach(f=>out.push({ic:'💰',text:t('alFund',nameOf(f.from),fmt(f.amt)),sub:(f.note||'')+(f.date?' · '+f.date:''),ts:f.ts||0,go:()=>setTab('home')}));
+  leavesToApprove().forEach(l=>{ const e=emps.find(x=>x.id===l.eid); out.push({ic:'🏖',text:(e?e.name:l.byName)+' · '+t('lvDays',l.days),sub:l.from+' → '+l.to,ts:l.ts||0,keep:true,go:()=>{ hrSeg='leave'; setTab('team'); }}); });
+  if(isHR()) emps.filter(e=>e.active!==false).forEach(e=>docAlerts(e).forEach(a=>out.push({ic:'🪪',text:a.text,sub:'',ts:0,keep:true,go:()=>{ hrSeg='emp'; setTab('team'); }})));
+  myLeaves.filter(l=>l.status!=='pending'&&l.decidedBy&&l.decidedBy!==user.uid).forEach(l=>out.push({ic:l.status==='approved'?'✅':'❌',text:t('lvMine')+': '+t(l.status),sub:l.from+' → '+l.to,ts:l.decidedAt||0,go:()=>{ hrSeg='me'; setTab('team'); }}));
   if(canManage()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
     assets.filter(a=>a.warranty&&daysBetween(today(),a.warranty)<=30&&daysBetween(today(),a.warranty)>=0).forEach(a=>out.push({ic:'⚠️',text:t('alWarr',a.tag+' · '+a.name),sub:a.warranty,ts:0,keep:true,go:()=>assetSheet()})); }
   out.forEach(x=>{ x.isNew=x.keep||x.ts>seen; });
@@ -727,6 +801,139 @@ function limitSheet(){
     sh.querySelector('#lmS').onclick=async()=>{ const nl={}; ['admin','hod','staff'].forEach(r=>{ nl[r]=Math.max(0,Math.round(+sh.querySelector('#lm_'+r).value||0)); });
       try{ await db.collection('companies').doc(cid).update({limits:nl}); logAct('limits',JSON.stringify(nl),0); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
   });
+}
+function empSheet(id){
+  const e=id?emps.find(x=>x.id===id):null; const depts=Array.isArray(co.depts)?co.depts:[]; let docs=(e&&e.docs||[]).map(d=>({...d}));
+  const al=(e&&e.allow)||{};
+  const docRows=()=>docs.map((d,i)=>`<div style="display:flex;gap:6px;margin-bottom:6px"><input data-dt="${i}" value="${esc(d.type||'')}" placeholder="CNIC" style="flex:1.2;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px"><input data-dn="${i}" value="${esc(d.no||'')}" placeholder="${esc(t('docNo'))}" style="flex:1.2;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px"><input data-de="${i}" type="date" value="${esc(d.expiry||'')}" style="flex:1.3;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px"><button class="btn sm" data-dx="${i}">✕</button></div>`).join('');
+  const num=(id,lbl,v)=>`<div class="field" style="flex:1"><label for="${id}">${lbl}</label><input id="${id}" type="number" inputmode="numeric" value="${v||''}"></div>`;
+  openSheet(`<h2>${e?t('editEmp'):t('addEmp')}</h2>
+   <div class="field"><label for="eN">${t('eName')}</label><input id="eN" maxlength="50" value="${esc(e?e.name:'')}"></div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="eD">${t('eDesig')}</label><input id="eD" maxlength="40" placeholder="${esc(t('eDesigPh'))}" value="${esc(e?e.desig||'':'')}"></div><div class="field" style="flex:1"><label for="eDp">${t('dept')}</label><select id="eDp">${depts.map(d=>`<option ${(e?e.dept:me.dept)===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div></div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="eJ">${t('eJoin')}</label><input id="eJ" type="date" value="${esc(e?e.join||'':today())}"></div><div class="field" style="flex:1"><label for="eP">${t('ePhone')}</label><input id="eP" inputmode="tel" maxlength="20" value="${esc(e?e.phone||'':'')}"></div></div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="eC">${t('eCnic')}</label><input id="eC" maxlength="15" placeholder="42101-1234567-1" value="${esc(e?e.cnic||'':'')}"></div><div class="field" style="flex:1"><label for="eE">${t('eEmerg')}</label><input id="eE" maxlength="40" value="${esc(e?e.emerg||'':'')}"></div></div>
+   ${num('eB',t('eBasic'),e&&e.basic)}
+   <label style="font-size:.82rem;color:var(--muted);font-weight:600;margin:0 2px">${t('eAllow')}</label>
+   <div style="display:flex;gap:8px">${num('aP',t('alPetrol'),al.petrol)}${num('aM',t('alMobile'),al.mobile)}${num('aF',t('alFood'),al.food)}${num('aO',t('alOther'),al.other)}</div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="eS">${t('eShift')}</label><select id="eS">${['M','E','N'].map(k=>`<option value="${k}" ${(e&&e.shift||'M')===k?'selected':''}>${t(SH[k])}</option>`).join('')}</select></div><div class="field" style="flex:1"><label for="eO">${t('eOff')}</label><select id="eO">${t('days7').map((d,i)=>`<option value="${i}" ${(e&&e.off!=null?+e.off:0)===i?'selected':''}>${d}</option>`).join('')}</select></div>${num('eQ',t('eQuota'),e?e.quota:20)}</div>
+   <div class="field"><label for="eU">${t('eLink')}</label><select id="eU"><option value="">${t('nobody')}</option>${members.map(m=>`<option value="${esc(m.uid)}" ${e&&e.memberUid===m.uid?'selected':''}>${esc(m.name)} (${t('r_'+m.role)})</option>`).join('')}</select></div>
+   <div class="field"><label>${t('eDocs')}</label><div id="docRows">${docRows()}</div><button class="btn sm" id="docAdd">➕ ${t('addDoc')}</button></div>
+   ${e?`<div class="seg"><button data-act="1" aria-pressed="${e.active!==false}">${t('eActive')}</button><button data-act="0" aria-pressed="${e.active===false}">${t('eLeft')}</button></div>`:''}
+   <button class="btn pri full" id="eSave">${t('saveBtn')}</button>`,(sh,close)=>{
+    let active=e?e.active!==false:true;
+    const syncDocs=()=>{ docs=docs.map((d,i)=>({type:(sh.querySelector(`[data-dt="${i}"]`)||{}).value||'',no:(sh.querySelector(`[data-dn="${i}"]`)||{}).value||'',expiry:(sh.querySelector(`[data-de="${i}"]`)||{}).value||''})); };
+    const bindDocs=()=>{ sh.querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>{ syncDocs(); docs.splice(+b.dataset.dx,1); sh.querySelector('#docRows').innerHTML=docRows(); bindDocs(); }); };
+    bindDocs();
+    sh.querySelector('#docAdd').onclick=()=>{ syncDocs(); if(docs.length<6) docs.push({type:'',no:'',expiry:''}); sh.querySelector('#docRows').innerHTML=docRows(); bindDocs(); };
+    sh.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ active=b.dataset.act==='1'; sh.querySelectorAll('[data-act]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    sh.querySelector('#eSave').onclick=async()=>{ const name=sh.querySelector('#eN').value.trim(); if(!name){ sh.querySelector('#eN').focus(); return; } syncDocs();
+      const v=id=>Math.max(0,Math.round(+sh.querySelector('#'+id).value||0));
+      const d={name,desig:sh.querySelector('#eD').value.trim(),dept:sh.querySelector('#eDp').value,join:sh.querySelector('#eJ').value,phone:sh.querySelector('#eP').value.trim(),cnic:sh.querySelector('#eC').value.trim(),emerg:sh.querySelector('#eE').value.trim(),basic:v('eB'),allow:{petrol:v('aP'),mobile:v('aM'),food:v('aF'),other:v('aO')},shift:sh.querySelector('#eS').value,off:+sh.querySelector('#eO').value,quota:v('eQ')||20,memberUid:sh.querySelector('#eU').value,docs:docs.filter(x=>x.type||x.no||x.expiry),active};
+      try{ const C=db.collection('companies').doc(cid).collection('employees'); if(e) await C.doc(e.id).update(d); else await C.add({...d,ts:Date.now()}); logAct('employee',name,0); close(); toast(t('empSaved')); }catch(err){ console.error(err); toast(t('noPerm')); } };
+  });
+}
+async function attView(){
+  const box=$('#attBox'); if(!box) return; const depts=Array.isArray(co.depts)?co.depts:[];
+  let date=attView.date||today(), dept=me.role==='hod'?me.dept:(attView.dept||depts[0]||'');
+  const draw=async()=>{
+    const list=emps.filter(e=>e.active!==false&&e.dept===dept);
+    let marks={}; try{ const s2=await db.collection('companies').doc(cid).collection('attendance').doc(date+'_'+dept).get(); if(s2.exists) marks=s2.data().marks||{}; }catch(err){}
+    const wd=new Date(date+'T00:00:00').getDay();
+    list.forEach(e=>{ if(!marks[e.id]) marks[e.id]=(+e.off===wd?'O':'P'); });
+    const cnt=k=>Object.values(marks).filter(v=>v===k).length;
+    box.innerHTML=`<div style="display:flex;gap:8px;margin:6px 0 10px"><input id="atD" type="date" value="${date}" max="${today()}" style="flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px">${me.role!=='hod'?`<select id="atDp" style="flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px">${depts.map(d=>`<option ${d===dept?'selected':''}>${esc(d)}</option>`).join('')}</select>`:''}</div>
+     <p class="muted" style="margin:0 2px 8px;font-size:.85rem">${esc(t('attSum',cnt('P'),cnt('A'),cnt('L'),cnt('H')))}</p>
+     <div class="card">${list.length?list.map(e=>`<div class="row" style="flex-wrap:wrap"><div class="mid" style="min-width:120px"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}</small></div><div class="chips">${['P','A','L','H','O'].map(k=>`<button class="chip" data-am="${esc(e.id)}" data-v="${k}" aria-pressed="${marks[e.id]===k}" style="padding:5px 9px">${k==='P'?'✓':k==='A'?'✗':k==='L'?'⏰':k==='H'?'🏖':'—'}</button>`).join('')}</div></div>`).join(''):`<div class="empty">${t('noEmp')}</div>`}</div>
+     ${list.length?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="atAll" style="flex:1">${t('allPresent')}</button><button class="btn pri" id="atSave" style="flex:1">${t('attSave')}</button></div><p class="muted" style="font-size:.78rem;margin:8px 2px">✓ ${t('attP')} · ✗ ${t('attA')} · ⏰ ${t('attL')} · 🏖 ${t('attH')} · — ${t('attO')}</p>`:''}`;
+    box.querySelector('#atD').onchange=ev=>{ date=attView.date=ev.target.value||today(); draw(); };
+    const dp=box.querySelector('#atDp'); if(dp) dp.onchange=ev=>{ dept=attView.dept=ev.target.value; draw(); };
+    box.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{ marks[b.dataset.am]=b.dataset.v; box.querySelectorAll(`[data-am="${b.dataset.am}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    const all=box.querySelector('#atAll'); if(all) all.onclick=()=>{ list.forEach(e=>{ if(marks[e.id]!=='O'&&marks[e.id]!=='H') marks[e.id]='P'; }); box.querySelectorAll('[data-am]').forEach(x=>x.setAttribute('aria-pressed',marks[x.dataset.am]===x.dataset.v)); };
+    const sv=box.querySelector('#atSave'); if(sv) sv.onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('attendance').doc(date+'_'+dept).set({date,month:date.slice(0,7),dept,marks,by:user.uid,ts:Date.now()}); logAct('attendance',dept+' · '+date,0); toast(t('attSaved')); }catch(err){ toast(t('noPerm')); } };
+  };
+  draw();
+}
+function leaveSheet(){
+  const pick=isHR()?emps.filter(e=>e.active!==false&&(canManage()||e.dept===me.dept)):[];
+  const mine=myEmp();
+  openSheet(`<h2>${t('lvReq')}</h2>
+   ${pick.length?`<div class="field"><label for="lvE">${t('lvFor')}</label><select id="lvE">${mine?`<option value="${esc(mine.id)}">${esc(mine.name)} (${t('you')})</option>`:''}${pick.filter(e=>!mine||e.id!==mine.id).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div>`:''}
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="lvF">${t('lvFrom')}</label><input id="lvF" type="date" value="${today()}"></div><div class="field" style="flex:1"><label for="lvT">${t('lvTo')}</label><input id="lvT" type="date" value="${today()}"></div></div>
+   <div class="field"><label>${t('lvType')}</label><div class="chips" id="lvTy">${['casual','sick','annual','unpaid'].map((k,i)=>`<button class="chip" data-ty="${k}" aria-pressed="${i===0}">${t('lv'+k[0].toUpperCase()+k.slice(1))}</button>`).join('')}</div></div>
+   <div class="field"><label for="lvR">${t('lvReason')}</label><input id="lvR" maxlength="80"></div>
+   <button class="btn gold full" id="lvGo">${t('send')}</button>`,(sh,close)=>{
+    let type='casual'; sh.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{ type=b.dataset.ty; sh.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    sh.querySelector('#lvGo').onclick=async()=>{ const from=sh.querySelector('#lvF').value, to=sh.querySelector('#lvT').value; if(!from||!to||to<from){ toast(t('err')); return; }
+      const eid=(sh.querySelector('#lvE')||{}).value||(mine?mine.id:''); const e=emps.find(x=>x.id===eid);
+      const forOther=e&&e.memberUid!==user.uid&&isHR();
+      const status=forOther?'approved':(me.parent?'pending':'approved'); const approver=forOther?user.uid:(me.parent||user.uid);
+      try{ await db.collection('companies').doc(cid).collection('leaves').add({eid:eid||'',by:user.uid,byName:me.name||'',approver,dept:e?e.dept:(me.dept||''),from,to,days:leaveDays(from,to),type,reason:sh.querySelector('#lvR').value.trim(),status,ts:Date.now(),decidedBy:status==='approved'?user.uid:''});
+        logAct('leave',(e?e.name:me.name)+' · '+from,0); close(); toast(status==='approved'?t('lvAdded'):t('lvSent')); }catch(err){ console.error(err); toast(t('noPerm')); } };
+  });
+}
+async function decideLeave(id,status){ try{ await db.collection('companies').doc(cid).collection('leaves').doc(id).update({status,decidedBy:user.uid,decidedAt:Date.now()}); toast(status==='approved'?t('didApprove'):t('didReject')); }catch(e){ toast(t('noPerm')); } }
+function monthDays(m){ return new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(); }
+async function rosterView(){
+  const box=$('#rsBox'); if(!box) return; const depts=Array.isArray(co.depts)?co.depts:[];
+  let month=rosterView.month||curMonth(), dept=me.role==='hod'?me.dept:(rosterView.dept||depts[0]||'');
+  const draw=async()=>{
+    const list=emps.filter(e=>e.active!==false&&e.dept===dept); const nd=monthDays(month);
+    let shifts={}; try{ const s2=await db.collection('companies').doc(cid).collection('roster').doc(month+'_'+dept).get(); if(s2.exists) shifts=s2.data().shifts||{}; }catch(err){}
+    const cell=(e,d)=>(shifts[e.id]&&shifts[e.id][d])||'';
+    box.innerHTML=`<div style="display:flex;gap:8px;margin:6px 0 10px"><input id="rsM" type="month" value="${month}" style="flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px">${me.role!=='hod'?`<select id="rsDp" style="flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px">${depts.map(d=>`<option ${d===dept?'selected':''}>${esc(d)}</option>`).join('')}</select>`:''}</div>
+     ${list.length?`<p class="muted" style="font-size:.8rem;margin:0 2px 8px">${t('rsTap')}</p><div class="card" style="overflow-x:auto;padding:8px"><table style="border-collapse:collapse;font-size:.75rem"><tr><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px">${t('segEmp')}</th>${Array.from({length:nd},(_,i)=>`<th style="padding:2px 3px;color:var(--muted)">${i+1}</th>`).join('')}</tr>
+      ${list.map(e=>`<tr><td style="position:sticky;left:0;background:var(--card);padding:4px 6px;white-space:nowrap;font-weight:700">${esc(e.name.split(' ')[0])}</td>${Array.from({length:nd},(_,i)=>{ const v=cell(e,i+1); return `<td style="padding:1px"><button data-rc="${esc(e.id)}" data-d="${i+1}" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:${v==='O'?'var(--soft)':v==='N'?'#1B2B4D':v==='E'?'#F3E7C7':v==='M'?'#E3F4EA':'transparent'};color:${v==='N'?'#fff':'var(--ink)'};font-size:.7rem;font-weight:700;cursor:pointer">${v||'·'}</button></td>`; }).join('')}</tr>`).join('')}</table></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="rsGen" style="flex:1">${t('rsGen')}</button><button class="btn pri" id="rsSave" style="flex:1">${t('saveBtn')}</button></div>
+      <p class="muted" style="font-size:.78rem;margin:8px 2px">M ${t('shM')} · E ${t('shE')} · N ${t('shN')} · O ${t('shO')}</p>`:`<div class="card"><div class="empty">${t('noEmp')}</div></div>`}`;
+    box.querySelector('#rsM').onchange=ev=>{ month=rosterView.month=ev.target.value||curMonth(); draw(); };
+    const dp=box.querySelector('#rsDp'); if(dp) dp.onchange=ev=>{ dept=rosterView.dept=ev.target.value; draw(); };
+    const order=['M','E','N','O'];
+    box.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{ const id=b.dataset.rc, d=+b.dataset.d; shifts[id]=shifts[id]||{}; const cur=shifts[id][d]||''; const nx=order[(order.indexOf(cur)+1)%4]; shifts[id][d]=nx; b.textContent=nx; b.style.background=nx==='O'?'var(--soft)':nx==='N'?'#1B2B4D':nx==='E'?'#F3E7C7':'#E3F4EA'; b.style.color=nx==='N'?'#fff':'var(--ink)'; });
+    const g=box.querySelector('#rsGen'); if(g) g.onclick=()=>{ list.forEach(e=>{ shifts[e.id]={}; for(let d=1;d<=nd;d++){ const wd=new Date(+month.slice(0,4),+month.slice(5,7)-1,d).getDay(); shifts[e.id][d]=+e.off===wd?'O':(e.shift||'M'); } }); const keep={...shifts}; draw2(keep); };
+    const draw2=k=>{ shifts=k; const saveRef=box.querySelector('#rsSave'); box.querySelectorAll('[data-rc]').forEach(b=>{ const v=shifts[b.dataset.rc][+b.dataset.d]; b.textContent=v; b.style.background=v==='O'?'var(--soft)':v==='N'?'#1B2B4D':v==='E'?'#F3E7C7':'#E3F4EA'; b.style.color=v==='N'?'#fff':'var(--ink)'; }); };
+    const sv=box.querySelector('#rsSave'); if(sv) sv.onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('roster').doc(month+'_'+dept).set({month,dept,shifts,by:user.uid,ts:Date.now()}); logAct('roster',dept+' · '+month,0); toast(t('rsSaved')); }catch(err){ toast(t('noPerm')); } };
+  };
+  draw();
+}
+async function calcPayroll(month){
+  let att=[]; try{ const qs=await db.collection('companies').doc(cid).collection('attendance').where('month','==',month).get(); att=qs.docs.map(d=>d.data()); }catch(err){}
+  return emps.filter(e=>e.active!==false).map(e=>{
+    let A=0,L=0; att.forEach(a=>{ const v=(a.marks||{})[e.id]; if(v==='A') A++; else if(v==='L') L++; });
+    const unpaid=leaves.concat(myLeaves).filter(l=>l.eid===e.id&&l.status==='approved'&&l.type==='unpaid'&&String(l.from).startsWith(month)).reduce((s,l)=>s+(+l.days||0),0);
+    const absDays=A+Math.floor(L/3)+unpaid; const basic=+e.basic||0; const al=e.allow||{}; const allow=(+al.petrol||0)+(+al.mobile||0)+(+al.food||0)+(+al.other||0);
+    const absCut=Math.round(basic/30*absDays);
+    const adv=e.memberUid?advs.filter(a=>a.to===e.memberUid).reduce((s,a)=>s+(a.rec||[]).filter(r=>String(r.date).startsWith(month)).reduce((x,r)=>x+(+r.amt||0),0),0):0;
+    return {eid:e.id,name:e.name,desig:e.desig||'',dept:e.dept||'',memberUid:e.memberUid||'',basic,allow,absDays,lates:L,absCut,adv,net:Math.max(0,basic+allow-absCut-adv)};
+  });
+}
+async function payView(){
+  const box=$('#payBox'); if(!box) return; let month=payView.month||curMonth();
+  const draw=async()=>{
+    if(!canManage()){ box.innerHTML=`<div class="card"><div class="empty">${t('onlyFinance')}</div></div>`; return; }
+    const rows=await calcPayroll(month); const tot=rows.reduce((s,r)=>s+r.net,0);
+    box.innerHTML=`<div class="field" style="margin-top:6px"><label for="pyM">${t('payCalc')}</label><input id="pyM" type="month" value="${month}"></div>
+     <div class="card wallet"><small>${t('payNet')}</small><div class="big">${fmt(tot)}</div><small>${rows.length} · ${t('segEmp')}</small></div>
+     <div class="card">${rows.map(r=>`<div class="row"><div class="mid"><b>${esc(r.name)}</b><small>${t('payBasic')} ${fmt(r.basic)} + ${fmt(r.allow)}${r.absCut?' − '+fmt(r.absCut)+' ('+r.absDays+')':''}${r.adv?' − '+t('payAdv')+' '+fmt(r.adv):''}</small></div><div class="amt">${fmt(r.net)}</div></div>`).join('')||`<div class="empty">${t('noEmp')}</div>`}</div>
+     <p class="muted" style="font-size:.78rem;margin:8px 2px">${t('payNote')}</p>
+     ${rows.length?`<div style="display:flex;gap:8px"><button class="btn" id="pyXl" style="flex:1">📥 ${t('excel')}</button><button class="btn gold" id="pyPub" style="flex:1">${t('payFinal')}</button></div>`:''}`;
+    box.querySelector('#pyM').onchange=ev=>{ month=payView.month=ev.target.value||curMonth(); draw(); };
+    const xl=box.querySelector('#pyXl'); if(xl) xl.onclick=async()=>{ toast(t('makingXl')); try{ await loadXlsx(); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.map(r=>({Name:r.name,Designation:r.desig,Department:r.dept,Basic:r.basic,Allowances:r.allow,'Absent days':r.absDays,Lates:r.lates,'Absent cut':r.absCut,'Advance cut':r.adv,Net:r.net}))),'Salary'); XLSX.writeFile(wb,`${(co.name||'Company').replace(/[^A-Za-z0-9 -]/g,'')} - Salary ${month}.xlsx`); }catch(err){ toast(t('err')); } };
+    const pb=box.querySelector('#pyPub'); if(pb) pb.onclick=async()=>{ if(!confirm(t('payQ',month))) return;
+      try{ const P=db.collection('companies').doc(cid).collection('payroll').doc(month); const b=db.batch(); b.set(P,{month,total:tot,count:rows.length,by:user.uid,ts:Date.now()}); rows.forEach(r=>b.set(P.collection('slips').doc(r.eid),{...r,month,ts:Date.now()})); await b.commit(); logAct('payroll',month,tot); toast(t('payDone',month)); }catch(err){ console.error(err); toast(t('noPerm')); } };
+  };
+  draw();
+}
+async function myHRLoad(){
+  const e=myEmp(); const rs=$('#myRs'), sl=$('#mySlips');
+  if(!e){ if(rs) rs.innerHTML=`<div class="empty">—</div>`; if(sl) sl.innerHTML=`<div class="empty">—</div>`; return; }
+  try{ const m=curMonth(); const s2=await db.collection('companies').doc(cid).collection('roster').doc(m+'_'+e.dept).get(); const sh=s2.exists?((s2.data().shifts||{})[e.id]||{}):{}; const nd=monthDays(m); const td=+today().slice(8);
+    if(rs) rs.innerHTML=Object.keys(sh).length?`<div class="chips" style="padding:8px 0">${Array.from({length:nd},(_,i)=>{ const v=sh[i+1]||''; return `<span class="chip" style="${i+1===td?'outline:2px solid var(--gold);':''}padding:4px 8px">${i+1}: ${v?esc(t(SH[v])):'·'}</span>`; }).join('')}</div>`:`<div class="empty">—</div>`;
+  }catch(err){ if(rs) rs.innerHTML=`<div class="empty">—</div>`; }
+  try{ const qs=await db.collectionGroup?null:null; }catch(err){}
+  try{ const months=[]; const d=new Date(); for(let i=0;i<6;i++){ months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); d.setMonth(d.getMonth()-1); }
+    const slips=[]; for(const m of months){ try{ const s3=await db.collection('companies').doc(cid).collection('payroll').doc(m).collection('slips').doc(e.id).get(); if(s3.exists) slips.push(s3.data()); }catch(err){} }
+    if(sl) sl.innerHTML=slips.length?slips.map(r=>`<div class="row"><div class="mid"><b>${esc(r.month)}</b><small>${t('payBasic')} ${fmt(r.basic)} + ${fmt(r.allow)}${r.absCut?' − '+fmt(r.absCut):''}${r.adv?' − '+fmt(r.adv):''}</small></div><div class="amt">${fmt(r.net)}</div></div>`).join(''):`<div class="empty">${t('noSlips')}</div>`;
+  }catch(err){ if(sl) sl.innerHTML=`<div class="empty">${t('noSlips')}</div>`; }
 }
 function billSheet(id){
   const b=id?bills.find(x=>x.id===id):null; let kind=b?b.kind||'monthly':'monthly'; const depts=Array.isArray(co.depts)?co.depts:[];
