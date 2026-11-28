@@ -91,7 +91,14 @@ const ROLES=['finance','admin','hod','staff'];
 const NEXT={finance:'admin',admin:'hod',hod:'staff'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities','Finance'];
 const STR={
- en:{cats:{maint:'Maintenance',fuel:'Fuel',cafe:'Cafeteria / pantry',station:'Stationery / printing',courier:'Courier',house:'Housekeeping',security:'Security items',utility:'Utility bills',travel:'Travel',events:'Events / guests',repair:'Repairs',other:'Other'},
+ en:{tBills:'Bills',monthly:'Monthly',renewal:'Renewal',addBill:'Add bill / renewal',billName:'Name',billNamePh:'K-Electric, Generator AMC',kind:'Type',dueDay:'Due day each month (1-31)',dueDate:'Next due date',every:'Renews every (months)',billAmt:'Usual amount (Rs)',vendor:'Vendor',noVendor:'— none —',
+  payBill:'Pay',paidMonth:'Paid this month',dueIn:d=>d<0?`${-d} days late`:d===0?'Due today':`Due in ${d} days`,billPaid:'Payment recorded',noBills:'No bills yet. Add electricity, gas, rent, AMCs and licenses.',delBill:'Delete',editBill:'Edit bill',billsDue:n=>`${n} bills / renewals need attention`,
+  vendors:'Vendors',addVendor:'Add vendor',vName:'Vendor name',vType:'What they supply',vTypePh:'Guards, AC service, diesel',vPhone:'Phone',noVendors:'No vendors yet.',
+  advances:'Staff advances',addAdv:'Give an advance',advTo:'To',advAmt:'Advance amount',advDed:'Monthly deduction',advLeft:x=>`${x} left`,recover:'Record deduction',recovered:'Deduction recorded',noAdv:'No advances.',myAdv:'My advances',advDone:'Fully recovered',
+  closing:'Monthly closing',closedUntil:m=>m?`Closed up to ${m}`:'No month closed yet',closeMonth:'Close month',closeQ:m=>`Close ${m}? No one can add or change expenses for it after this.`,closedOk:m=>`${m} closed`,monthClosed:'This month is closed. Choose a later date.',
+  activity:'Activity log',noActivity:'No activity yet.',
+  reports:'Reports',month:'Month',byDept:'By department',byCat:'By category',byPerson:'By person',byVendor:'By vendor',total:'Total',excel:'Download Excel',makingXl:'Preparing Excel…',noData:'No approved expenses in this month.',fundsGiven:'Funds given',
+  open:'Open',close:'Close',hubTitle:'Tools',cats:{maint:'Maintenance',fuel:'Fuel',cafe:'Cafeteria / pantry',station:'Stationery / printing',courier:'Courier',house:'Housekeeping',security:'Security items',utility:'Utility bills',travel:'Travel',events:'Events / guests',repair:'Repairs',other:'Other'},
   tExp:'Expenses',newExp:'New expense',cat:'Category',desc:'Details',descPh:'AC service, 2nd floor',date:'Date',receipt:'Receipt photo',receiptReq:n=>`Receipt is required for ${n} or more`,receiptOpt:'Receipt photo (optional)',
   submit:'Send for approval',submitSelf:'Save expense',subSent:n=>`Sent to ${n} for approval`,subSaved:'Expense saved',
   pending:'Pending',approved:'Approved',rejected:'Rejected',spent:'Spent',awaiting:n=>`Waiting for ${n}`,approvedBy:n=>`Approved by ${n}`,rejectedBy:(n,r)=>`Rejected by ${n}${r?': '+r:''}`,
@@ -111,7 +118,14 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{cats:{maint:'Maintenance',fuel:'Petrol / diesel',cafe:'Cafeteria / pantry',station:'Stationery / printing',courier:'Courier',house:'Safai / housekeeping',security:'Security saaman',utility:'Bijli / gas / paani bills',travel:'Safar',events:'Events / mehman',repair:'Marammat',other:'Doosra'},
+ ru:{tBills:'Bills',monthly:'Mahana',renewal:'Renewal',addBill:'Bill / renewal jorein',billName:'Naam',billNamePh:'K-Electric, Generator AMC',kind:'Qisam',dueDay:'Har mahine ki tareekh (1-31)',dueDate:'Agli tareekh',every:'Har kitne mahine baad',billAmt:'Aam raqam (Rs)',vendor:'Vendor',noVendor:'— koi nahi —',
+  payBill:'Pay',paidMonth:'Is mahine bhar diya',dueIn:d=>d<0?`${-d} din late`:d===0?'Aaj dena hai':`${d} din mein`,billPaid:'Payment darj ho gayi',noBills:'Abhi koi bill nahi. Bijli, gas, kiraya, AMC aur license jorein.',delBill:'Delete',editBill:'Bill badlein',billsDue:n=>`${n} bills / renewals par dhyan dein`,
+  vendors:'Vendors',addVendor:'Vendor jorein',vName:'Vendor ka naam',vType:'Kya dete hain',vTypePh:'Guards, AC service, diesel',vPhone:'Phone',noVendors:'Abhi koi vendor nahi.',
+  advances:'Staff advance',addAdv:'Advance dein',advTo:'Kis ko',advAmt:'Advance ki raqam',advDed:'Mahana katauti',advLeft:x=>`${x} baqi`,recover:'Katauti darj karein',recovered:'Katauti darj ho gayi',noAdv:'Koi advance nahi.',myAdv:'Mera advance',advDone:'Poora wapas',
+  closing:'Mahana closing',closedUntil:m=>m?`${m} tak band`:'Abhi koi mahina band nahi',closeMonth:'Mahina band karein',closeQ:m=>`${m} band karein? Is ke baad us mahine ka koi kharcha jor ya badal nahi sakega.`,closedOk:m=>`${m} band ho gaya`,monthClosed:'Yeh mahina band hai. Baad ki tareekh chunein.',
+  activity:'Activity log',noActivity:'Abhi koi activity nahi.',
+  reports:'Reports',month:'Mahina',byDept:'Department wise',byCat:'Category wise',byPerson:'Shakhs wise',byVendor:'Vendor wise',total:'Kul',excel:'Excel download',makingXl:'Excel ban raha hai…',noData:'Is mahine koi approved kharcha nahi.',fundsGiven:'Diye gaye fund',
+  open:'Kholein',close:'Band',hubTitle:'Tools',cats:{maint:'Maintenance',fuel:'Petrol / diesel',cafe:'Cafeteria / pantry',station:'Stationery / printing',courier:'Courier',house:'Safai / housekeeping',security:'Security saaman',utility:'Bijli / gas / paani bills',travel:'Safar',events:'Events / mehman',repair:'Marammat',other:'Doosra'},
   tExp:'Kharche',newExp:'Naya kharcha',cat:'Category',desc:'Tafseel',descPh:'AC service, doosri manzil',date:'Tareekh',receipt:'Raseed ki photo',receiptReq:n=>`${n} ya zyada par raseed lazmi hai`,receiptOpt:'Raseed ki photo (ikhtiyari)',
   submit:'Approval ke liye bhejein',submitSelf:'Kharcha save karein',subSent:n=>`${n} ko approval ke liye bhej diya`,subSaved:'Kharcha save ho gaya',
   pending:'Pending',approved:'Approved',rejected:'Rejected',spent:'Kharch',awaiting:n=>`${n} ki approval ka intezar`,approvedBy:n=>`${n} ne approve kiya`,rejectedBy:(n,r)=>`${n} ne reject kiya${r?': '+r:''}`,
@@ -142,8 +156,8 @@ const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'')
 const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
-let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], tab='home', expFilter='all';
-try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], tab='home', expFilter='all';
+try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
 function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
 const root=$('#root');
@@ -241,6 +255,11 @@ function startFunds(){
   const eq=mode==='all'?ecol:ecol.where('viewers','array-contains',user.uid);
   const eu=eq.onSnapshot(qs=>{ exps=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },e=>console.error(e));
   unsubs.push(eu);
+  const C=db.collection('companies').doc(cid);
+  unsubs.push(C.collection('vendors').onSnapshot(qs=>{ vendors=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
+  if(['finance','admin','hod'].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
+  const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
+  unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
   if(['finance','admin','hod'].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
 }
@@ -263,10 +282,11 @@ function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
 function render(){
   if(!co||!me){ return; }
   let body='';
-  if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='team') body=teamView(); else body=coView();
+  if(tab==='bills'&&!['finance','admin','hod'].includes(me.role)) tab='home';
+  if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='home'||tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">+</button>`:''}
-  <nav>${[['home','🏠',t('tHome')],['exp','🧾',t('tExp')+(toApprove().length?' ('+toApprove().length+')':'')],['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
+  <nav>${[['home','🏠',t('tHome')],['exp','🧾',t('tExp')+(toApprove().length?' ('+toApprove().length+')':'')],...(['finance','admin','hod'].includes(me.role)?[['bills','📅',t('tBills')+(billAlerts().length?' ('+billAlerts().length+')':'')]]:[]),['team','👥',t('tTeam')],['co','🏢',t('tCo')]].map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}><i>${i}</i>${l}</button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   bind();
 }
@@ -276,6 +296,8 @@ function homeView(){
   return `<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
    <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('given')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('spent')}</small><b>${fmt(w.sp)}</b></div><div><small>${t('pending')}</small><b>${fmt(w.pend)}</b></div></div></div>
    ${toApprove().length?`<button class="alert" id="goAppr">⏳ ${esc(t('pendingN',toApprove().length))} ›</button>`:''}
+   ${canManage()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
+   ${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).length?`<h3>${t('myAdv')}</h3><div class="card">${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).map(a=>`<div class="row"><div class="mid"><b>${fmt(a.amt)}</b><small>${esc(a.date||'')}${a.ded?' · '+t('advDed')+' '+fmt(a.ded):''}</small></div><div class="amt">${esc(t('advLeft',fmt(advLeft(a))))}</div></div>`).join('')}</div>`:''}
    ${me.role==='finance'?`<button class="btn full" id="addCo" style="margin-bottom:4px">🏦 ${t('addCoFunds')}</button>`:''}
    ${me.role!=='staff'?`<h3>${t('myTeam')}</h3><div class="card">${team.length?team.map(m=>{ const mw=walletOf(m.uid); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}</small></div><div class="amt">${fmt(mw.bal)}</div><button class="btn sm gold" data-give="${esc(m.uid)}">${t('give')}</button></div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`:''}
    <h3>${t('recent')}</h3><div class="card">${moves.length?moves.map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt ${f.to===user.uid?'pos':f.from===user.uid?'neg':''}">${fmt(f.amt)}</div></div>`).join(''):`<div class="empty">${t('noMoves')}</div>`}</div>`;
@@ -293,6 +315,14 @@ function expView(){
    <h3>${t('myExp')}</h3><div class="card">${mine.length?mine.map(x=>expRow(x,true)).join(''):`<div class="empty">${t('noExp')}</div>`}</div>
    ${me.role!=='staff'?`<h3>${t('teamExp')}</h3><div class="card">${team.length?team.map(x=>expRow(x,false)).join(''):`<div class="empty">—</div>`}</div>`:''}`;
 }
+const advLeft=a=>Math.max(0,(+a.amt||0)-(Array.isArray(a.rec)?a.rec.reduce((s,r)=>s+(+r.amt||0),0):0));
+function billsView(){
+  const list=bills.map(b=>({b,d:billDue(b)})).sort((a,b)=>(a.d?a.d.days:999)-(b.d?b.d.days:999));
+  const row=({b,d})=>`<div class="row"><div class="mid" ${canManage()?`data-billedit="${esc(b.id)}" style="cursor:pointer"`:''}><b>${esc(b.name)}</b><small>${b.kind==='renewal'?t('renewal'):t('monthly')}${b.dept?' · '+esc(b.dept):''}${b.vendor?' · '+esc(vendorName(b.vendor)):''}${b.amt?' · ~'+fmt(b.amt):''}</small><small style="display:block;color:${d&&!d.paid&&d.days<0?'var(--red)':d&&!d.paid&&d.days<=5?'#8A5A00':'var(--muted)'}">${d?(d.paid?'✓ '+t('paidMonth'):esc(t('dueIn',d.days))+' · '+esc(d.date)):''}</small></div>${canManage()&&d&&!d.paid?`<button class="btn sm gold" data-pay="${esc(b.id)}">${t('payBill')}</button>`:''}</div>`;
+  return `${canManage()?`<button class="btn pri full" id="addBill" style="margin-bottom:12px">➕ ${t('addBill')}</button>`:''}
+   <h3>${t('monthly')}</h3><div class="card">${list.filter(x=>x.b.kind!=='renewal').map(row).join('')||`<div class="empty">${t('noBills')}</div>`}</div>
+   <h3>${t('renewal')}</h3><div class="card">${list.filter(x=>x.b.kind==='renewal').map(row).join('')||`<div class="empty">—</div>`}</div>`;
+}
 function teamView(){
   const nextRole=NEXT[me.role];
   const list=me.role==='finance'||me.role==='admin'?members.slice():[me,...descendants(me.uid)];
@@ -306,6 +336,7 @@ function coView(){
   return `${canManage()?`<h3>${t('logo')} / ${t('coName')}</h3><div class="card"><div class="field"><label for="cN">${t('coName')}</label><input id="cN" maxlength="60" value="${esc(co.name)}"></div><div class="field"><label for="cL">${t('logo')}</label><input id="cL" type="file" accept="image/*"></div><button class="btn pri" id="cSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('depts')}</h3><div class="card"><div class="chips">${depts.map(d=>`<span class="chip">${esc(d)}${canManage()?` <button data-deldept="${esc(d)}" style="border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>`:''}</span>`).join('')}</div>
    ${canManage()?`<div style="display:flex;gap:8px;margin-top:12px"><input id="dN" maxlength="30" placeholder="${esc(t('deptPh'))}" style="flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px"><button class="btn" id="dAdd">${t('addDept')}</button></div>`:''}</div>
+   ${canManage()?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>x[0]!=='closing'||me.role==='finance').map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
    ${canManage()?`<h3>${t('policy')}</h3><div class="card"><div class="field"><label for="rMin">${t('receiptMin')}</label><input id="rMin" type="number" inputmode="numeric" min="0" value="${esc(co.receiptMin==null?1000:co.receiptMin)}"></div><button class="btn" id="rSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('lang')}</h3><div class="card"><div class="seg">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
    <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>`;
@@ -328,15 +359,34 @@ function bind(){
   root.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>expDetail(b.dataset.exp));
   root.querySelectorAll('[data-appr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); decide(b.dataset.appr,'approved'); });
   root.querySelectorAll('[data-rej]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); rejectSheet(b.dataset.rej); });
+  const gb=$('#goBills'); if(gb) gb.onclick=()=>setTab('bills');
+  const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
+  root.querySelectorAll('[data-billedit]').forEach(b=>b.onclick=()=>billSheet(b.dataset.billedit));
+  root.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>paySheet(b.dataset.pay));
+  root.querySelectorAll('[data-hub]').forEach(b=>b.onclick=()=>({reports:reportSheet,vendors:vendorSheet,advances:advSheet,closing:closingSheet,activity:activitySheet})[b.dataset.hub]());
   const rs=$('#rSave'); if(rs) rs.onclick=async()=>{ try{ await db.collection('companies').doc(cid).update({receiptMin:Math.max(0,Math.round(+$('#rMin').value||0))}); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
 }
 const rMin=()=>co&&co.receiptMin!=null?+co.receiptMin:1000;
+const curMonth=()=>today().slice(0,7);
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);
+function billDue(b){
+  const td=today();
+  if(b.kind==='renewal'){ if(!b.dueDate) return null; return {date:b.dueDate,days:daysBetween(td,b.dueDate),paid:false}; }
+  const m=curMonth(); const paid=!!(b.paid&&b.paid[m]); const dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+  const d=m+'-'+String(Math.min(Math.max(1,+b.day||1),dim)).padStart(2,'0'); return {date:d,days:daysBetween(td,d),paid};
+}
+const billAlerts=()=>bills.map(b=>({b,d:billDue(b)})).filter(x=>x.d&&!x.d.paid&&x.d.days<=(x.b.kind==='renewal'?30:5)).sort((a,b)=>a.d.days-b.d.days);
+function logAct(type,text,amt){ try{ db.collection('companies').doc(cid).collection('log').add({by:user.uid,byName:me?me.name:'',type,text:String(text||'').slice(0,140),amt:amt||0,ts:Date.now()}); }catch(e){} }
+const vendorName=id=>{ const v=vendors.find(x=>x.id===id); return v?v.name:''; };
+const closedOk=date=>!co.closedUntil||String(date)>co.closedUntil+'-31';
+function addMonths(d,n){ const x=new Date(d+'T00:00:00'); x.setMonth(x.getMonth()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
 function expenseSheet(){
   const cats=Object.keys(t('cats')); let cat=cats[0]; let receipt='';
   openSheet(`<h2>${t('newExp')}</h2>
    <div class="field"><label for="xA">${t('amount')}</label><input id="xA" type="number" inputmode="numeric" min="1"></div>
    <div class="field"><label>${t('cat')}</label><div class="chips" id="xc">${cats.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${esc(catName(k))}</button>`).join('')}</div></div>
    <div class="field"><label for="xN">${t('desc')}</label><input id="xN" maxlength="80" placeholder="${esc(t('descPh'))}"></div>
+   ${vendors.length?`<div class="field"><label for="xV">${t('vendor')}</label><select id="xV"><option value="">${t('noVendor')}</option>${vendors.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></div>`:''}
    <div class="field"><label for="xD">${t('date')}</label><input id="xD" type="date" value="${today()}" max="${today()}"></div>
    <div class="field"><label for="xR" id="xRl">${t('receiptOpt')}</label><input id="xR" type="file" accept="image/*" capture="environment"><div id="xRp"></div></div>
    <button class="btn gold full" id="xGo">${me.parent?t('submit'):t('submitSelf')}</button>`,(sh,close)=>{
@@ -347,18 +397,20 @@ function expenseSheet(){
     sh.querySelector('#xGo').onclick=async()=>{
       const amt=Math.round(+sh.querySelector('#xA').value||0); if(!(amt>0)){ toast(t('enterAmt')); return; }
       if(amt>=rMin()&&rMin()>0&&!receipt){ toast(t('needReceipt')); return; }
+      const dt=sh.querySelector('#xD').value||today(); if(!closedOk(dt)){ toast(t('monthClosed')); return; }
       const approver=me.parent||''; const status=approver?'pending':'approved';
       const viewers=[...new Set([user.uid,...ancestors(user.uid)])];
-      const doc={by:user.uid,byName:me.name||'',dept:me.dept||'',amt,cat,note:sh.querySelector('#xN').value.trim().slice(0,80),date:sh.querySelector('#xD').value||today(),receipt,status,approver,viewers,ts:Date.now()};
+      const doc={by:user.uid,byName:me.name||'',dept:me.dept||'',amt,cat,note:sh.querySelector('#xN').value.trim().slice(0,80),date:dt,receipt,status,approver,viewers,ts:Date.now(),vendor:(sh.querySelector('#xV')||{}).value||''};
       if(!approver){ doc.decidedBy=user.uid; doc.decidedAt=Date.now(); }
       sh.querySelector('#xGo').disabled=true;
-      try{ await db.collection('companies').doc(cid).collection('expenses').add(doc); close(); toast(approver?t('subSent',nameOf(approver)):t('subSaved')); }
+      try{ await db.collection('companies').doc(cid).collection('expenses').add(doc); logAct('expense',catName(cat)+(doc.note?' · '+doc.note:''),amt); close(); toast(approver?t('subSent',nameOf(approver)):t('subSaved')); }
       catch(e){ console.error(e); toast(t('err')); sh.querySelector('#xGo').disabled=false; }
     };
   });
 }
 async function decide(id,status,reason){
-  try{ await db.collection('companies').doc(cid).collection('expenses').doc(id).update({status,decidedBy:user.uid,decidedAt:Date.now(),reason:reason||''}); toast(status==='approved'?t('didApprove'):t('didReject')); }
+  const x=exps.find(e=>e.id===id); if(x&&!closedOk(x.date)){ toast(t('monthClosed')); return; }
+  try{ await db.collection('companies').doc(cid).collection('expenses').doc(id).update({status,decidedBy:user.uid,decidedAt:Date.now(),reason:reason||''}); logAct(status,(x?nameOf(x.by)+' · '+catName(x.cat):''),x?x.amt:0); toast(status==='approved'?t('didApprove'):t('didReject')); }
   catch(e){ console.error(e); toast(t('noPerm')); }
 }
 function rejectSheet(id){
@@ -396,7 +448,7 @@ function giveSheet(to,fromCo){
     sh.querySelector('#gA').focus();
     sh.querySelector('#gGo').onclick=async()=>{ const a=Math.round(+sh.querySelector('#gA').value||0); if(!(a>0)){ toast(t('enterAmt')); return; }
       const viewers=[...new Set([user.uid,to,...ancestors(user.uid),...ancestors(to)])];
-      try{ await db.collection('companies').doc(cid).collection('funds').add({from:fromCo?'_co':user.uid,by:user.uid,to,amt:a,note:sh.querySelector('#gN').value.trim().slice(0,80),date:today(),ts:Date.now(),viewers}); close(); toast(t('sent')); }
+      try{ await db.collection('companies').doc(cid).collection('funds').add({from:fromCo?'_co':user.uid,by:user.uid,to,amt:a,note:sh.querySelector('#gN').value.trim().slice(0,80),date:today(),ts:Date.now(),viewers}); close(); toast(t('sent')); logAct('fund',(fromCo?t('coAcct'):nameOf(user.uid))+' → '+nameOf(to),a); }
       catch(e){ console.error(e); toast(t('err')); } };
   });
 }
@@ -432,6 +484,123 @@ function editSheet(uid){
     sh.querySelector('#eS').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({role:sh.querySelector('#eR').value,dept:sh.querySelector('#eD').value,parent:sh.querySelector('#eP').value||m.parent}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
     sh.querySelector('#eA').onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('members').doc(uid).update({active:m.active===false}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
   });
+}
+function billSheet(id){
+  const b=id?bills.find(x=>x.id===id):null; let kind=b?b.kind||'monthly':'monthly'; const depts=Array.isArray(co.depts)?co.depts:[];
+  openSheet(`<h2>${b?t('editBill'):t('addBill')}</h2>
+   <div class="seg">${['monthly','renewal'].map(k=>`<button data-k="${k}" aria-pressed="${kind===k}">${t(k)}</button>`).join('')}</div>
+   <div class="field"><label for="bN">${t('billName')}</label><input id="bN" maxlength="50" placeholder="${esc(t('billNamePh'))}" value="${esc(b?b.name:'')}"></div>
+   <div class="field"><label for="bA">${t('billAmt')}</label><input id="bA" type="number" inputmode="numeric" value="${b&&b.amt?b.amt:''}"></div>
+   <div class="field" id="fDay"><label for="bDay">${t('dueDay')}</label><input id="bDay" type="number" min="1" max="31" value="${b&&b.day?b.day:10}"></div>
+   <div class="field" id="fDate"><label for="bDate">${t('dueDate')}</label><input id="bDate" type="date" value="${b&&b.dueDate?b.dueDate:today()}"></div>
+   <div class="field" id="fEvery"><label for="bEv">${t('every')}</label><input id="bEv" type="number" min="1" max="60" value="${b&&b.every?b.every:12}"></div>
+   <div class="field"><label for="bDp">${t('dept')}</label><select id="bDp"><option value="">—</option>${depts.map(d=>`<option ${b&&b.dept===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+   <div class="field"><label for="bV">${t('vendor')}</label><select id="bV"><option value="">${t('noVendor')}</option>${vendors.map(v=>`<option value="${esc(v.id)}" ${b&&b.vendor===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>
+   <div style="display:flex;gap:8px"><button class="btn pri" id="bS" style="flex:1">${t('saveBtn')}</button>${b?`<button class="btn" id="bX" style="color:var(--red)">${t('delBill')}</button>`:''}</div>`,(sh,close)=>{
+    const vis=()=>{ sh.querySelector('#fDay').hidden=kind!=='monthly'; sh.querySelector('#fDate').hidden=kind!=='renewal'; sh.querySelector('#fEvery').hidden=kind!=='renewal'; };
+    vis(); sh.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ kind=x.dataset.k; sh.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y===x)); vis(); });
+    sh.querySelector('#bS').onclick=async()=>{ const name=sh.querySelector('#bN').value.trim(); if(!name){ sh.querySelector('#bN').focus(); return; }
+      const d={name,kind,amt:Math.round(+sh.querySelector('#bA').value||0),dept:sh.querySelector('#bDp').value,vendor:sh.querySelector('#bV').value};
+      if(kind==='monthly') d.day=Math.min(31,Math.max(1,+sh.querySelector('#bDay').value||1)); else { d.dueDate=sh.querySelector('#bDate').value||today(); d.every=Math.max(1,+sh.querySelector('#bEv').value||12); }
+      try{ const C=db.collection('companies').doc(cid).collection('bills'); if(b) await C.doc(b.id).update(d); else await C.add({...d,paid:{},createdAt:Date.now()}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+    const x=sh.querySelector('#bX'); if(x) x.onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('bills').doc(b.id).delete(); close(); }catch(e){ toast(t('noPerm')); } };
+  });
+}
+function paySheet(id){
+  const b=bills.find(x=>x.id===id); if(!b) return; let receipt='';
+  openSheet(`<h2>${t('payBill')}: ${esc(b.name)}</h2>
+   <div class="field"><label for="pA">${t('amount')}</label><input id="pA" type="number" inputmode="numeric" value="${b.amt||''}"></div>
+   <div class="field"><label for="pR">${t('receiptOpt')}</label><input id="pR" type="file" accept="image/*" capture="environment"><div id="pRp"></div></div>
+   <button class="btn gold full" id="pGo">${me.parent?t('submit'):t('submitSelf')}</button>`,(sh,close)=>{
+    sh.querySelector('#pR').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; receipt=await shrink(f,1000); sh.querySelector('#pRp').innerHTML=`<img class="rimg" src="${receipt}" alt="">`; };
+    sh.querySelector('#pGo').onclick=async()=>{ const amt=Math.round(+sh.querySelector('#pA').value||0); if(!(amt>0)){ toast(t('enterAmt')); return; }
+      if(amt>=rMin()&&rMin()>0&&!receipt){ toast(t('needReceipt')); return; }
+      const dt=today(); if(!closedOk(dt)){ toast(t('monthClosed')); return; }
+      const approver=me.parent||''; const status=approver?'pending':'approved'; const viewers=[...new Set([user.uid,...ancestors(user.uid)])];
+      const cat=b.kind==='renewal'?'other':/bijli|electric|k-electric|gas|ssgc|water|paani|internet|phone|ptcl/i.test(b.name)?'utility':'maint';
+      const doc={by:user.uid,byName:me.name||'',dept:b.dept||me.dept||'',amt,cat,note:b.name+(b.kind==='renewal'?'':' · '+curMonth()),date:dt,receipt,status,approver,viewers,ts:Date.now(),vendor:b.vendor||'',billId:b.id};
+      if(!approver){ doc.decidedBy=user.uid; doc.decidedAt=Date.now(); }
+      try{ const C=db.collection('companies').doc(cid); await C.collection('expenses').add(doc);
+        const upd=b.kind==='renewal'?{dueDate:addMonths(b.dueDate||dt,+b.every||12),lastPaid:{amt,date:dt,by:user.uid}}:{['paid.'+curMonth()]:{amt,date:dt,by:user.uid}};
+        if(b.kind!=='renewal'&&!(window.firebase&&firebase.firestore&&firebase.firestore.FieldPath)){ upd.paid={...(b.paid||{}),[curMonth()]:{amt,date:dt,by:user.uid}}; delete upd['paid.'+curMonth()]; }
+        await C.collection('bills').doc(b.id).update(upd); logAct('bill',b.name,amt); close(); toast(t('billPaid')); }
+      catch(e){ console.error(e); toast(t('err')); } };
+  });
+}
+function vendorSheet(){
+  const draw=()=>`<h2>🏪 ${t('vendors')}</h2><div class="card">${vendors.length?vendors.map(v=>`<div class="row"><div class="mid"><b>${esc(v.name)}</b><small>${esc(v.type||'')}${v.phone?' · '+esc(v.phone):''}</small></div><button class="btn sm" data-vdel="${esc(v.id)}">✕</button></div>`).join(''):`<div class="empty">${t('noVendors')}</div>`}</div>
+   <div class="field"><label for="vN">${t('vName')}</label><input id="vN" maxlength="50"></div>
+   <div class="field"><label for="vT">${t('vType')}</label><input id="vT" maxlength="50" placeholder="${esc(t('vTypePh'))}"></div>
+   <div class="field"><label for="vP">${t('vPhone')}</label><input id="vP" maxlength="20" inputmode="tel"></div>
+   <button class="btn pri full" id="vAdd">${t('addVendor')}</button>`;
+  openSheet(draw(),(sh,close)=>{
+    const bindV=()=>{ sh.querySelector('#vAdd').onclick=async()=>{ const n=sh.querySelector('#vN').value.trim(); if(!n) return; try{ await db.collection('companies').doc(cid).collection('vendors').add({name:n,type:sh.querySelector('#vT').value.trim(),phone:sh.querySelector('#vP').value.trim(),ts:Date.now()}); setTimeout(()=>{ sh.innerHTML=draw(); bindV(); },400); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+      sh.querySelectorAll('[data-vdel]').forEach(x=>x.onclick=async()=>{ try{ await db.collection('companies').doc(cid).collection('vendors').doc(x.dataset.vdel).delete(); setTimeout(()=>{ sh.innerHTML=draw(); bindV(); },400); }catch(e){ toast(t('noPerm')); } }); };
+    bindV();
+  });
+}
+function advSheet(){
+  const ppl=members.filter(m=>m.active!==false&&m.uid!==user.uid);
+  const draw=()=>`<h2>💸 ${t('advances')}</h2><div class="card">${advs.length?advs.map(a=>{ const left=advLeft(a); return `<div class="row"><div class="mid"><b>${esc(nameOf(a.to))} · ${fmt(a.amt)}</b><small>${esc(a.date||'')}${a.ded?' · '+t('advDed')+' '+fmt(a.ded):''}</small></div><div class="amt">${left>0?esc(t('advLeft',fmt(left))):'✓ '+t('advDone')}</div>${left>0?`<button class="btn sm" data-rec="${esc(a.id)}">${t('recover')}</button>`:''}</div>`; }).join(''):`<div class="empty">${t('noAdv')}</div>`}</div>
+   <div class="field"><label for="aT">${t('advTo')}</label><select id="aT">${ppl.map(m=>`<option value="${esc(m.uid)}">${esc(m.name)} (${t('r_'+m.role)})</option>`).join('')}</select></div>
+   <div class="field"><label for="aA">${t('advAmt')}</label><input id="aA" type="number" inputmode="numeric"></div>
+   <div class="field"><label for="aD">${t('advDed')}</label><input id="aD" type="number" inputmode="numeric"></div>
+   <button class="btn pri full" id="aGo">${t('addAdv')}</button>`;
+  openSheet(draw(),(sh)=>{
+    const bindA=()=>{ sh.querySelector('#aGo').onclick=async()=>{ const amt=Math.round(+sh.querySelector('#aA').value||0); const to=sh.querySelector('#aT').value; if(!(amt>0)||!to){ toast(t('enterAmt')); return; }
+        try{ await db.collection('companies').doc(cid).collection('advances').add({to,amt,ded:Math.round(+sh.querySelector('#aD').value||0),date:today(),by:user.uid,rec:[],ts:Date.now()}); logAct('advance',nameOf(to),amt); setTimeout(()=>{ sh.innerHTML=draw(); bindA(); },400); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+      sh.querySelectorAll('[data-rec]').forEach(x=>x.onclick=async()=>{ const a=advs.find(y=>y.id===x.dataset.rec); if(!a) return; const amt=Math.min(advLeft(a),+a.ded||advLeft(a));
+        try{ await db.collection('companies').doc(cid).collection('advances').doc(a.id).update({rec:[...(a.rec||[]),{amt,date:today(),by:user.uid}]}); logAct('recover',nameOf(a.to),amt); setTimeout(()=>{ sh.innerHTML=draw(); bindA(); },400); toast(t('recovered')); }catch(e){ toast(t('noPerm')); } }); };
+    bindA();
+  });
+}
+function closingSheet(){
+  const d=new Date(); d.setMonth(d.getMonth()-1); const last=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  openSheet(`<h2>🔒 ${t('closing')}</h2><p class="muted">${esc(t('closedUntil',co.closedUntil||''))}</p>
+   <div class="field"><label for="cm">${t('month')}</label><input id="cm" type="month" value="${last}" max="${curMonth()}"></div>
+   <button class="btn pri full" id="cGo">${t('closeMonth')}</button>`,(sh,close)=>{
+    sh.querySelector('#cGo').onclick=async()=>{ const m=sh.querySelector('#cm').value; if(!m) return; if(!confirm(t('closeQ',m))) return;
+      try{ await db.collection('companies').doc(cid).update({closedUntil:m}); logAct('closing',m,0); close(); toast(t('closedOk',m)); }catch(e){ toast(t('noPerm')); } };
+  });
+}
+async function activitySheet(){
+  const closeS=openSheet(`<h2>📜 ${t('activity')}</h2><div class="card" id="al"><div class="empty">${t('loading')}</div></div>`);
+  try{ const qs=await db.collection('companies').doc(cid).collection('log').get(); const rows=qs.docs.map(d=>d.data()).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,150);
+    const el=document.getElementById('al'); if(!el) return;
+    el.innerHTML=rows.length?rows.map(r=>`<div class="row"><div class="mid"><b>${esc(r.byName||'')} · ${esc(r.type)}</b><small>${esc(r.text||'')} · ${new Date(r.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>${r.amt?`<div class="amt">${fmt(r.amt)}</div>`:''}</div>`).join(''):`<div class="empty">${t('noActivity')}</div>`;
+  }catch(e){ const el=document.getElementById('al'); if(el) el.innerHTML=`<div class="empty">${t('noPerm')}</div>`; }
+}
+function sumBy(list,keyFn){ const m={}; list.forEach(x=>{ const k=keyFn(x)||'—'; m[k]=(m[k]||0)+(+x.amt||0); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function reportSheet(){
+  let month=curMonth();
+  const data=()=>exps.filter(x=>x.status==='approved'&&String(x.date||'').startsWith(month));
+  const block=(title,rows)=>`<h3>${title}</h3><div class="card">${rows.map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(k)}</b></div><div class="amt">${fmt(v)}</div></div>`).join('')}</div>`;
+  const draw=()=>{ const d=data(); const tot=d.reduce((s,x)=>s+(+x.amt||0),0);
+    return `<h2>📊 ${t('reports')}</h2><div class="field"><label for="rm">${t('month')}</label><input id="rm" type="month" value="${month}"></div>
+     ${d.length?`<div class="card wallet"><small>${t('total')}</small><div class="big">${fmt(tot)}</div><small>${d.length} · ${t('fundsGiven')}: ${fmt(funds.filter(f=>String(f.date||'').startsWith(month)&&f.from!=='_co').reduce((s,f)=>s+(+f.amt||0),0))}</small></div>
+     <button class="btn gold full" id="xl">📥 ${t('excel')}</button>
+     ${block(t('byDept'),sumBy(d,x=>x.dept))}${block(t('byCat'),sumBy(d,x=>catName(x.cat)))}${block(t('byPerson'),sumBy(d,x=>x.byName||nameOf(x.by)))}${vendors.length?block(t('byVendor'),sumBy(d.filter(x=>x.vendor),x=>vendorName(x.vendor))):''}`:`<div class="empty">${t('noData')}</div>`}`; };
+  openSheet(draw(),(sh)=>{
+    const bindR=()=>{ sh.querySelector('#rm').onchange=e=>{ month=e.target.value||curMonth(); sh.innerHTML=draw(); bindR(); };
+      const x=sh.querySelector('#xl'); if(x) x.onclick=()=>exportExcel(month,data()); };
+    bindR();
+  });
+}
+function loadXlsx(){ return window.XLSX?Promise.resolve():new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='xlsx.full.min.js'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); }
+async function exportExcel(month,d){
+  toast(t('makingXl'));
+  try{ await loadXlsx();
+    const rows=d.map(x=>({Date:x.date,Person:x.byName||nameOf(x.by),Department:x.dept||'',Category:catName(x.cat),Details:x.note||'',Vendor:vendorName(x.vendor),Amount:+x.amt||0,Status:x.status,ApprovedBy:nameOf(x.decidedBy||''),Receipt:x.receipt?'Yes':'No'}));
+    const wb=XLSX.utils.book_new();
+    const add=(name,arr)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(arr),name);
+    add('Expenses',rows);
+    add('By Department',sumBy(d,x=>x.dept).map(([k,v])=>({Department:k,Amount:v})));
+    add('By Category',sumBy(d,x=>catName(x.cat)).map(([k,v])=>({Category:k,Amount:v})));
+    add('By Person',sumBy(d,x=>x.byName||nameOf(x.by)).map(([k,v])=>({Person:k,Amount:v})));
+    add('By Vendor',sumBy(d.filter(x=>x.vendor),x=>vendorName(x.vendor)).map(([k,v])=>({Vendor:k,Amount:v})));
+    add('Funds',funds.filter(f=>String(f.date||'').startsWith(month)).map(f=>({Date:f.date,From:nameOf(f.from),To:nameOf(f.to),Amount:+f.amt||0,Note:f.note||''})));
+    XLSX.writeFile(wb,`${(co.name||'Company').replace(/[^A-Za-z0-9 -]/g,'')} - Expenses ${month}.xlsx`);
+  }catch(e){ console.error(e); toast(t('err')); }
 }
 async function signOut(){ stopAll(); try{ localStorage.removeItem('zb:cid:'+user.uid); sessionStorage.removeItem('zb:tab'); }catch(e){} try{ await auth.signOut(); }catch(e){} location.reload(); }
 
