@@ -38,7 +38,7 @@ h3{font-size:1rem;margin:18px 2px 8px}
 .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mid small{color:var(--muted)}
 .pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
-.r-owner{background:#12203A;color:#E9D49A}.r-finance{background:#E8EEF9;color:#1D3A7A}.r-admin{background:#F6EFDD;color:#7A5A12}.r-hod{background:#E6F4EE;color:#11583B}.r-staff{background:#EFEFF2;color:#454A57}
+.r-fin{background:#E8EEF9;color:#1D3A7A}.r-fteam{background:#EEF2FA;color:#3B4F7A}.r-owner{background:#12203A;color:#E9D49A}.r-finance{background:#E8EEF9;color:#1D3A7A}.r-admin{background:#F6EFDD;color:#7A5A12}.r-hod{background:#E6F4EE;color:#11583B}.r-staff{background:#EFEFF2;color:#454A57}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
 .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.gold{background:var(--gold);color:#1b1404;border-color:var(--gold)}
@@ -139,9 +139,9 @@ nav .nb{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17p
 (function(){
 const CFG={apiKey:"AIzaSyDC2X3UTG_DifAkuSIbybg5FcHIWYrN5xQ",authDomain:"zenvora-business.firebaseapp.com",projectId:"zenvora-business",storageBucket:"zenvora-business.firebasestorage.app",messagingSenderId:"670625202834",appId:"1:670625202834:web:968a3adf3764b7d9765c4b"};
 const LOGO="ms-zenvora-192.png";
-const ROLES=['admin','hod','staff'];
+const ROLES=['admin','hod','staff','fin','fteam'];
 const LEGACY_TOP=['owner','finance'];
-const NEXT={admin:'hod',hod:'staff',owner:'hod',finance:'hod'};
+const NEXT={admin:'hod',hod:'staff',fin:'fteam',owner:'hod',finance:'hod'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities'];
 const IC={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
@@ -149,12 +149,14 @@ const IC={
  bills:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.6 3 2.4 3.5 5.2"/></svg>',
  co:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>',
+ req:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
 const STR={
- en:{qaExp:'Expense',qaGive:'Give funds',toAdminQ:'Switch to the new setup',toAdminHint:'This company now starts from the Admin Head. Tap once to become the Admin Head; your data stays the same.',toAdmin:'Become Admin Head',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
+ en:{r_fin:'Finance Head',r_fteam:'Finance team',iAm:'I am the',tReq:'Requests',reqFunds:'Request funds',reqHint:'Ask Finance for money. Finance approves and the funds land in your wallet.',reqPh:'December petty cash for all departments',reqSend:'Send request',reqSent:'Request sent to Finance',reqOk:'Approved, funds released',reqN:n=>`${n} fund requests waiting`,noReq:'No pending requests.',history:'History',myReqs:'My fund requests',
+  coAcctBal:'Company account',released:'Released',coSpendM:'Spent this month',pendReq:'Requests',qaAddCo:'Add funds',release:'Release',adminHeads:'Admin Heads',noAdminYet:'No Admin Head yet. Invite one from the Team tab.',coExp:'Company expenses',alReq:(n,a)=>`${n} requested ${a}`,alReqOk:a=>`Finance released ${a}`,alReqNo:(a,r)=>`Finance rejected your ${a} request${r?': '+r:''}`,qaExp:'Expense',qaGive:'Give funds',toAdminQ:'Switch to the new setup',toAdminHint:'This company now starts from the Admin Head. Tap once to become the Admin Head; your data stays the same.',toAdmin:'Become Admin Head',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
   notifOn:'Turn on phone notifications',notifIsOn:'Phone notifications are on',notifDenied:'Notifications are blocked. Allow them in the browser / phone settings.',markRead:'Mark all as read',fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
   purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
   st_quotes:'Collecting quotes',st_po:'PO issued',st_received:'Received',st_paid:'Paid',st_cancelled:'Cancelled',cancelPR:'Cancel',noPR:'No purchase requests yet.',needQuotes:'Add at least one quotation',viewPO:'View PO',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / save PDF',
@@ -186,7 +188,8 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{qaExp:'Kharcha',qaGive:'Fund dein',toAdminQ:'Naye nizam par aayein',toAdminHint:'Ab company Admin Head se shuru hoti hai. Ek dafa daba kar Admin Head ban jayein; aap ka data wahi rahega.',toAdmin:'Admin Head banein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
+ ru:{r_fin:'Finance Head',r_fteam:'Finance team',iAm:'Main hoon',tReq:'Requests',reqFunds:'Fund maangein',reqHint:'Finance se paisa maangein. Finance approve karega to fund aap ke batwe mein aa jayega.',reqPh:'December ka petty cash, sab departments',reqSend:'Request bhejein',reqSent:'Finance ko request bhej di',reqOk:'Approve, fund jari ho gaya',reqN:n=>`${n} fund requests intezar mein`,noReq:'Koi pending request nahi.',history:'Pichli',myReqs:'Meri fund requests',
+  coAcctBal:'Company account',released:'Jari kiya',coSpendM:'Is mahine kharch',pendReq:'Requests',qaAddCo:'Fund jorein',release:'Jari karein',adminHeads:'Admin Heads',noAdminYet:'Abhi koi Admin Head nahi. Team tab se bulayein.',coExp:'Company ke kharche',alReq:(n,a)=>`${n} ne ${a} maange`,alReqOk:a=>`Finance ne ${a} jari kar diye`,alReqNo:(a,r)=>`Finance ne aap ki ${a} ki request reject ki${r?': '+r:''}`,qaExp:'Kharcha',qaGive:'Fund dein',toAdminQ:'Naye nizam par aayein',toAdminHint:'Ab company Admin Head se shuru hoti hai. Ek dafa daba kar Admin Head ban jayein; aap ka data wahi rahega.',toAdmin:'Admin Head banein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
   notifOn:'Phone notifications on karein',notifIsOn:'Phone notifications on hain',notifDenied:'Notifications band hain. Browser / phone settings se Allow karein.',markRead:'Sab parh liye',fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
   purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
   st_quotes:'Quotes jama ho rahe',st_po:'PO jari',st_received:'Saaman mil gaya',st_paid:'Payment ho gayi',st_cancelled:'Cancel',cancelPR:'Cancel',noPR:'Abhi koi request nahi.',needQuotes:'Kam az kam ek quotation jorein',viewPO:'PO dekhein',poTitle:'Purchase Order',poNo:'PO no.',printPO:'Print / PDF',
@@ -229,8 +232,8 @@ const initials=n=>String(n||'?').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/)
 const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
-let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], tab='home', expFilter='all';
-try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], freqs=[], tab='home', expFilter='all';
+try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co','req'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
 function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
 const root=$('#root');
@@ -257,12 +260,14 @@ function onboardView(mode){
     <div class="field"><label for="coN">${t('coName')}</label><input id="coN" maxlength="60" placeholder="MS Safe-Vision"></div>
     <div class="field"><label for="coL">${t('coLogo')}</label><input id="coL" type="file" accept="image/*"></div>
     <div id="coPrev"></div>
+    <div class="field"><label>${t('iAm')}</label><div class="seg" id="coRole"><button data-r="admin" aria-pressed="true">${t('r_admin')}</button><button data-r="fin" aria-pressed="false">${t('r_fin')}</button></div></div>
     <button class="btn pri full" id="coGo">${t('create')}</button>
     <button class="btn full" id="bk" style="margin-top:8px">${t('back')}</button></div></div>`;
     let logo='';
     $('#coL').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; logo=await shrink(f,160); $('#coPrev').innerHTML=`<img src="${logo}" alt="" style="width:64px;height:64px;border-radius:12px;margin-bottom:12px">`; };
-    $('#bk').onclick=()=>onboardView();
-    $('#coGo').onclick=async()=>{ const n=$('#coN').value.trim(); if(!n){ $('#coN').focus(); return; } $('#coGo').disabled=true; try{ await createCompany(n,logo); }catch(e){ console.error(e); toast(t('err')); $('#coGo').disabled=false; } };
+    $('#bk').onclick=()=>onboardView(); let crole='admin';
+    root.querySelectorAll('#coRole [data-r]').forEach(b=>b.onclick=()=>{ crole=b.dataset.r; root.querySelectorAll('#coRole [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    $('#coGo').onclick=async()=>{ const n=$('#coN').value.trim(); if(!n){ $('#coN').focus(); return; } $('#coGo').disabled=true; try{ await createCompany(n,logo,crole); }catch(e){ console.error(e); toast(t('err')); $('#coGo').disabled=false; } };
     return;
   }
   if(mode==='join'){
@@ -291,11 +296,12 @@ async function shrink(file,S){
 function genCode(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; crypto.getRandomValues(new Uint8Array(6)).forEach(v=>c+=a[v%a.length]); return c; }
 function meInfo(){ return {name:cleanName(user.displayName||user.email||''),email:user.email||''}; }
 
-async function createCompany(name,logo){
+async function createCompany(name,logo,crole){
+  crole=crole==='fin'?'fin':'admin';
   const ref=db.collection('companies').doc(); const m=meInfo();
   const b=db.batch();
-  b.set(ref,{name,logo:logo||'',ownerUid:user.uid,depts:DEF_DEPTS,createdAt:Date.now()});
-  b.set(ref.collection('members').doc(user.uid),{...m,role:'admin',dept:'Admin',parent:'',active:true,joinedAt:Date.now(),code:''});
+  b.set(ref,{name,logo:logo||'',ownerUid:user.uid,depts:crole==='fin'?['Finance',...DEF_DEPTS]:DEF_DEPTS,createdAt:Date.now()});
+  b.set(ref.collection('members').doc(user.uid),{...m,role:crole,dept:crole==='fin'?'Finance':'Admin',parent:'',active:true,joinedAt:Date.now(),code:''});
   b.set(db.collection('users').doc(user.uid),{companyId:ref.id},{merge:true});
   await b.commit(); await openCompany(ref.id);
 }
@@ -304,7 +310,7 @@ async function joinCompany(code){
   const inv=await db.collection('invites').doc(code).get(); if(!inv.exists) throw new Error('bad');
   const v=inv.data(); const m=meInfo();
   const b=db.batch();
-  b.set(db.collection('companies').doc(v.cid).collection('members').doc(user.uid),{...m,role:v.role,dept:v.dept||'',parent:v.parent,active:true,joinedAt:Date.now(),code});
+  b.set(db.collection('companies').doc(v.cid).collection('members').doc(user.uid),{...m,role:v.role,dept:v.dept||'',parent:(v.mp!==undefined?v.mp:v.parent),active:true,joinedAt:Date.now(),code});
   b.set(db.collection('users').doc(user.uid),{companyId:v.cid},{merge:true});
   await b.commit(); await openCompany(v.cid);
 }
@@ -330,13 +336,14 @@ function startFunds(){
   unsubs.push(eu);
   const C=db.collection('companies').doc(cid);
   unsubs.push(C.collection('vendors').onSnapshot(qs=>{ vendors=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
-  if(['admin','hod',...LEGACY_TOP].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
+  if(['admin','hod','fin','fteam',...LEGACY_TOP].includes(me.role)) unsubs.push(C.collection('bills').onSnapshot(qs=>{ bills=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
   unsubs.push(C.collection('vehicles').onSnapshot(qs=>{ vehicles=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.reg).localeCompare(b.reg)); render(); },()=>{}));
   if(['admin','hod',...LEGACY_TOP].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); render(); },()=>{})); }
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
-  if(['admin','hod',...LEGACY_TOP].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
+  { const fq=isFin()?C.collection('freq'):C.collection('freq').where('by','==',user.uid); if(isFin()||me.role==='admin') unsubs.push(fq.onSnapshot(qs=>{ freqs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{})); }
+  if(['admin','hod','fin',...LEGACY_TOP].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
 }
 
 const byUid=u=>members.find(m=>m.uid===u);
@@ -348,7 +355,14 @@ const catName=k=>(t('cats')||{})[k]||k;
 const teamOf=u=>members.filter(m=>m.parent===u&&m.active!==false);
 function descendants(u){ const out=[]; const walk=x=>teamOf(x).forEach(m=>{ out.push(m); walk(m.uid); }); walk(u); return out; }
 const canManage=()=>me&&['admin',...LEGACY_TOP].includes(me.role);
-const isTop=()=>canManage();
+const isFin=()=>me&&(me.role==='fin'||me.role==='fteam');
+const isFinHead=()=>me&&me.role==='fin';
+const hasFin=()=>members.some(m=>m.role==='fin'&&m.active!==false);
+const hasAdmin=()=>members.some(m=>m.role==='admin'&&m.active!==false);
+const isTop=()=>canManage()||isFin();
+const canBills=()=>isFin()||(canManage()&&!hasFin());
+const canClose=()=>isFinHead()||(canManage()&&!hasFin());
+const canCoFunds=()=>isFinHead()||(canManage()&&!hasFin());
 
 function header(){
   const logo=co&&co.logo?`<img class="clogo" src="${esc(co.logo)}" alt="">`:`<div class="clogo">${esc(initials(co&&co.name))}</div>`;
@@ -359,11 +373,13 @@ function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
 function render(){
   if(!co||!me){ return; }
   let body='';
-  if(tab==='bills'&&!['admin','hod',...LEGACY_TOP].includes(me.role)) tab='home';
-  if(tab==='home') body=homeView(); else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
+  if(tab==='bills'&&!canBills()) tab='home';
+  if(tab==='req'&&!isFin()) tab='home';
+  if(tab==='home') body=isFin()?finHomeView():homeView(); else if(tab==='req') body=reqView();
+  else if(false) body=''; else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp')?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav>${[['home',t('tHome'),0],['exp',t('tExp'),toApprove().length],...(['admin','hod',...LEGACY_TOP].includes(me.role)?[['bills',t('tBills'),canManage()?billAlerts().length:0]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav>${[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['exp',t('tExp'),toApprove().length],...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]].map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
   checkNewAlerts();
@@ -377,15 +393,59 @@ function homeView(){
    <div class="qa">
      <button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button>
      ${me.role!=='staff'?`<button id="qaGive"><span>${IC.send}</span>${esc(t('qaGive'))}</button>`:`<button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}
-     ${['admin','hod',...LEGACY_TOP].includes(me.role)?`<button id="qaBills"><span>${IC.bills}</span>${esc(t('tBills'))}</button>`:`<button id="qaTeam"><span>${IC.team}</span>${esc(t('tTeam'))}</button>`}
+     ${me.role==='admin'&&hasFin()?`<button id="qaReq"><span>${IC.req}</span>${esc(t('reqFunds'))}</button>`:canBills()?`<button id="qaBills"><span>${IC.bills}</span>${esc(t('tBills'))}</button>`:`<button id="qaTeam"><span>${IC.team}</span>${esc(t('tTeam'))}</button>`}
      ${canManage()?`<button id="qaRep"><span>${IC.chart}</span>${esc(t('reports'))}</button>`:`<button id="qaCo"><span>${IC.co}</span>${esc(t('tCo'))}</button>`}
    </div>
    ${toApprove().length?`<button class="alert" id="goAppr">⏳ ${esc(t('pendingN',toApprove().length))} ›</button>`:''}
-   ${canManage()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
+   ${canBills()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
    ${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).length?`<h3>${t('myAdv')}</h3><div class="card">${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).map(a=>`<div class="row"><div class="mid"><b>${fmt(a.amt)}</b><small>${esc(a.date||'')}${a.ded?' · '+t('advDed')+' '+fmt(a.ded):''}</small></div><div class="amt">${esc(t('advLeft',fmt(advLeft(a))))}</div></div>`).join('')}</div>`:''}
-   ${isTop()?`<button class="btn full" id="addCo" style="margin-bottom:4px">🏦 ${t('addCoFunds')}</button>`:''}
+   ${me.role==='admin'&&hasFin()?myReqsHTML():''}
+   ${canCoFunds()?`<button class="btn full" id="addCo" style="margin-bottom:4px">🏦 ${t('addCoFunds')}</button>`:''}
    ${me.role!=='staff'?`<h3>${t('myTeam')}</h3><div class="card">${team.length?team.map(m=>{ const mw=walletOf(m.uid); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}</small></div><div class="amt">${fmt(mw.bal)}</div><button class="btn sm gold" data-give="${esc(m.uid)}">${t('give')}</button></div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`:''}
    <h3>${t('recent')}</h3><div class="card">${moves.length?moves.map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt ${f.to===user.uid?'pos':f.from===user.uid?'neg':''}">${fmt(f.amt)}</div></div>`).join(''):`<div class="empty">${t('noMoves')}</div>`}</div>`;
+}
+function finHomeView(){
+  const w=walletOf(user.uid); const m=curMonth();
+  const monthExp=exps.filter(x=>x.status==='approved'&&String(x.date||'').startsWith(m));
+  const spent=monthExp.reduce((s,x)=>s+(+x.amt||0),0);
+  const pendReq=freqs.filter(r=>r.status==='pending');
+  const admins=members.filter(x=>x.role==='admin'&&x.active!==false);
+  const byDept=sumBy(monthExp,x=>x.dept).slice(0,5);
+  return `<div class="card wallet"><small>${t('coAcctBal')} · ${t('r_'+me.role)}</small><div class="big">${fmt(w.bal)}</div>
+   <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('released')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('coSpendM')}</small><b>${fmt(spent)}</b></div><div><small>${t('pendReq')}</small><b>${pendReq.length}</b></div></div></div>
+   <div class="qa">${isFinHead()?`<button id="qaFAdd"><span>${IC.plus}</span>${esc(t('qaAddCo'))}</button><button id="qaFRel"><span>${IC.send}</span>${esc(t('release'))}</button>`:`<button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button><button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}<button id="qaFReq"><span>${IC.req}</span>${esc(t('tReq'))}</button><button id="qaFRep"><span>${IC.chart}</span>${esc(t('reports'))}</button></div>
+   ${pendReq.length?`<button class="alert" id="goReq">💳 ${esc(t('reqN',pendReq.length))} ›</button>`:''}
+   ${canBills()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
+   <h3>${t('adminHeads')}</h3><div class="card">${admins.length?admins.map(a=>{ const aw=walletOf(a.uid); return `<div class="row"><div class="av">${esc(initials(a.name))}</div><div class="mid"><b>${esc(a.name)}</b><small>${t('balance')} ${fmt(aw.bal)} · ${t('spent')} ${fmt(aw.sp)}</small></div>${isFinHead()?`<button class="btn sm gold" data-rel="${esc(a.uid)}">${t('release')}</button>`:''}</div>`; }).join(''):`<div class="empty">${t('noAdminYet')}</div>`}</div>
+   <h3>${t('byDept')} · ${esc(m)}</h3><div class="card">${byDept.length?byDept.map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(k)}</b></div><div class="amt">${fmt(v)}</div></div>`).join(''):`<div class="empty">${t('noData')}</div>`}</div>
+   <h3>${t('recent')}</h3><div class="card">${funds.slice(0,10).map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt">${fmt(f.amt)}</div></div>`).join('')||`<div class="empty">${t('noMoves')}</div>`}</div>`;
+}
+function reqView(){
+  const pend=freqs.filter(r=>r.status==='pending'), done=freqs.filter(r=>r.status!=='pending');
+  const row=(r,act)=>`<div class="row"><div class="mid"><b>${esc(nameOf(r.by))} · ${fmt(r.amt)}</b><small>${[r.note,r.date,r.status==='rejected'?r.reason:''].filter(Boolean).map(esc).join(' · ')}</small></div>${act&&isFinHead()?`<button class="btn sm" data-frr="${esc(r.id)}">✕</button><button class="btn sm gold" data-fra="${esc(r.id)}">✓ ${t('approve')}</button>`:`<span class="st st-${r.status}">${t(r.status)}</span>`}</div>`;
+  return `<h3>💳 ${t('pending')} (${pend.length})</h3><div class="card">${pend.map(r=>row(r,true)).join('')||`<div class="empty">${t('noReq')}</div>`}</div>
+   <h3>${t('history')}</h3><div class="card">${done.slice(0,40).map(r=>row(r,false)).join('')||`<div class="empty">—</div>`}</div>`;
+}
+function myReqsHTML(){
+  const mine=freqs.filter(r=>r.by===user.uid).slice(0,4);
+  return mine.length?`<h3>${t('myReqs')}</h3><div class="card">${mine.map(r=>`<div class="row"><div class="mid"><b>${fmt(r.amt)}</b><small>${[r.note,r.status==='rejected'?r.reason:''].filter(Boolean).map(esc).join(' · ')}</small></div><span class="st st-${r.status}">${t(r.status)}</span></div>`).join('')}</div>`:'';
+}
+function reqSheet(){
+  openSheet(`<h2>💳 ${t('reqFunds')}</h2><p class="muted" style="margin-top:-6px">${t('reqHint')}</p>
+   <div class="field"><label for="rqA">${t('amount')}</label><input id="rqA" type="number" inputmode="numeric" min="1"></div>
+   <div class="field"><label for="rqN">${t('note')}</label><input id="rqN" maxlength="100" placeholder="${esc(t('reqPh'))}"></div>
+   <button class="btn gold full" id="rqGo">${t('reqSend')}</button>`,(sh,close)=>{
+    sh.querySelector('#rqA').focus();
+    sh.querySelector('#rqGo').onclick=async()=>{ const a=Math.round(+sh.querySelector('#rqA').value||0); if(!(a>0)){ toast(t('enterAmt')); return; }
+      try{ await db.collection('companies').doc(cid).collection('freq').add({by:user.uid,byName:me.name||'',amt:a,note:sh.querySelector('#rqN').value.trim().slice(0,100),date:today(),status:'pending',ts:Date.now()}); logAct('request',t('reqFunds'),a); close(); toast(t('reqSent')); }catch(e){ console.error(e); toast(t('err')); } };
+  });
+}
+async function decideReq(id,status,reason){
+  const r=freqs.find(x=>x.id===id); if(!r) return;
+  try{ const C=db.collection('companies').doc(cid); const upd={status,decidedBy:user.uid,decidedAt:Date.now(),reason:reason||''};
+    if(status==='approved'){ const ref=await C.collection('funds').add({from:user.uid,by:user.uid,to:r.by,amt:r.amt,note:r.note||t('reqFunds'),date:today(),ts:Date.now(),viewers:[...new Set([user.uid,r.by])],req:id}); upd.fundId=ref.id; }
+    await C.collection('freq').doc(id).update(upd); logAct(status==='approved'?'release':'reject',nameOf(r.by),r.amt); toast(status==='approved'?t('reqOk'):t('didReject'));
+  }catch(e){ console.error(e); toast(t('noPerm')); }
 }
 function expRow(x,mine){
   const who=x.by===user.uid?'':esc(nameOf(x.by))+' · ';
@@ -398,7 +458,7 @@ function expView(){
   return `${appr.length?`<h3>⏳ ${t('toApprove')} (${appr.length})</h3><div class="card">${appr.map(x=>`<div class="row"><div class="mid" data-exp="${esc(x.id)}" style="cursor:pointer"><b>${esc(nameOf(x.by))} · ${fmt(x.amt)}</b><small>${esc(catName(x.cat))}${x.note?' · '+esc(x.note):''}${x.receipt?' · 📎':''}</small></div><button class="btn sm" data-rej="${esc(x.id)}">✕</button><button class="btn sm gold" data-appr="${esc(x.id)}">✓ ${t('approve')}</button></div>`).join('')}</div>`:''}
    <div class="seg" style="margin-top:14px">${['all','pending','approved','rejected'].map(k=>`<button data-ef="${k}" aria-pressed="${expFilter===k}">${k==='all'?t('all'):t(k)}</button>`).join('')}</div>
    <h3>${t('myExp')}</h3><div class="card">${mine.length?mine.map(x=>expRow(x,true)).join(''):`<div class="empty">${t('noExp')}</div>`}</div>
-   ${me.role!=='staff'?`<h3>${t('teamExp')}</h3><div class="card">${team.length?team.map(x=>expRow(x,false)).join(''):`<div class="empty">—</div>`}</div>`:''}`;
+   ${me.role!=='staff'?`<h3>${isFin()?t('coExp'):t('teamExp')}</h3><div class="card">${team.length?team.map(x=>expRow(x,false)).join(''):`<div class="empty">—</div>`}</div>`:''}`;
 }
 const advLeft=a=>Math.max(0,(+a.amt||0)-(Array.isArray(a.rec)?a.rec.reduce((s,r)=>s+(+r.amt||0),0):0));
 function billsView(){
@@ -410,9 +470,10 @@ function billsView(){
 }
 function teamView(){
   const nextRole=NEXT[me.role];
-  const list=canManage()?members.slice():[me,...descendants(me.uid)];
+  const list=(canManage()||isFin())?members.slice():[me,...descendants(me.uid)];
   list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
-  return `${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}
+  const cross=me.role==='admin'&&!hasFin()?'fin':me.role==='fin'&&!hasAdmin()?'admin':'';
+  return `${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}${cross?`<button class="btn full" id="invX" data-role="${cross}" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+cross))}</button>`:''}
    ${codes.length?`<h3>${t('myCodes')}</h3><div class="card">${codes.map(c=>`<div class="row"><div class="mid"><b class="code" style="font-size:1.05rem">${esc(c.code)}</b><small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''}</small></div><button class="btn sm" data-sharecode="${esc(c.code)}">${t('share')}</button><button class="btn sm" data-delcode="${esc(c.code)}">✕</button></div>`).join('')}</div>`:''}
    <h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${canManage()&&m.uid!==user.uid?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}<div class="amt" style="min-width:74px">${fmt(w.bal)}</div></div>`; }).join('')}</div>`;
 }
@@ -421,14 +482,24 @@ function coView(){
   return `${canManage()?`<h3>${t('logo')} / ${t('coName')}</h3><div class="card"><div class="field"><label for="cN">${t('coName')}</label><input id="cN" maxlength="60" value="${esc(co.name)}"></div><div class="field"><label for="cL">${t('logo')}</label><input id="cL" type="file" accept="image/*"></div><button class="btn pri" id="cSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('depts')}</h3><div class="card"><div class="chips">${depts.map(d=>`<span class="chip">${esc(d)}${canManage()?` <button data-deldept="${esc(d)}" style="border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>`:''}</span>`).join('')}</div>
    ${canManage()?`<div style="display:flex;gap:8px;margin-top:12px"><input id="dN" maxlength="30" placeholder="${esc(t('deptPh'))}" style="flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px"><button class="btn" id="dAdd">${t('addDept')}</button></div>`:''}</div>
-   ${['admin','hod',...LEGACY_TOP].includes(me.role)?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['fleet','🚗',t('fleet')],['purchase','🛒',t('purchase')],['assets','🪑',t('assets')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['limits','📏',t('limits')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>me.role==='hod'?['fleet','purchase','assets'].includes(x[0]):(x[0]!=='closing'||isTop())).map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
+   ${['admin','hod','fin','fteam',...LEGACY_TOP].includes(me.role)?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['fleet','🚗',t('fleet')],['purchase','🛒',t('purchase')],['assets','🪑',t('assets')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['limits','📏',t('limits')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>me.role==='hod'?['fleet','purchase','assets'].includes(x[0]):isFin()?['reports','vendors','closing','activity'].includes(x[0])&&(x[0]!=='closing'||isFinHead()):(x[0]!=='closing'||canClose())).map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
    ${canManage()?`<h3>${t('policy')}</h3><div class="card"><div class="field"><label for="rMin">${t('receiptMin')}</label><input id="rMin" type="number" inputmode="numeric" min="0" value="${esc(co.receiptMin==null?1000:co.receiptMin)}"></div><button class="btn" id="rSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('lang')}</h3><div class="card"><div class="seg">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
    <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>`;
 }
 function bind(){
   root.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>giveSheet(b.dataset.give));
-  const inv=$('#inv'); if(inv) inv.onclick=inviteSheet;
+  const inv=$('#inv'); if(inv) inv.onclick=()=>inviteSheet();
+  const ix=$('#invX'); if(ix) ix.onclick=()=>inviteSheet(ix.dataset.role);
+  const qr=$('#qaReq'); if(qr) qr.onclick=reqSheet;
+  root.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>giveSheet(b.dataset.rel));
+  root.querySelectorAll('[data-fra]').forEach(b=>b.onclick=()=>decideReq(b.dataset.fra,'approved'));
+  root.querySelectorAll('[data-frr]').forEach(b=>b.onclick=()=>{ const r=prompt(t('rejReason'))||''; decideReq(b.dataset.frr,'rejected',r); });
+  const gq=$('#goReq'); if(gq) gq.onclick=()=>setTab('req');
+  const fa=$('#qaFAdd'); if(fa) fa.onclick=()=>giveSheet(user.uid,true);
+  const fr=$('#qaFRel'); if(fr) fr.onclick=()=>{ const ad=members.filter(m=>m.role==='admin'&&m.active!==false); if(ad.length===1) giveSheet(ad[0].uid); else setTab('team'); };
+  const fq2=$('#qaFReq'); if(fq2) fq2.onclick=()=>setTab('req');
+  const fp=$('#qaFRep'); if(fp) fp.onclick=reportSheet;
   const ac=$('#addCo'); if(ac) ac.onclick=()=>giveSheet(user.uid,true);
   root.querySelectorAll('[data-sharecode]').forEach(b=>b.onclick=()=>shareCode(b.dataset.sharecode));
   root.querySelectorAll('[data-delcode]').forEach(b=>b.onclick=async()=>{ try{ await db.collection('invites').doc(b.dataset.delcode).delete(); }catch(e){ toast(t('err')); } });
@@ -553,17 +624,17 @@ function giveSheet(to,fromCo){
       catch(e){ console.error(e); toast(t('err')); } };
   });
 }
-function inviteSheet(){
-  const role=NEXT[me.role]; if(!role) return;
+function inviteSheet(xrole){
+  const role=xrole||NEXT[me.role]; if(!role) return; const mp=xrole?'':user.uid;
   const depts=Array.isArray(co.depts)?co.depts:[];
   const fixedDept=me.role==='hod'?me.dept:'';
-  let dept=fixedDept||(role==='admin'?'Admin':role==='finance'?'Finance':(depts.find(d=>!['Management','Finance','Admin'].includes(d))||depts[0]||''));
+  let dept=fixedDept||(role==='admin'?'Admin':(role==='fin'||role==='fteam')?'Finance':(depts.find(d=>!['Management','Finance','Admin'].includes(d))||depts[0]||''));
   openSheet(`<h2>${esc(t('inviteAs',t('r_'+role)))}</h2>
-   ${fixedDept?`<p class="muted">${t('dept')}: <b>${esc(fixedDept)}</b></p>`:`<div class="field"><label>${t('dept')}</label><div class="chips" id="dc">${depts.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join('')}</div></div>`}
+   ${(fixedDept||role==='fin'||role==='fteam'||role==='admin')?`<p class="muted">${t('dept')}: <b>${esc(fixedDept||dept)}</b></p>`:`<div class="field"><label>${t('dept')}</label><div class="chips" id="dc">${depts.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join('')}</div></div>`}
    <button class="btn pri full" id="mk">${t('makeCode')}</button><div id="out"></div>`,(sh,close)=>{
     sh.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ dept=b.dataset.d; sh.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
     sh.querySelector('#mk').onclick=async()=>{ const code=genCode(); sh.querySelector('#mk').disabled=true;
-      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,createdAt:Date.now()});
+      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,mp,createdAt:Date.now()}); if((role==='fin'||role==='fteam')&&!(co.depts||[]).includes('Finance')) db.collection('companies').doc(cid).update({depts:[...(co.depts||[]),'Finance']}).catch(()=>{});
         sh.querySelector('#out').innerHTML=`<div class="card" style="margin-top:12px;text-align:center"><div class="code">${code}</div><p class="muted" style="font-size:.9rem">${t('codeReady')}</p><button class="btn gold" id="sh">${t('share')}</button></div>`;
         sh.querySelector('#sh').onclick=()=>shareCode(code);
       }catch(e){ console.error(e); toast(t('err')); sh.querySelector('#mk').disabled=false; } };
@@ -594,7 +665,9 @@ function alertItems(){
   toApprove().forEach(x=>out.push({ic:'⏳',text:t('alApprove',nameOf(x.by),fmt(x.amt)),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.ts||0,keep:true,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   exps.filter(x=>x.by===user.uid&&x.status!=='pending'&&x.decidedBy&&x.decidedBy!==user.uid).forEach(x=>out.push({ic:x.status==='approved'?'✅':'❌',text:x.status==='approved'?t('alMineOk',fmt(x.amt),nameOf(x.decidedBy)):t('alMineNo',fmt(x.amt),nameOf(x.decidedBy),x.reason),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.decidedAt||0,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   funds.filter(f=>f.to===user.uid&&f.from!==user.uid).forEach(f=>out.push({ic:'💰',text:t('alFund',nameOf(f.from),fmt(f.amt)),sub:(f.note||'')+(f.date?' · '+f.date:''),ts:f.ts||0,go:()=>setTab('home')}));
-  if(canManage()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
+  if(isFinHead()) freqs.filter(r=>r.status==='pending').forEach(r=>out.push({ic:'💳',text:t('alReq',nameOf(r.by),fmt(r.amt)),sub:r.note||'',ts:r.ts||0,keep:true,go:()=>setTab('req')}));
+  freqs.filter(r=>r.by===user.uid&&r.status!=='pending').forEach(r=>out.push({ic:r.status==='approved'?'✅':'❌',text:r.status==='approved'?t('alReqOk',fmt(r.amt)):t('alReqNo',fmt(r.amt),r.reason),sub:'',ts:r.decidedAt||0,go:()=>setTab('home')}));
+  if(canBills()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
     assets.filter(a=>a.warranty&&daysBetween(today(),a.warranty)<=30&&daysBetween(today(),a.warranty)>=0).forEach(a=>out.push({ic:'⚠️',text:t('alWarr',a.tag+' · '+a.name),sub:a.warranty,ts:0,keep:true,go:()=>assetSheet()})); }
   out.forEach(x=>{ x.isNew=x.keep||x.ts>seen; });
   return out.sort((a,b)=>(b.keep-a.keep)||(b.ts-a.ts)).slice(0,60);
