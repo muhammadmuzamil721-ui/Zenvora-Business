@@ -76,6 +76,7 @@ nav i{font-style:normal;font-size:1.25rem}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 12px;font-size:.85rem;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .code{font:800 1.6rem ui-monospace,monospace;letter-spacing:.2em;direction:ltr}
+.ist{font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap;flex:none}.ist-open{background:#E3ECFF;color:#1D3F8F}.ist-taken{background:#FFF1CC;color:#6B4A00}.ist-done{background:#DDF4E6;color:#0D5A33}.ist-closed{background:var(--soft);color:var(--muted)}.ist-late{background:#FDE2E2;color:#8A1C1C}.late1{box-shadow:inset 3px 0 0 #E0A100}.late2{box-shadow:inset 3px 0 0 #D33}.field textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 12px;font:inherit;color:inherit;resize:vertical}.dbar{height:6px;background:var(--soft);border-radius:6px;margin-top:6px;overflow:hidden}.dbar i{display:block;height:6px;background:var(--gold);border-radius:6px}.tl{border-inline-start:2px solid var(--line);margin:6px 0 0 8px;padding-inline-start:12px}.tl div{margin:0 0 10px}.tl small{display:block;color:var(--muted)}
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
 .seg button{flex:1;border:none;background:none;padding:8px;border-radius:9px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
@@ -140,23 +141,29 @@ nav .nb{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17p
 (function(){
 const CFG={apiKey:"AIzaSyDC2X3UTG_DifAkuSIbybg5FcHIWYrN5xQ",authDomain:"zenvora-business.firebaseapp.com",projectId:"zenvora-business",storageBucket:"zenvora-business.firebasestorage.app",messagingSenderId:"670625202834",appId:"1:670625202834:web:968a3adf3764b7d9765c4b"};
 const LOGO="ms-zenvora-192.png";
-const ROLES=['hr','hrteam','admin','hod','staff','fin','fteam'];
+const ROLES=['hr','hrteam','admin','hod','sup','staff','emp','fin','fteam'];
 const LEGACY_TOP=['owner','finance'];
-const NEXT={admin:'hod',hod:'staff',fin:'fteam',owner:'hod',finance:'hod'};
+const NEXT={admin:'hod',hod:'sup',sup:'staff',fin:'fteam',owner:'hod',finance:'hod'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities'];
 const IC={
+   cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+   my:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="m9 15 2 2 4-4"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
  exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
  bills:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.6 3 2.4 3.5 5.2"/></svg>',
  co:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>',
  req:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+ att:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ leave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M12 20V9"/><path d="M12 9c-3 0-6-2-7-5 3 0 6 1 7 5zM12 9c3 0 6-2 7-5-3 0-6 1-7 5z"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
 const STR={
- en:{myFile:'My HR file',myFileOpen:'Open my file',myFileSub:'Your details and documents',noEmpId:'No employee ID yet',basicInfo:'Job details',designation:'Designation',doj:'Joining date',phone:'Phone',emName:'Emergency contact name',emPhone:'Emergency contact phone',privateInfo:'Private (HR only)',cnic:'CNIC',dob:'Date of birth',address:'Address',bankName:'Bank',iban:'Account / IBAN',basicSalary:'Basic salary (Rs)',allowances:'Allowances (Rs)',documents:'Documents',noDocs:'No documents yet.',addDoc:'Add a document',delQ2:'Delete this document?',addEmp:'Add employee',empName:'Employee name',empEmail:'Their Gmail (optional)',empEmailHint:'If you add their Gmail, they join automatically when they sign in.',noMgr:'Add their manager first',incoming:'Joining soon',waitJoin:'waiting to join',empAuto:e=>`When ${e} signs in, they will join automatically. You can also share this code.`,invitedTo:(c,r)=>`You are invited to ${c} as ${r}`,r_hr:'HR Manager',r_hrteam:'HR team',hrPanel:'HR panel',peopleN:'people',heads:'Department heads',noHeads:'No heads yet. Use “Add employee” to add the Admin Head and Finance Head.',recentJoin:'Recently joined',inactive:'Inactive',r_fin:'Finance Head',r_fteam:'Finance team',iAm:'I am the',tReq:'Requests',reqFunds:'Request funds',reqHint:'Ask Finance for money. Finance approves and the funds land in your wallet.',reqPh:'December petty cash for all departments',reqSend:'Send request',reqSent:'Request sent to Finance',reqOk:'Approved, funds released',reqN:n=>`${n} fund requests waiting`,noReq:'No pending requests.',history:'History',myReqs:'My fund requests',
+ en:{r_emp:'Employee',r_sup:'Supervisor',tCmp:'Complaints',tMy:'Attendance',tProfile:'Profile',newCmp:'Make a complaint',cmpCat:'What is the problem about?',cmpTitle:'What is wrong?',cmpTitlePh:'e.g. AC not cooling',cmpLoc:'Where?',cmpLocPh:'e.g. 3rd floor, room 12',cmpDesc:'More details (optional)',cmpPhoto:'Photo (optional)',cmpSend:'Send complaint',cmpSent:d=>`Complaint sent to ${d}`,cmpNeed:'Please write what is wrong',st_open:'New',st_taken:'In progress',st_done:'Done',st_closed:'Closed',takeBtn:"I'll take it",tookOk:'You took this complaint',assignBtn:'Assign',assignTo:'Assign to',assignedOk:x=>`Assigned to ${x}`,markDoneBtn:'Mark done',doneNote:'What was done? (optional)',doneOk:'Marked done. Waiting for confirmation.',fixedBtn:'Fixed ✅',notFixedBtn:'Not fixed ↩️',reopenWhy:'If not fixed, what is still wrong?',closedOk:'Complaint closed. Thank you!',reopenedOk:'Complaint reopened',delCmp:'Delete complaint',delCmpQ:'Delete this complaint?',myCmp:'My complaints',toConfirm:'Please confirm',newInDept:'New complaints',myJobs:'My jobs',allCmp:'Complaints',noCmp:'Nothing here',noCmpYet:'No complaints yet',noJobs:'No jobs in hand',needConfirm:n=>`${n} complaint${n>1?'s':''} done – please confirm`,unassignedN:n=>`${n} new complaint${n>1?'s':''} not taken yet`,escN:n=>`${n} complaint${n>1?'s':''} late – escalated`,sNew:'New',sWorking:'In progress',sLate:'Late',sDoneToday:'Done today',sMonth:'This month',sResolved:'Resolved',sOpenNow:'Open now',sClosed:'Closed',whoOnWhat:'Who is working on what',perf:'Staff performance (month)',doneN:n=>`${n} done`,inHandN:n=>`${n} in hand`,avgT:x=>`avg ${x}`,byDeptCmp:'Complaints by department',escList:'Escalated',byCatCmp:'By problem type',lateList:'Late',freeNow:'Free',tl_create:x=>`${x} made the complaint`,tl_take:x=>`${x} took it`,tl_assign:(x,y)=>`${x} assigned it to ${y}`,tl_done:x=>`${x} marked it done`,tl_closed:x=>`${x} confirmed it is fixed`,tl_reopen:x=>`${x} said not fixed – reopened`,tl_move:(x,y)=>`${x} moved it to ${y}`,timeline:'History',agoM:n=>`${n} min`,agoH:n=>`${n} hr`,agoD:n=>`${n} day${n>1?'s':''}`,workingOn:'Working',notTaken:'Not taken yet',moveDept:'Change department',moveBtn:'Move',cmpSet:'Complaint settings',cmpSetSub:(a,b)=>`HOD alert after ${a} hr · Admin Head after ${b} hr`,esc1L:'Alert HOD if not fixed in (hours)',esc2L:'Alert Admin Head if not fixed in (hours)',catsL:'Problem type → department',addCat:'Add type',catNamePh:'New type, e.g. Lift',lateTag:'Late',alNewCmp:(n,ti)=>`New complaint from ${n}: ${ti}`,alDoneCmp:ti=>`Done: "${ti}" – is it fixed?`,alLate:(ti,a)=>`Late ${a}: ${ti}`,alReopen:ti=>`Reopened: ${ti}`,inviteAs2:x=>`Invite ${x}`,cc_ac:'AC',cc_electric:'Electric / light',cc_plumbing:'Water / plumbing',cc_furniture:'Furniture',cc_cleaning:'Cleaning',cc_washroom:'Washroom',cc_garbage:'Garbage',cc_food:'Food',cc_tea:'Tea / water',hello:x=>`Hello${x?', '+x:''} 👋`,attMonth:'This month',noAttYet:'No attendance yet this month',myLeaveBal:'Leave balance',tAtt:'Attendance',tLeave:'Leave',todayAtt:'Today',present:'Present',late:'Late',onLeave:'On leave',notIn:'Not in',notCheckedIn:'Not checked in yet',inAt:x=>`In ${x}`,outAt:x=>`Out ${x}`,checkIn:'Check in',checkOut:'Check out',checkedIn:x=>`Checked in at ${x}`,checkedOut:x=>`Checked out at ${x}`,locating:'Getting location…',askLeave:'Apply for leave',myLeavesBtn:'My leaves',attExcel:'Monthly attendance Excel',seeMap:'See on map',markAbsent:'Mark absent',enterTime:'Enter check-in time',
+  lv_annual:'Annual',lv_sick:'Sick',lv_casual:'Casual',lv_unpaid:'Unpaid',from:'From',to:'To',reason:'Reason',daysN:n=>`${n} day${n>1?'s':''}`,overBal:'more than balance',badDates:'Check the dates',sendReq:'Send request',leaveSentMgr:n=>`Sent to ${n}`,leaveSentHR:'Sent to HR',lvWaitMgr:n=>`Waiting for ${n}`,lvWaitHR:'Manager approved · waiting for HR',noLeaves:'Nothing here.',leaveApprovals:'Leave approvals',withManagers:'With managers',balances:'Leave balances',leaveN:n=>`${n} leave requests waiting`,alLeave:(n,d)=>`${n} applied for ${d} day leave`,alLeaveOk:d=>`Your ${d}-day leave is approved`,alLeaveNo:(d,r)=>`Your ${d}-day leave was rejected${r?': '+r:''}`,
+  hrSettings:'HR settings',officeStart:'Office start',officeEnd:'Office end',grace:'Late after',lvQuota:'Leaves per year',myFile:'My HR file',myFileOpen:'Open my file',myFileSub:'Your details and documents',noEmpId:'No employee ID yet',basicInfo:'Job details',designation:'Designation',doj:'Joining date',phone:'Phone',emName:'Emergency contact name',emPhone:'Emergency contact phone',privateInfo:'Private (HR only)',cnic:'CNIC',dob:'Date of birth',address:'Address',bankName:'Bank',iban:'Account / IBAN',basicSalary:'Basic salary (Rs)',allowances:'Allowances (Rs)',documents:'Documents',noDocs:'No documents yet.',addDoc:'Add a document',delQ2:'Delete this document?',addEmp:'Add employee',empName:'Employee name',empEmail:'Their Gmail (optional)',empEmailHint:'If you add their Gmail, they join automatically when they sign in.',noMgr:'Add their manager first',incoming:'Joining soon',waitJoin:'waiting to join',empAuto:e=>`When ${e} signs in, they will join automatically. You can also share this code.`,invitedTo:(c,r)=>`You are invited to ${c} as ${r}`,r_hr:'HR Manager',r_hrteam:'HR team',hrPanel:'HR panel',peopleN:'people',heads:'Department heads',noHeads:'No heads yet. Use “Add employee” to add the Admin Head and Finance Head.',recentJoin:'Recently joined',inactive:'Inactive',r_fin:'Finance Head',r_fteam:'Finance team',iAm:'I am the',tReq:'Requests',reqFunds:'Request funds',reqHint:'Ask Finance for money. Finance approves and the funds land in your wallet.',reqPh:'December petty cash for all departments',reqSend:'Send request',reqSent:'Request sent to Finance',reqOk:'Approved, funds released',reqN:n=>`${n} fund requests waiting`,noReq:'No pending requests.',history:'History',myReqs:'My fund requests',
   coAcctBal:'Company account',released:'Released',coSpendM:'Spent this month',pendReq:'Requests',qaAddCo:'Add funds',release:'Release',adminHeads:'Admin Heads',noAdminYet:'No Admin Head yet. Invite one from the Team tab.',coExp:'Company expenses',alReq:(n,a)=>`${n} requested ${a}`,alReqOk:a=>`Finance released ${a}`,alReqNo:(a,r)=>`Finance rejected your ${a} request${r?': '+r:''}`,qaExp:'Expense',qaGive:'Give funds',toAdminQ:'Switch to the new setup',toAdminHint:'This company now starts from the Admin Head. Tap once to become the Admin Head; your data stays the same.',toAdmin:'Become Admin Head',alerts:'Alerts',noAlerts:'All clear ✓',alApprove:(n,a)=>`${n} sent ${a} for your approval`,alMineOk:(a,n)=>`Your ${a} was approved by ${n}`,alMineNo:(a,n,r)=>`Your ${a} was rejected by ${n}${r?': '+r:''}`,alFund:(n,a)=>`${n} gave you ${a}`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty ending soon: ${n}`,
   notifOn:'Turn on phone notifications',notifIsOn:'Phone notifications are on',notifDenied:'Notifications are blocked. Allow them in the browser / phone settings.',markRead:'Mark all as read',fleet:'Fleet',addVeh:'Add vehicle',vReg:'Registration no.',vModel:'Make / model',vDriver:'Driver',noVeh:'No vehicles yet.',vehicle:'Vehicle',odo:'Odometer (km)',liters:'Liters',kmpl:x=>`${x} km/l`,fuelMonth:'Fuel this month',kmMonth:'Km this month',avg:'Average',maintMonth:'Repairs this month',lastOdo:'Last reading',
   purchase:'Purchase',newPR:'New purchase request',prTitle:'What to buy',prTitlePh:'2 CCTV cameras + DVR',prQty:'Details / quantity',quotes:'Quotations',addQuote:'Add quotation',qVendor:'Vendor / shop',qAmt:'Quoted amount',lowest:'Lowest',choose:'Choose & issue PO',poIssued:n=>`PO ${n} issued`,markRecv:'Mark goods received',recvd:'Goods received',payPR:'Pay vendor',prPaid:'Paid',
@@ -189,7 +196,9 @@ const STR={
   account:'Account',signout:'Sign out',lang:'Language',editMember:'Edit member',role:'Role',active:'Active',deactivate:'Deactivate',activate:'Activate',
   from:'From',to:'To',err:'Something went wrong. Check the internet and try again.',noPerm:'You don’t have permission for this.',onlyFinance:'Only Finance and Admin Head can do this.',
   shareText:(c,co,u)=>`You are invited to ${co} on MS ZENVORA Business. Open ${u} , sign in with Google, choose “Join with a code” and enter: ${c}`},
- ru:{myFile:'Meri HR file',myFileOpen:'Apni file dekhein',myFileSub:'Aap ki tafseel aur documents',noEmpId:'Abhi employee ID nahi',basicInfo:'Naukri ki tafseel',designation:'Designation',doj:'Joining ki tareekh',phone:'Phone',emName:'Emergency contact ka naam',emPhone:'Emergency contact ka phone',privateInfo:'Zaati (sirf HR)',cnic:'CNIC',dob:'Tareekh-e-paidaish',address:'Pata',bankName:'Bank',iban:'Account / IBAN',basicSalary:'Basic tankhwah (Rs)',allowances:'Allowances (Rs)',documents:'Documents',noDocs:'Abhi koi document nahi.',addDoc:'Document jorein',delQ2:'Yeh document delete karein?',addEmp:'Employee jorein',empName:'Employee ka naam',empEmail:'Un ka Gmail (ikhtiyari)',empEmailHint:'Gmail likh dein to woh login karte hi khud shamil ho jayenge.',noMgr:'Pehle un ka manager jorein',incoming:'Jald shamil honge',waitJoin:'join ka intezar',empAuto:e=>`${e} login karte hi khud shamil ho jayenge. Yeh code bhi bhej sakte hain.`,invitedTo:(c,r)=>`Aap ko ${c} mein ${r} ke taur par bulaya gaya hai`,r_hr:'HR Manager',r_hrteam:'HR team',hrPanel:'HR panel',peopleN:'log',heads:'Heads',noHeads:'Abhi koi head nahi. “Employee jorein” se Admin Head aur Finance Head jorein.',recentJoin:'Haal mein shamil',inactive:'Band',r_fin:'Finance Head',r_fteam:'Finance team',iAm:'Main hoon',tReq:'Requests',reqFunds:'Fund maangein',reqHint:'Finance se paisa maangein. Finance approve karega to fund aap ke batwe mein aa jayega.',reqPh:'December ka petty cash, sab departments',reqSend:'Request bhejein',reqSent:'Finance ko request bhej di',reqOk:'Approve, fund jari ho gaya',reqN:n=>`${n} fund requests intezar mein`,noReq:'Koi pending request nahi.',history:'Pichli',myReqs:'Meri fund requests',
+ ru:{r_emp:'Employee',r_sup:'Supervisor',tCmp:'Complaints',tMy:'Hazri',tProfile:'Profile',newCmp:'Complaint karein',cmpCat:'Masla kis cheez ka hai?',cmpTitle:'Kya masla hai?',cmpTitlePh:'Jaise: AC thanda nahi kar raha',cmpLoc:'Kahan?',cmpLocPh:'Jaise: 3rd floor, room 12',cmpDesc:'Mazeed tafseel (zaroori nahi)',cmpPhoto:'Tasveer (zaroori nahi)',cmpSend:'Complaint bhejein',cmpSent:d=>`Complaint ${d} ko chali gayi`,cmpNeed:'Masla likhein',st_open:'Nayi',st_taken:'Kaam jaari',st_done:'Done',st_closed:'Band',takeBtn:'Main le raha hoon',tookOk:'Complaint aap ke naam ho gayi',assignBtn:'Assign',assignTo:'Kis ko dein',assignedOk:x=>`${x} ko assign ho gayi`,markDoneBtn:'Done karein',doneNote:'Kya kaam kiya? (zaroori nahi)',doneOk:'Done ho gaya. Confirm ka intezar.',fixedBtn:'Theek ho gaya ✅',notFixedBtn:'Nahi hua ↩️',reopenWhy:'Agar theek nahi hua to kya masla baqi hai?',closedOk:'Complaint band. Shukriya!',reopenedOk:'Complaint dobara khul gayi',delCmp:'Complaint delete karein',delCmpQ:'Ye complaint delete karni hai?',myCmp:'Meri complaints',toConfirm:'Confirm karein',newInDept:'Nayi complaints',myJobs:'Mere kaam',allCmp:'Complaints',noCmp:'Yahan kuch nahi',noCmpYet:'Abhi koi complaint nahi',noJobs:'Abhi haath mein koi kaam nahi',needConfirm:n=>`${n} complaint done ho gayi – confirm karein`,unassignedN:n=>`${n} nayi complaint kisi ne nahi li`,escN:n=>`${n} complaint late – escalate`,sNew:'Nayi',sWorking:'Kaam jaari',sLate:'Late',sDoneToday:'Aaj done',sMonth:'Is mahine',sResolved:'Hal huin',sOpenNow:'Abhi khuli',sClosed:'Band',whoOnWhat:'Kaun kis par kaam kar raha hai',perf:'Staff performance (mahina)',doneN:n=>`${n} done`,inHandN:n=>`${n} haath mein`,avgT:x=>`average ${x}`,byDeptCmp:'Department wise complaints',escList:'Escalate hui',byCatCmp:'Masle ki qisam',lateList:'Late',freeNow:'Free',tl_create:x=>`${x} ne complaint ki`,tl_take:x=>`${x} ne li`,tl_assign:(x,y)=>`${x} ne ${y} ko di`,tl_done:x=>`${x} ne done kiya`,tl_closed:x=>`${x} ne confirm kiya – theek ho gaya`,tl_reopen:x=>`${x} ne kaha nahi hua – dobara khuli`,tl_move:(x,y)=>`${x} ne ${y} mein bheji`,timeline:'Tareekh',agoM:n=>`${n} min`,agoH:n=>`${n} ghante`,agoD:n=>`${n} din`,workingOn:'Kaam par',notTaken:'Abhi kisi ne nahi li',moveDept:'Department badlein',moveBtn:'Bhejein',cmpSet:'Complaint settings',cmpSetSub:(a,b)=>`HOD alert ${a} ghante baad · Admin Head ${b} ghante baad`,esc1L:'Itne ghante mein hal na ho to HOD ko alert',esc2L:'Itne ghante mein hal na ho to Admin Head ko alert',catsL:'Masle ki qisam → department',addCat:'Qisam add karein',catNamePh:'Nayi qisam, jaise Lift',lateTag:'Late',alNewCmp:(n,ti)=>`${n} ki nayi complaint: ${ti}`,alDoneCmp:ti=>`Done: "${ti}" – kya theek ho gaya?`,alLate:(ti,a)=>`Late ${a}: ${ti}`,alReopen:ti=>`Dobara khuli: ${ti}`,inviteAs2:x=>`${x} ko invite karein`,cc_ac:'AC',cc_electric:'Bijli / light',cc_plumbing:'Pani / plumbing',cc_furniture:'Furniture',cc_cleaning:'Safai',cc_washroom:'Washroom',cc_garbage:'Kachra',cc_food:'Khana',cc_tea:'Chai / pani',hello:x=>`Assalam o Alaikum${x?', '+x:''} 👋`,attMonth:'Is mahine',noAttYet:'Is mahine abhi hazri nahi',myLeaveBal:'Chhuttiyon ka balance',tAtt:'Hazri',tLeave:'Chhutti',todayAtt:'Aaj',present:'Haazir',late:'Late',onLeave:'Chhutti par',notIn:'Nahi aaye',notCheckedIn:'Abhi check-in nahi kiya',inAt:x=>`Aaye ${x}`,outAt:x=>`Gaye ${x}`,checkIn:'Check in',checkOut:'Check out',checkedIn:x=>`${x} par check-in`,checkedOut:x=>`${x} par check-out`,locating:'Location le raha hai…',askLeave:'Chhutti maangein',myLeavesBtn:'Meri chhuttiyan',attExcel:'Mahana hazri Excel',seeMap:'Naqshe par dekhein',markAbsent:'Ghair haazir',enterTime:'Check-in ka waqt likhein',
+  lv_annual:'Annual',lv_sick:'Sick',lv_casual:'Casual',lv_unpaid:'Bina tankhwah',from:'Se',to:'Tak',reason:'Wajah',daysN:n=>`${n} din`,overBal:'baqi se zyada',badDates:'Tareekhein dekhein',sendReq:'Request bhejein',leaveSentMgr:n=>`${n} ko bhej di`,leaveSentHR:'HR ko bhej di',lvWaitMgr:n=>`${n} ka intezar`,lvWaitHR:'Manager ne approve kiya · HR ka intezar',noLeaves:'Kuch nahi.',leaveApprovals:'Chhutti approvals',withManagers:'Managers ke paas',balances:'Baqi chhuttiyan',leaveN:n=>`${n} chhutti requests intezar mein`,alLeave:(n,d)=>`${n} ne ${d} din ki chhutti maangi`,alLeaveOk:d=>`Aap ki ${d} din ki chhutti approve`,alLeaveNo:(d,r)=>`Aap ki ${d} din ki chhutti reject${r?': '+r:''}`,
+  hrSettings:'HR settings',officeStart:'Office shuru',officeEnd:'Office khatam',grace:'Late kab se',lvQuota:'Saalana chhuttiyan',myFile:'Meri HR file',myFileOpen:'Apni file dekhein',myFileSub:'Aap ki tafseel aur documents',noEmpId:'Abhi employee ID nahi',basicInfo:'Naukri ki tafseel',designation:'Designation',doj:'Joining ki tareekh',phone:'Phone',emName:'Emergency contact ka naam',emPhone:'Emergency contact ka phone',privateInfo:'Zaati (sirf HR)',cnic:'CNIC',dob:'Tareekh-e-paidaish',address:'Pata',bankName:'Bank',iban:'Account / IBAN',basicSalary:'Basic tankhwah (Rs)',allowances:'Allowances (Rs)',documents:'Documents',noDocs:'Abhi koi document nahi.',addDoc:'Document jorein',delQ2:'Yeh document delete karein?',addEmp:'Employee jorein',empName:'Employee ka naam',empEmail:'Un ka Gmail (ikhtiyari)',empEmailHint:'Gmail likh dein to woh login karte hi khud shamil ho jayenge.',noMgr:'Pehle un ka manager jorein',incoming:'Jald shamil honge',waitJoin:'join ka intezar',empAuto:e=>`${e} login karte hi khud shamil ho jayenge. Yeh code bhi bhej sakte hain.`,invitedTo:(c,r)=>`Aap ko ${c} mein ${r} ke taur par bulaya gaya hai`,r_hr:'HR Manager',r_hrteam:'HR team',hrPanel:'HR panel',peopleN:'log',heads:'Heads',noHeads:'Abhi koi head nahi. “Employee jorein” se Admin Head aur Finance Head jorein.',recentJoin:'Haal mein shamil',inactive:'Band',r_fin:'Finance Head',r_fteam:'Finance team',iAm:'Main hoon',tReq:'Requests',reqFunds:'Fund maangein',reqHint:'Finance se paisa maangein. Finance approve karega to fund aap ke batwe mein aa jayega.',reqPh:'December ka petty cash, sab departments',reqSend:'Request bhejein',reqSent:'Finance ko request bhej di',reqOk:'Approve, fund jari ho gaya',reqN:n=>`${n} fund requests intezar mein`,noReq:'Koi pending request nahi.',history:'Pichli',myReqs:'Meri fund requests',
   coAcctBal:'Company account',released:'Jari kiya',coSpendM:'Is mahine kharch',pendReq:'Requests',qaAddCo:'Fund jorein',release:'Jari karein',adminHeads:'Admin Heads',noAdminYet:'Abhi koi Admin Head nahi. Team tab se bulayein.',coExp:'Company ke kharche',alReq:(n,a)=>`${n} ne ${a} maange`,alReqOk:a=>`Finance ne ${a} jari kar diye`,alReqNo:(a,r)=>`Finance ne aap ki ${a} ki request reject ki${r?': '+r:''}`,qaExp:'Kharcha',qaGive:'Fund dein',toAdminQ:'Naye nizam par aayein',toAdminHint:'Ab company Admin Head se shuru hoti hai. Ek dafa daba kar Admin Head ban jayein; aap ka data wahi rahega.',toAdmin:'Admin Head banein',alerts:'Alerts',noAlerts:'Sab theek hai ✓',alApprove:(n,a)=>`${n} ne ${a} approval ke liye bheja`,alMineOk:(a,n)=>`Aap ka ${a} ${n} ne approve kar diya`,alMineNo:(a,n,r)=>`Aap ka ${a} ${n} ne reject kiya${r?': '+r:''}`,alFund:(n,a)=>`${n} ne aap ko ${a} diye`,alBill:(b,d)=>`${b}: ${d}`,alWarr:n=>`Warranty khatam hone wali: ${n}`,
   notifOn:'Phone notifications on karein',notifIsOn:'Phone notifications on hain',notifDenied:'Notifications band hain. Browser / phone settings se Allow karein.',markRead:'Sab parh liye',fleet:'Fleet',addVeh:'Gaari jorein',vReg:'Registration no.',vModel:'Company / model',vDriver:'Driver',noVeh:'Abhi koi gaari nahi.',vehicle:'Gaari',odo:'Meter reading (km)',liters:'Liter',kmpl:x=>`${x} km/liter`,fuelMonth:'Is mahine petrol',kmMonth:'Is mahine km',avg:'Average',maintMonth:'Is mahine marammat',lastOdo:'Aakhri reading',
   purchase:'Khareedari',newPR:'Nayi khareedari request',prTitle:'Kya khareedna hai',prTitlePh:'2 CCTV camera + DVR',prQty:'Tafseel / tadaad',quotes:'Quotations',addQuote:'Quotation jorein',qVendor:'Vendor / dukaan',qAmt:'Quote ki raqam',lowest:'Sab se kam',choose:'Chun kar PO jari karein',poIssued:n=>`PO ${n} jari ho gaya`,markRecv:'Saaman mil gaya',recvd:'Saaman mil gaya',payPR:'Vendor ko payment',prPaid:'Payment ho gayi',
@@ -233,8 +242,8 @@ const initials=n=>String(n||'?').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/)
 const cleanName=n=>String(n||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
 function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
-let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], freqs=[], incoming=[], tab='home', expFilter='all';
-try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co','req'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
+let db=null, auth=null, user=null, co=null, cid='', me=null, members=[], funds=[], exps=[], codes=[], bills=[], vendors=[], advs=[], vehicles=[], prs=[], assets=[], freqs=[], incoming=[], myAtt=null, attDay=[], leaves=[], cmps=[], myAttM=[], cmpF='all', cmpDF='all', attDate='', tab='home', expFilter='all';
+try{ const h=(location.hash||'').slice(1); const st=h||sessionStorage.getItem('zb:tab'); if(['home','exp','bills','team','co','req','att','leave','cmp','my'].includes(st)) tab=st; const ef=sessionStorage.getItem('zb:ef'); if(ef) expFilter=ef; }catch(e){}
 function setTab(k){ tab=k; try{ sessionStorage.setItem('zb:tab',k); history.replaceState(null,'','#'+k); }catch(e){} render(); window.scrollTo(0,0); }
 let unsubs=[];
 const root=$('#root');
@@ -350,6 +359,16 @@ function startFunds(){
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
+  unsubs.push(C.collection('att').doc(user.uid+'_'+today()).onSnapshot(d=>{ myAtt=d.exists?d.data():null; render(); },()=>{}));
+  { const lq=isHR()?C.collection('leaves'):C.collection('leaves').where('viewers','array-contains',user.uid); unsubs.push(lq.onSnapshot(qs=>{ leaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{})); }
+  if(isHR()) watchAttDay(today());
+  if(canCmp()){ let cA=[], cB=[]; const CC=C.collection('cmp');
+    const setC=()=>{ const m=new Map(); [...cA,...cB].forEach(c=>m.set(c.id,c)); cmps=[...m.values()].sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); };
+    const map=qs=>qs.docs.map(d=>({id:d.id,...d.data()}));
+    if(canManage()) unsubs.push(CC.onSnapshot(qs=>{ cA=map(qs); setC(); },e=>console.error(e)));
+    else { if(SVC()&&me.dept) unsubs.push(CC.where('dept','==',me.dept).onSnapshot(qs=>{ cA=map(qs); setC(); },e=>console.error(e)));
+      unsubs.push(CC.where('by','==',user.uid).onSnapshot(qs=>{ cB=map(qs); setC(); },e=>console.error(e))); } }
+  if(['emp','staff'].includes(me.role)) unsubs.push(C.collection('att').where('viewers','array-contains',user.uid).onSnapshot(qs=>{ myAttM=qs.docs.map(d=>d.data()); render(); },()=>{}));
   { const fq=isFin()?C.collection('freq'):C.collection('freq').where('by','==',user.uid); if(isFin()||me.role==='admin') unsubs.push(fq.onSnapshot(qs=>{ freqs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{})); }
   if(['admin','hod','fin'].includes(me.role)) unsubs.push(db.collection('invites').where('mp','==',user.uid).onSnapshot(qs=>{ incoming=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid&&x.parent!==user.uid); render(); },()=>{}));
   if(['hr','hrteam','admin','hod','fin',...LEGACY_TOP].includes(me.role)) unsubs.push(db.collection('invites').where('parent','==',user.uid).onSnapshot(qs=>{ codes=qs.docs.map(d=>({code:d.id,...d.data()})).filter(x=>x.cid===cid); render(); },()=>{}));
@@ -388,34 +407,238 @@ function render(){
   let body='';
   if(tab==='bills'&&!canBills()) tab='home';
   if(tab==='req'&&!isFin()) tab='home';
-  if(isHR()&&!['home','team','co'].includes(tab)) tab='home';
-  if(tab==='home') body=isHR()?hrHomeView():isFin()?finHomeView():homeView(); else if(tab==='req') body=reqView();
+  if(isHR()&&!['home','team','co','att','leave'].includes(tab)) tab='home';
+  if(!isHR()&&['att','leave'].includes(tab)) tab='home';
+  const R=me.role, LOW=['emp','staff'].includes(R), MID=['sup','hod'].includes(R);
+  if(noMoney()&&['exp','bills','req'].includes(tab)) tab='home';
+  if(tab==='my'&&!LOW) tab='home';
+  if(tab==='cmp'&&!canCmp()) tab='home';
+  if(LOW&&tab==='team') tab='home';
+  if(tab==='home') body=isHR()?hrHomeView():isFin()?finHomeView():R==='emp'?empHomeView():R==='staff'?staffHomeView():R==='sup'?supHomeView():R==='hod'?hodHomeView():canManage()?adminHomeView():homeView();
+  else if(tab==='cmp') body=cmpView(); else if(tab==='my') body=myAttView();
+  else if(tab==='att') body=attView(); else if(tab==='leave') body=leaveView(); else if(tab==='req') body=reqView();
   else if(false) body=''; else if(tab==='exp') body=expView(); else if(tab==='bills') body=billsView(); else if(tab==='team') body=teamView(); else body=coView();
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp'&&!isHR())?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav>${(isHR()?[['home',t('tHome'),0],['team',t('tTeam'),0],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['exp',t('tExp'),toApprove().length],...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav>${(isHR()?[['home',t('tHome'),0],['att',t('tAtt'),0],['leave',t('tLeave'),leavesForMe().length],['team',t('tTeam'),0],['co',t('tCo'),0]]:LOW?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['my',t('tMy'),0],['co',t('tProfile'),0]]:MID?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['team',t('tTeam'),leavesForMe().length],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['exp',t('tExp'),toApprove().length],...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),...(canCmp()?[['cmp',t('tCmp'),cmpBadge()]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
   checkNewAlerts();
   bind();
 }
+// ===== Complaints =====
+const SVC=()=>me&&['staff','sup','hod'].includes(me.role);
+const noMoney=()=>me&&['emp','staff','sup','hod'].includes(me.role);
+const canCmp=()=>me&&['emp','staff','sup','hod','admin',...LEGACY_TOP].includes(me.role);
+const CMP_DEF=[['ac','❄️','Engineering'],['electric','💡','Engineering'],['plumbing','🚰','Engineering'],['furniture','🪑','Engineering'],['cleaning','🧹','Housekeeping'],['washroom','🚻','Housekeeping'],['garbage','🗑️','Housekeeping'],['food','🍽️','Food'],['tea','☕','Food']].map(([k,ic,d])=>({k,ic,d}));
+function cmpCfg(){ const c=(co&&co.cmp)||{}; return {esc1:+c.esc1||120,esc2:+c.esc2||1440,cats:Array.isArray(c.cats)&&c.cats.length?c.cats:CMP_DEF}; }
+const catOf=k=>cmpCfg().cats.find(c=>c.k===k)||{k,ic:'📌',d:''};
+const catLbl=k=>{ const c=catOf(k); return c.n||t('cc_'+k)||k; };
+const allDepts=()=>[...new Set([...(Array.isArray(co.depts)?co.depts:[]),...cmpCfg().cats.map(c=>c.d).filter(Boolean)])];
+function ensureDept(d){ if(!d||(co.depts||[]).includes(d)||!(canManage()||isHR())) return; db.collection('companies').doc(cid).update({depts:[...(co.depts||[]),d]}).catch(()=>{}); }
+const cmpRef=id=>db.collection('companies').doc(cid).collection('cmp').doc(id);
+const ymOf=ts=>{ const d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+const dayOf=ts=>{ const d=new Date(ts); return ymOf(ts)+'-'+String(d.getDate()).padStart(2,'0'); };
+function dur(ms){ const m=Math.max(0,Math.round(ms/60000)); if(m<60) return t('agoM',m); const h=Math.floor(m/60); if(h<24) return t('agoH',h); return t('agoD',Math.floor(h/24)); }
+function lateLvl(c){ if(!['open','taken'].includes(c.status)) return 0; const a=Date.now()-(c.openAt||c.ts||0), g=cmpCfg(); return a>=g.esc2*60000?2:a>=g.esc1*60000?1:0; }
+const deptC=()=>cmps.filter(c=>c.dept===me.dept);
+const deptCrew=d=>members.filter(m=>m.active!==false&&m.dept===d&&['staff','sup'].includes(m.role));
+const lg=(c,a,x)=>[...(c.log||[]),{a,by:user.uid,at:Date.now(),...(x||{})}].slice(-40);
+function cmpBadge(){ const R=me.role;
+  if(R==='emp') return cmps.filter(c=>c.by===user.uid&&c.status==='done').length;
+  if(R==='staff') return deptC().filter(c=>c.status==='open').length+cmps.filter(c=>c.assignee===user.uid&&c.status==='taken'&&(c.reopens||0)>0).length;
+  if(R==='sup') return deptC().filter(c=>c.status==='open'||lateLvl(c)>0).length;
+  if(R==='hod') return deptC().filter(c=>lateLvl(c)>0).length;
+  if(canManage()) return cmps.filter(c=>lateLvl(c)===2).length;
+  return 0; }
+function cmpAlerts(){ const out=[], R=me.role, go=c=>()=>{ setTab('cmp'); cmpDetail(c.id); };
+  cmps.filter(c=>c.by===user.uid&&c.status==='done').forEach(c=>out.push({ic:'✅',text:t('alDoneCmp',c.title),sub:catLbl(c.cat)+(c.assigneeName?' · '+c.assigneeName:''),ts:c.doneAt||0,keep:true,go:go(c)}));
+  if(R==='staff'){ deptC().filter(c=>c.status==='open').forEach(c=>out.push({ic:'🛠️',text:t('alNewCmp',c.byName||nameOf(c.by),c.title),sub:catLbl(c.cat)+(c.loc?' · '+c.loc:''),ts:c.openAt||c.ts||0,keep:true,go:go(c)}));
+    cmps.filter(c=>c.assignee===user.uid&&c.status==='taken'&&(c.reopens||0)>0).forEach(c=>out.push({ic:'↩️',text:t('alReopen',c.title),sub:c.loc||'',ts:c.openAt||0,keep:true,go:go(c)})); }
+  if(R==='sup') deptC().filter(c=>c.status==='open'||lateLvl(c)>0).forEach(c=>out.push({ic:lateLvl(c)?'⏰':'🛠️',text:lateLvl(c)?t('alLate',dur(Date.now()-(c.openAt||c.ts)),c.title):t('alNewCmp',c.byName||nameOf(c.by),c.title),sub:catLbl(c.cat)+(c.loc?' · '+c.loc:''),ts:c.openAt||c.ts||0,keep:true,go:go(c)}));
+  if(R==='hod') deptC().filter(c=>lateLvl(c)>0).forEach(c=>out.push({ic:'⏰',text:t('alLate',dur(Date.now()-(c.openAt||c.ts)),c.title),sub:catLbl(c.cat)+(c.assigneeName?' · '+c.assigneeName:' · '+t('notTaken')),ts:c.openAt||c.ts||0,keep:true,go:go(c)}));
+  if(canManage()) cmps.filter(c=>lateLvl(c)===2).forEach(c=>out.push({ic:'🚨',text:t('alLate',dur(Date.now()-(c.openAt||c.ts)),c.title),sub:(c.dept||'')+' · '+catLbl(c.cat)+(c.assigneeName?' · '+c.assigneeName:''),ts:c.openAt||c.ts||0,keep:true,go:go(c)}));
+  return out; }
+function cmpRow(c,btn){ const L=lateLvl(c), mine=c.by===user.uid;
+  return `<div class="row ${L?'late'+L:''}" data-cmp="${esc(c.id)}" style="cursor:pointer"><div class="av">${catOf(c.cat).ic||'📌'}</div><div class="mid"><b>${esc(c.title)}</b><small>${esc(catLbl(c.cat))}${c.loc?' · '+esc(c.loc):''}${!mine?' · '+esc(c.byName||nameOf(c.by)):''} · ${esc(dur(Date.now()-(c.ts||0)))}${c.assignee&&c.status!=='closed'?' · 👷 '+esc(c.assigneeName||nameOf(c.assignee)):''}</small>${btn?`<div style="margin-top:8px">${btn}</div>`:''}</div>${L?`<span class="ist ist-late">⏰ ${t('lateTag')}</span>`:`<span class="ist ist-${esc(c.status)}">${esc(t('st_'+c.status))}</span>`}</div>`; }
+const takeBtn=c=>`<button class="btn sm gold" data-take="${esc(c.id)}">${t('takeBtn')}</button>`;
+async function cmpUpd(c,data,msg){ try{ await cmpRef(c.id).update(data); if(msg) toast(msg); return true; }catch(e){ console.error(e); toast(t('noPerm')); return false; } }
+const cmpTake=c=>cmpUpd(c,{status:'taken',assignee:user.uid,assigneeName:me.name||'',takenAt:Date.now(),log:lg(c,'take')},t('tookOk'));
+function cmpNewSheet(){
+  const cats=cmpCfg().cats; let cat=cats[0].k, photo='';
+  openSheet(`<h2>🛠️ ${t('newCmp')}</h2>
+   <label class="muted" style="font-size:.85rem">${t('cmpCat')}</label>
+   <div class="chips" style="margin:6px 0 12px">${cats.map(c=>`<button class="chip" data-cc="${esc(c.k)}" aria-pressed="${c.k===cat}">${c.ic||'📌'} ${esc(catLbl(c.k))}</button>`).join('')}</div>
+   <div class="field"><label for="cT">${t('cmpTitle')}</label><input id="cT" maxlength="100" placeholder="${esc(t('cmpTitlePh'))}"></div>
+   <div class="field"><label for="cLo">${t('cmpLoc')}</label><input id="cLo" maxlength="60" placeholder="${esc(t('cmpLocPh'))}"></div>
+   <div class="field"><label for="cDs">${t('cmpDesc')}</label><textarea id="cDs" maxlength="400" rows="2"></textarea></div>
+   <div class="field"><label for="cPh">${t('cmpPhoto')}</label><input id="cPh" type="file" accept="image/*"></div>
+   <img id="cPv" alt="" style="display:none;max-width:100%;border-radius:12px;margin-bottom:10px">
+   <button class="btn gold full" id="cGo">${t('cmpSend')}</button>`,(sh,close)=>{
+    sh.querySelectorAll('[data-cc]').forEach(x=>x.onclick=()=>{ cat=x.dataset.cc; sh.querySelectorAll('[data-cc]').forEach(y=>y.setAttribute('aria-pressed',y===x)); });
+    sh.querySelector('#cPh').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; try{ photo=await shrink(f,900); const v=sh.querySelector('#cPv'); v.src=photo; v.style.display='block'; }catch(_){ toast(t('err')); } };
+    const go=sh.querySelector('#cGo');
+    go.onclick=async()=>{ const title=sh.querySelector('#cT').value.trim(); if(!title){ toast(t('cmpNeed')); return; }
+      go.disabled=true; const now=Date.now(); const dept=catOf(cat).d||'';
+      const doc={by:user.uid,byName:me.name||'',byDept:me.dept||'',cat,dept,title,loc:sh.querySelector('#cLo').value.trim(),desc:sh.querySelector('#cDs').value.trim(),photo,status:'open',assignee:'',assigneeName:'',date:today(),ts:now,openAt:now,reopens:0,log:[{a:'create',by:user.uid,at:now}]};
+      try{ await db.collection('companies').doc(cid).collection('cmp').add(doc); close(); toast(t('cmpSent',dept||t('r_admin'))); }catch(e){ console.error(e); toast(t('err')); go.disabled=false; } };
+  });
+}
+function cmpDetail(id){
+  const c=cmps.find(x=>x.id===id); if(!c) return;
+  const mine=c.by===user.uid, inDept=SVC()&&me.dept===c.dept, boss=canManage()||(inDept&&['sup','hod'].includes(me.role)), open=['open','taken'].includes(c.status);
+  const canTake=inDept&&me.role==='staff'&&c.status==='open';
+  const canDone=open&&(c.assignee===user.uid||boss);
+  const crew=deptCrew(c.dept);
+  const tl=(c.log||[]).map(l=>{ const n=nameOf(l.by)||'—'; const txt=l.a==='assign'?t('tl_assign',n,nameOf(l.to)):l.a==='move'?t('tl_move',n,l.to):t('tl_'+l.a,n); return `<div><b style="font-weight:600">${esc(txt)}</b>${l.note?`<small>“${esc(l.note)}”</small>`:''}<small>${esc(new Date(l.at).toLocaleString())}</small></div>`; }).join('');
+  openSheet(`<h2>${catOf(c.cat).ic||'📌'} ${esc(c.title)}</h2>
+   <p style="margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap"><span class="ist ist-${esc(c.status)}">${esc(t('st_'+c.status))}</span>${lateLvl(c)?`<span class="ist ist-late">⏰ ${t('lateTag')} · ${esc(dur(Date.now()-(c.openAt||c.ts)))}</span>`:''}</p>
+   <div class="card"><div class="row"><div class="av">${esc(initials(c.byName||nameOf(c.by)))}</div><div class="mid"><b>${esc(c.byName||nameOf(c.by))}</b><small>${esc(catLbl(c.cat))} → ${esc(c.dept||'—')}${c.loc?' · 📍 '+esc(c.loc):''}</small></div></div>
+   ${c.desc?`<p style="white-space:pre-wrap;margin:10px 4px">${esc(c.desc)}</p>`:''}
+   ${c.photo?`<img src="${esc(c.photo)}" alt="" style="max-width:100%;border-radius:12px;margin-top:6px">`:''}
+   <div class="row"><div class="mid"><small>${t('workingOn')}</small><b>${c.assignee?'👷 '+esc(c.assigneeName||nameOf(c.assignee)):esc(t('notTaken'))}</b></div></div></div>
+   ${canTake?`<button class="btn gold full" id="dTake" style="margin-top:12px">🙋 ${t('takeBtn')}</button>`:''}
+   ${boss&&open&&crew.length?`<div class="field" style="margin-top:12px"><label for="dAs">${t('assignTo')}</label><div style="display:flex;gap:8px"><select id="dAs" style="flex:1">${crew.map(m=>`<option value="${esc(m.uid)}" ${m.uid===c.assignee?'selected':''}>${esc(m.name)} (${t('r_'+m.role)} · ${cmps.filter(x=>x.assignee===m.uid&&x.status==='taken').length})</option>`).join('')}</select><button class="btn" id="dAsGo">${t('assignBtn')}</button></div></div>`:''}
+   ${canDone?`<div class="field" style="margin-top:12px"><label for="dN">${t('doneNote')}</label><input id="dN" maxlength="160"></div><button class="btn gold full" id="dDone">✅ ${t('markDoneBtn')}</button>`:''}
+   ${mine&&c.status==='done'?`<div class="field" style="margin-top:12px"><label for="dR">${t('reopenWhy')}</label><input id="dR" maxlength="160"></div><div style="display:flex;gap:8px"><button class="btn gold" id="dFix" style="flex:1">${t('fixedBtn')}</button><button class="btn" id="dNo" style="flex:1">${t('notFixedBtn')}</button></div>`:''}
+   ${canManage()&&open?`<div class="field" style="margin-top:12px"><label for="dMv">${t('moveDept')}</label><div style="display:flex;gap:8px"><select id="dMv" style="flex:1">${allDepts().map(d=>`<option ${d===c.dept?'selected':''}>${esc(d)}</option>`).join('')}</select><button class="btn" id="dMvGo">${t('moveBtn')}</button></div></div>`:''}
+   ${mine&&c.status==='open'&&!c.assignee?`<button class="btn full" id="dDel" style="margin-top:12px">🗑 ${t('delCmp')}</button>`:''}
+   <h3>${t('timeline')}</h3><div class="card"><div class="tl">${tl}</div></div>`,(sh,close)=>{
+    const q=s=>sh.querySelector(s), now=()=>Date.now();
+    const on=(s,f)=>{ const b=q(s); if(b) b.onclick=async()=>{ b.disabled=true; if(await f()) close(); else b.disabled=false; }; };
+    on('#dTake',()=>cmpTake(c));
+    on('#dAsGo',()=>{ const u=q('#dAs').value; return cmpUpd(c,{status:'taken',assignee:u,assigneeName:nameOf(u),takenAt:now(),log:lg(c,'assign',{to:u})},t('assignedOk',nameOf(u))); });
+    on('#dDone',()=>cmpUpd(c,{status:'done',doneAt:now(),log:lg(c,'done',{note:q('#dN').value.trim()})},t('doneOk')));
+    on('#dFix',()=>cmpUpd(c,{status:'closed',closedAt:now(),log:lg(c,'closed')},t('closedOk')));
+    on('#dNo',()=>cmpUpd(c,{status:c.assignee?'taken':'open',openAt:now(),reopens:(c.reopens||0)+1,log:lg(c,'reopen',{note:q('#dR').value.trim()})},t('reopenedOk')));
+    on('#dMvGo',()=>{ const d=q('#dMv').value; if(d===c.dept) return Promise.resolve(true); return cmpUpd(c,{dept:d,status:'open',assignee:'',assigneeName:'',log:lg(c,'move',{to:d})},t('saved')); });
+    on('#dDel',async()=>{ if(!confirm(t('delCmpQ'))) return false; try{ await cmpRef(c.id).delete(); return true; }catch(e){ toast(t('noPerm')); return false; } });
+  });
+}
+function cmpSort(list){ const o={open:0,taken:1,done:2,closed:3}; return list.slice().sort((a,b)=>(lateLvl(b)-lateLvl(a))||((o[a.status]||0)-(o[b.status]||0))||((b.ts||0)-(a.ts||0))); }
+function cmpView(){
+  const R=me.role;
+  let base=canManage()?cmps:SVC()?cmps.filter(c=>c.dept===me.dept||c.by===user.uid):cmps.filter(c=>c.by===user.uid);
+  const depts=canManage()?[...new Set(cmps.map(c=>c.dept).filter(Boolean))]:[];
+  if(canManage()&&cmpDF!=='all') base=base.filter(c=>c.dept===cmpDF);
+  const cnt=k=>base.filter(c=>c.status===k).length;
+  const list=cmpSort(base.filter(c=>cmpF==='all'||c.status===cmpF||(cmpF==='late'&&lateLvl(c)>0)));
+  const keys=R==='emp'?['all','open','taken','done','closed']:['all','open','taken','late','done','closed'];
+  return `<button class="btn gold full" data-newcmp style="margin:4px 0 12px">🛠️ ${t('newCmp')}</button>
+   ${depts.length>1?`<div class="chips" style="margin-bottom:10px">${['all',...depts].map(d=>`<button class="chip" data-cdf="${esc(d)}" aria-pressed="${cmpDF===d}">${d==='all'?t('all'):esc(d)}</button>`).join('')}</div>`:''}
+   <div class="seg">${keys.map(k=>`<button data-cf="${k}" aria-pressed="${cmpF===k}" style="font-size:.74rem;padding:7px 2px;line-height:1.2">${k==='all'?t('all'):k==='late'?t('sLate'):t('st_'+k)}<br><b>${k==='all'?base.length:k==='late'?base.filter(c=>lateLvl(c)>0).length:cnt(k)}</b></button>`).join('')}</div>
+   <h3>${R==='emp'?t('myCmp'):t('allCmp')}${SVC()&&me.dept?' · '+esc(me.dept):''}</h3><div class="card">${list.length?list.map(c=>cmpRow(c,me.role==='staff'&&c.status==='open'&&c.dept===me.dept?takeBtn(c):'')).join(''):`<div class="empty">${t('noCmp')}</div>`}</div>`;
+}
+const tbox=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
+const firstName=()=>String(me.name||'').split(' ')[0];
+function empHomeView(){
+  const mine=cmps.filter(c=>c.by===user.uid), conf=mine.filter(c=>c.status==='done'), act=mine.filter(c=>['open','taken'].includes(c.status));
+  const b=leaveBal(user.uid);
+  return `${attCardHTML()}<div class="card wallet"><small>${t('r_emp')}${me.dept?' · '+esc(me.dept):''}</small><div class="big" style="font-size:1.45rem">${esc(t('hello',firstName()))}</div>
+   <div class="trio">${tbox(t('sOpenNow'),act.length)}${tbox(t('toConfirm'),conf.length)}${tbox(t('sClosed'),mine.filter(c=>c.status==='closed').length)}${tbox(t('lv_annual'),b.annual.left)}</div></div>
+   <button class="btn gold full" data-newcmp style="padding:16px;font-size:1.05rem;margin:14px 0 4px">🛠️ ${t('newCmp')}</button>
+   ${conf.length?`<button class="alert" data-gocmp="done">✅ ${esc(t('needConfirm',conf.length))} ›</button><h3>${t('toConfirm')}</h3><div class="card">${conf.map(c=>cmpRow(c)).join('')}</div>`:''}
+   <h3>${t('myCmp')}</h3><div class="card">${cmpSort(mine.filter(c=>c.status!=='done')).slice(0,6).map(c=>cmpRow(c)).join('')||`<div class="empty">${t('noCmpYet')}</div>`}</div>`;
+}
+function staffHomeView(){
+  const D=deptC(), nw=cmpSort(D.filter(c=>c.status==='open')), jobs=cmpSort(cmps.filter(c=>c.assignee===user.uid&&c.status==='taken'));
+  const dt=cmps.filter(c=>c.assignee===user.uid&&c.doneAt&&dayOf(c.doneAt)===today()).length;
+  return `${attCardHTML()}<div class="card wallet"><small>${t('r_staff')}${me.dept?' · '+esc(me.dept):''}</small><div class="big" style="font-size:1.45rem">${esc(t('hello',firstName()))}</div>
+   <div class="trio">${tbox(t('sNew'),nw.length)}${tbox(t('myJobs'),jobs.length)}${tbox(t('sDoneToday'),dt)}${tbox(t('sLate'),jobs.filter(c=>lateLvl(c)>0).length)}</div></div>
+   <h3>🔔 ${t('newInDept')} (${nw.length})</h3><div class="card">${nw.map(c=>cmpRow(c,takeBtn(c))).join('')||`<div class="empty">${t('noCmp')}</div>`}</div>
+   <h3>👷 ${t('myJobs')} (${jobs.length})</h3><div class="card">${jobs.map(c=>cmpRow(c)).join('')||`<div class="empty">${t('noJobs')}</div>`}</div>`;
+}
+function supAlertsHTML(){ return leavesForMe().length?`<button class="alert" id="goLeave">🌴 ${esc(t('leaveN',leavesForMe().length))} ›</button>`:''; }
+function crewHTML(D){ const crew=deptCrew(me.dept);
+  return `<h3>${t('whoOnWhat')}</h3><div class="card">${crew.length?crew.map(m=>{ const j=D.filter(c=>c.assignee===m.uid&&c.status==='taken'); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name)}</b><small>${j.length?j.map(c=>esc(c.title)).join(' · '):esc(t('freeNow'))}</small></div><span class="ist ${j.length?'ist-taken':'ist-done'}">${j.length?esc(t('inHandN',j.length)):esc(t('freeNow'))}</span></div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`; }
+function supHomeView(){
+  const D=deptC(), nw=cmpSort(D.filter(c=>c.status==='open')), wk=D.filter(c=>c.status==='taken'), late=cmpSort(D.filter(c=>lateLvl(c)>0));
+  const dt=D.filter(c=>c.doneAt&&dayOf(c.doneAt)===today()).length;
+  return `${attCardHTML()}<div class="card wallet"><small>${t('r_sup')}${me.dept?' · '+esc(me.dept):''}</small><div class="big" style="font-size:1.45rem">${esc(t('hello',firstName()))}</div>
+   <div class="trio">${tbox(t('sNew'),nw.length)}${tbox(t('sWorking'),wk.length)}${tbox(t('sLate'),late.length)}${tbox(t('sDoneToday'),dt)}</div></div>
+   ${supAlertsHTML()}
+   ${nw.length?`<button class="alert" data-gocmp="open">🛠️ ${esc(t('unassignedN',nw.length))} ›</button>`:''}
+   <h3>🔔 ${t('newInDept')} (${nw.length})</h3><div class="card">${nw.map(c=>cmpRow(c,`<button class="btn sm gold" data-asg="${esc(c.id)}">${t('assignBtn')}</button>`)).join('')||`<div class="empty">${t('noCmp')}</div>`}</div>
+   ${late.length?`<h3>⏰ ${t('lateList')} (${late.length})</h3><div class="card">${late.map(c=>cmpRow(c)).join('')}</div>`:''}
+   ${crewHTML(D)}`;
+}
+function countBars(list){ const mx=list.length?list[0][1]||1:1; return list.map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(k)}</b><div class="dbar"><i style="width:${Math.max(4,Math.round(v/mx*100))}%"></i></div></div><div class="amt">${v}</div></div>`).join(''); }
+const countBy=(list,f)=>{ const m={}; list.forEach(x=>{ const k=f(x)||'—'; m[k]=(m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+function hodHomeView(){
+  const D=deptC(), M=curMonth(), mD=D.filter(c=>ymOf(c.ts||0)===M), res=mD.filter(c=>['done','closed'].includes(c.status)), openN=D.filter(c=>['open','taken'].includes(c.status)), esc1=cmpSort(D.filter(c=>lateLvl(c)>0));
+  const crew=deptCrew(me.dept);
+  const perf=crew.map(m=>{ const d=D.filter(c=>c.assignee===m.uid&&c.doneAt&&ymOf(c.doneAt)===M); const avg=d.length?d.reduce((s,c)=>s+(c.doneAt-(c.openAt||c.ts)),0)/d.length:0; return {m,n:d.length,avg,hand:D.filter(c=>c.assignee===m.uid&&c.status==='taken').length}; }).sort((a,b)=>b.n-a.n);
+  return `${attCardHTML()}<div class="card wallet"><small>${t('r_hod')}${me.dept?' · '+esc(me.dept):''}</small><div class="big" style="font-size:1.45rem">${esc(t('hello',firstName()))}</div>
+   <div class="trio">${tbox(t('sMonth'),mD.length)}${tbox(t('sResolved'),res.length)}${tbox(t('sOpenNow'),openN.length)}${tbox(t('sLate'),esc1.length)}</div></div>
+   ${supAlertsHTML()}
+   ${esc1.length?`<button class="alert" data-gocmp="late">⏰ ${esc(t('escN',esc1.length))} ›</button><h3>⏰ ${t('escList')}</h3><div class="card">${esc1.slice(0,6).map(c=>cmpRow(c)).join('')}</div>`:''}
+   <h3>${t('perf')} · ${esc(M)}</h3><div class="card">${perf.length?perf.map(p=>`<div class="row"><div class="av">${esc(initials(p.m.name))}</div><div class="mid"><b>${esc(p.m.name)}</b><small>${esc(t('r_'+p.m.role))}${p.n?' · '+esc(t('avgT',dur(p.avg))):''}${p.hand?' · '+esc(t('inHandN',p.hand)):''}</small></div><div class="amt">${esc(t('doneN',p.n))}</div></div>`).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>
+   ${mD.length?`<h3>${t('byCatCmp')} · ${esc(M)}</h3><div class="card">${countBars(countBy(mD,c=>catLbl(c.cat)))}</div>`:''}
+   ${crewHTML(D)}`;
+}
+function adminHomeView(){
+  const M=curMonth(), esc2=cmpSort(cmps.filter(c=>lateLvl(c)===2));
+  const depts=[...new Set(cmps.map(c=>c.dept).filter(Boolean))];
+  const rows=depts.map(d=>{ const L=cmps.filter(c=>c.dept===d); return {d,open:L.filter(c=>['open','taken'].includes(c.status)).length,late:L.filter(c=>lateLvl(c)>0).length,m:L.filter(c=>ymOf(c.ts||0)===M).length}; }).sort((a,b)=>b.late-a.late||b.open-a.open);
+  const block=`<h3>🛠️ ${t('byDeptCmp')} · ${esc(M)}</h3><div class="card">${rows.length?rows.map(r=>`<div class="row" data-cdfgo="${esc(r.d)}" style="cursor:pointer"><div class="mid"><b>${esc(r.d)}</b><small>${t('sMonth')} ${r.m} · ${t('sOpenNow')} ${r.open}</small></div>${r.late?`<span class="ist ist-late">⏰ ${r.late}</span>`:`<span class="ist ist-done">✓</span>`}</div>`).join(''):`<div class="empty">${t('noCmpYet')}</div>`}</div>
+   ${esc2.length?`<h3>🚨 ${t('escList')} (${esc2.length})</h3><div class="card">${esc2.slice(0,6).map(c=>cmpRow(c)).join('')}</div>`:''}`;
+  const h=homeView(); const i=h.indexOf('<h3>');
+  return (esc2.length?`<button class="alert" data-gocmp="late" style="margin-top:0;margin-bottom:12px">🚨 ${esc(t('escN',esc2.length))} ›</button>`:'')+(i>0?h.slice(0,i)+block+h.slice(i):h+block);
+}
+function myAttView(){
+  const m=curMonth(); const rows=myAttM.filter(a=>a.uid===user.uid&&String(a.date||'').startsWith(m)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const b=leaveBal(user.uid); const lv=leaves.filter(l=>l.uid===user.uid);
+  const lvDays=lv.filter(l=>l.status==='approved'&&String(l.from||'').startsWith(m)).reduce((s,l)=>s+(+l.days||0),0);
+  const bx=(k,v)=>`<div style="background:var(--soft);border-radius:12px;padding:10px"><small class="muted">${k}</small><b style="display:block">${v}</b></div>`;
+  return `${attCardHTML()}
+   <h3>${t('attMonth')} · ${esc(m)}</h3><div class="card"><div class="trio" style="grid-template-columns:repeat(3,1fr);margin:4px 0 8px">${bx(t('present'),rows.length)}${bx(t('late'),rows.filter(a=>a.late).length)}${bx(t('onLeave'),lvDays)}</div>
+   ${rows.map(a=>`<div class="row"><div class="mid"><b>${esc(a.date)}</b><small>${t('inAt',hm(a.in))}${a.out?' · '+t('outAt',hm(a.out)):''}</small></div>${a.late?`<span class="ist ist-taken">⏰ ${t('late')}</span>`:''}</div>`).join('')||`<div class="empty">${t('noAttYet')}</div>`}</div>
+   <h3>${t('myLeaveBal')}</h3><div class="card"><div class="trio" style="grid-template-columns:repeat(3,1fr);margin:4px 0">${['annual','sick','casual'].map(k=>bx(t('lv_'+k),b[k].left+' / '+b[k].q)).join('')}</div></div>
+   <h3>${t('history')}</h3><div class="card">${lv.map(l=>lvRow(l,false)).join('')||`<div class="empty">${t('noLeaves')}</div>`}</div>`;
+}
+function cmpSettingsSheet(){
+  const g=cmpCfg(); let cats=g.cats.map(c=>({...c,n:c.n||''})); const dl=allDepts();
+  const draw=()=>`<h2>🛠️ ${t('cmpSet')}</h2>
+   <div class="field"><label for="s1">${t('esc1L')}</label><input id="s1" type="number" min="1" step="0.5" value="${g.esc1/60}"></div>
+   <div class="field"><label for="s2">${t('esc2L')}</label><input id="s2" type="number" min="1" step="0.5" value="${g.esc2/60}"></div>
+   <h3>${t('catsL')}</h3><div class="card" id="sc">${cats.map((c,i)=>`<div class="row"><div class="av">${c.ic||'📌'}</div><div class="mid"><b>${esc(c.n||t('cc_'+c.k)||c.k)}</b></div><select data-cd="${i}" style="max-width:46%">${[...new Set([...dl,c.d])].filter(Boolean).map(d=>`<option ${d===c.d?'selected':''}>${esc(d)}</option>`).join('')}</select><button class="btn sm" data-cx="${i}">✕</button></div>`).join('')}</div>
+   <div style="display:flex;gap:6px;margin:10px 0"><input id="nI" maxlength="2" placeholder="📌" style="width:48px;text-align:center;border:1px solid var(--line);background:var(--soft);border-radius:12px"><input id="nN" maxlength="30" placeholder="${esc(t('catNamePh'))}" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px"><select id="nD" style="max-width:34%">${dl.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>
+   <button class="btn full" id="nAdd">➕ ${t('addCat')}</button>
+   <button class="btn gold full" id="sSave" style="margin-top:12px">${t('saveBtn')}</button>`;
+  openSheet(draw(),(sh,close)=>{
+    const wire=()=>{
+      sh.querySelectorAll('[data-cd]').forEach(x=>x.onchange=()=>{ cats[+x.dataset.cd].d=x.value; });
+      sh.querySelectorAll('[data-cx]').forEach(x=>x.onclick=()=>{ if(cats.length<2) return; cats.splice(+x.dataset.cx,1); keep(); });
+      sh.querySelector('#nAdd').onclick=()=>{ const n=sh.querySelector('#nN').value.trim(); if(!n) return; cats.push({k:'c'+Date.now().toString(36),ic:sh.querySelector('#nI').value.trim()||'📌',n,d:sh.querySelector('#nD').value}); keep(); };
+      sh.querySelector('#sSave').onclick=async()=>{ const a=Math.max(0.5,+sh.querySelector('#s1').value||2), b=Math.max(a,+sh.querySelector('#s2').value||24);
+        const cc=cats.map(c=>{ const o={k:c.k,ic:c.ic||'📌',d:c.d||''}; if(c.n) o.n=c.n; return o; });
+        const nd=[...new Set([...(co.depts||[]),...cc.map(c=>c.d).filter(Boolean)])];
+        try{ await db.collection('companies').doc(cid).update({cmp:{esc1:Math.round(a*60),esc2:Math.round(b*60),cats:cc},depts:nd}); close(); toast(t('saved')); }catch(e){ console.error(e); toast(t('noPerm')); } };
+    };
+    const keep=()=>{ const v1=sh.querySelector('#s1').value, v2=sh.querySelector('#s2').value; sh.innerHTML=draw(); sh.querySelector('#s1').value=v1; sh.querySelector('#s2').value=v2; wire(); };
+    wire();
+  });
+}
+setInterval(()=>{ try{ if(me&&['home','cmp'].includes(tab)&&!document.querySelector('.sheet-bg')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')) render(); }catch(e){} },60000);
+
 function homeView(){
   const w=walletOf(user.uid); const team=teamOf(user.uid);
   const moves=funds.slice(0,15);
-  return `<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept&&me.dept!==t('r_'+me.role)&&!(canManage()&&me.dept==='Admin')?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
+  return `${attCardHTML()}<div class="card wallet"><small>${t('myWallet')} · ${t('r_'+me.role)}${me.dept&&me.dept!==t('r_'+me.role)&&!(canManage()&&me.dept==='Admin')?' · '+esc(me.dept):''}</small><div class="big">${fmt(w.bal)}</div>
    <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('given')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('spent')}</small><b>${fmt(w.sp)}</b></div><div><small>${t('pending')}</small><b>${fmt(w.pend)}</b></div></div></div>
    <div class="qa">
      <button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button>
-     ${me.role!=='staff'?`<button id="qaGive"><span>${IC.send}</span>${esc(t('qaGive'))}</button>`:`<button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}
+     ${me.role!=='staff'&&!teamOf(user.uid).every(m=>['emp','staff','sup','hod'].includes(m.role))?`<button id="qaGive"><span>${IC.send}</span>${esc(t('qaGive'))}</button>`:canCmp()?`<button data-gocmp="all"><span>${IC.cmp}</span>${esc(t('tCmp'))}</button>`:`<button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}
      ${me.role==='admin'&&hasFin()?`<button id="qaReq"><span>${IC.req}</span>${esc(t('reqFunds'))}</button>`:canBills()?`<button id="qaBills"><span>${IC.bills}</span>${esc(t('tBills'))}</button>`:`<button id="qaTeam"><span>${IC.team}</span>${esc(t('tTeam'))}</button>`}
      ${canManage()?`<button id="qaRep"><span>${IC.chart}</span>${esc(t('reports'))}</button>`:`<button id="qaCo"><span>${IC.co}</span>${esc(t('tCo'))}</button>`}
    </div>
+   ${!isHR()&&leavesForMe().length?`<button class="alert" id="goLeave">🌴 ${esc(t('leaveN',leavesForMe().length))} ›</button>`:''}
    ${toApprove().length?`<button class="alert" id="goAppr">⏳ ${esc(t('pendingN',toApprove().length))} ›</button>`:''}
    ${canBills()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
    ${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).length?`<h3>${t('myAdv')}</h3><div class="card">${advs.filter(a=>a.to===user.uid&&advLeft(a)>0).map(a=>`<div class="row"><div class="mid"><b>${fmt(a.amt)}</b><small>${esc(a.date||'')}${a.ded?' · '+t('advDed')+' '+fmt(a.ded):''}</small></div><div class="amt">${esc(t('advLeft',fmt(advLeft(a))))}</div></div>`).join('')}</div>`:''}
    ${me.role==='admin'&&hasFin()?myReqsHTML():''}
    ${canCoFunds()?`<button class="btn full" id="addCo" style="margin-bottom:4px">🏦 ${t('addCoFunds')}</button>`:''}
-   ${me.role!=='staff'?`<h3>${t('myTeam')}</h3><div class="card">${team.length?team.map(m=>{ const mw=walletOf(m.uid); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}</small></div><div class="amt">${fmt(mw.bal)}</div><button class="btn sm gold" data-give="${esc(m.uid)}">${t('give')}</button></div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`:''}
+   ${me.role!=='staff'?`<h3>${t('myTeam')}</h3><div class="card">${team.length?team.map(m=>{ const mw=walletOf(m.uid); return `<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}</small></div>${['emp','staff','sup','hod'].includes(m.role)?'':`<div class="amt">${fmt(mw.bal)}</div><button class="btn sm gold" data-give="${esc(m.uid)}">${t('give')}</button>`}</div>`; }).join(''):`<div class="empty">${t('noTeam')}</div>`}</div>`:''}
    <h3>${t('recent')}</h3><div class="card">${moves.length?moves.map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt ${f.to===user.uid?'pos':f.from===user.uid?'neg':''}">${fmt(f.amt)}</div></div>`).join(''):`<div class="empty">${t('noMoves')}</div>`}</div>`;
 }
 function hrHomeView(){
@@ -424,37 +647,39 @@ function hrHomeView(){
   const heads=act.filter(m=>m.role==='admin'||m.role==='fin');
   const depts=sumBy(act.map(m=>({dept:m.dept||'—',amt:1})),x=>x.dept);
   const recent=members.slice().sort((a,b)=>(b.joinedAt||0)-(a.joinedAt||0)).slice(0,6);
-  return `<div class="card wallet"><small>${t('hrPanel')} · ${t('r_'+me.role)}</small><div class="big">${act.length} ${t('peopleN')}</div>
+  return `${attCardHTML()}<div class="card wallet"><small>${t('hrPanel')} · ${t('r_'+me.role)}</small><div class="big">${act.length} ${t('peopleN')}</div>
    <div class="trio"><div><small>${t('r_hr')} / ${t('r_hrteam')}</small><b>${cnt('hr')} / ${cnt('hrteam')}</b></div><div><small>${t('r_fin')} / ${t('r_fteam')}</small><b>${cnt('fin')} / ${cnt('fteam')}</b></div><div><small>${t('r_admin')} / ${t('r_hod')}</small><b>${cnt('admin')} / ${cnt('hod')}</b></div><div><small>${t('r_staff')}</small><b>${cnt('staff')}</b></div></div></div>
    <button class="btn gold full" data-addemp style="margin:14px 0 4px">➕ ${esc(t('addEmp'))}</button>
+   ${(()=>{ const st=attSummary(today()); return `<h3>${t('todayAtt')}</h3><div class="card" id="goAtt" style="cursor:pointer"><div class="trio" style="grid-template-columns:repeat(4,1fr);margin:8px 0"><div style="background:var(--soft)"><small class="muted">${t('present')}</small><b>${st.p}</b></div><div style="background:var(--soft)"><small class="muted">${t('late')}</small><b>${st.l}</b></div><div style="background:var(--soft)"><small class="muted">${t('onLeave')}</small><b>${st.v}</b></div><div style="background:var(--soft)"><small class="muted">${t('notIn')}</small><b>${st.a}</b></div></div></div>`; })()}
+   ${leavesForMe().length?`<button class="alert" id="goLeave">🌴 ${esc(t('leaveN',leavesForMe().length))} ›</button>`:''}
    <h3>${t('heads')}</h3><div class="card">${heads.length?heads.map(m=>`<div class="row" data-edit="${esc(m.uid)}" style="cursor:pointer"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name)}</b><small>${esc(m.email||'')}</small></div><span class="pill r-${m.role}">${t('r_'+m.role)}</span></div>`).join(''):`<div class="empty">${t('noHeads')}</div>`}</div>
    <h3>${t('depts')}</h3><div class="card">${depts.map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(k)}</b></div><div class="amt">${v}</div></div>`).join('')}</div>
    <h3>${t('recentJoin')}</h3><div class="card">${recent.map(m=>`<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}${m.active===false?' · '+t('inactive'):''}</small></div></div>`).join('')}</div>`;
 }
 function addEmpSheet(){
-  const depts=Array.isArray(co.depts)?co.depts:[]; let role='staff';
-  const mgrsFor=r=>members.filter(m=>m.active!==false&&(r==='hod'?m.role==='admin':r==='staff'?m.role==='hod':r==='fteam'?m.role==='fin':r==='hrteam'?m.role==='hr':false));
+  const depts=allDepts(); let role='emp';
+  const mgrsFor=r=>members.filter(m=>m.active!==false&&(r==='hod'?m.role==='admin':r==='staff'?['sup','hod'].includes(m.role):r==='sup'?m.role==='hod':r==='fteam'?m.role==='fin':r==='hrteam'?m.role==='hr':false));
   const draw=()=>`<h2>➕ ${t('addEmp')}</h2>
    <div class="field"><label for="eN">${t('empName')}</label><input id="eN" maxlength="50" placeholder="Sajid Ali"></div>
    <div class="field"><label for="eE">${t('empEmail')}</label><input id="eE" type="email" maxlength="80" placeholder="name@gmail.com"><small class="muted">${t('empEmailHint')}</small></div>
-   <div class="field"><label>${t('role')}</label><div class="chips" id="eRc">${(isHRMgr()?['staff','hod','fteam','hrteam','admin','fin']:['staff','hod','fteam']).map(r=>`<button class="chip" data-er="${r}" aria-pressed="${r===role}">${t('r_'+r)}</button>`).join('')}</div></div>
+   <div class="field"><label>${t('role')}</label><div class="chips" id="eRc">${(isHRMgr()?['emp','staff','sup','hod','fteam','hrteam','admin','fin']:['emp','staff','sup','hod','fteam']).map(r=>`<button class="chip" data-er="${r}" aria-pressed="${r===role}">${t('r_'+r)}</button>`).join('')}</div></div>
    <div class="field" id="eDf"><label for="eD">${t('dept')}</label><select id="eD">${depts.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>
    <div class="field" id="eMf"><label for="eM">${t('reportsToLbl')}</label><select id="eM"></select></div>
    <button class="btn gold full" id="eGo">${t('makeCode')}</button><div id="eOut"></div>`;
   openSheet(draw(),(sh)=>{
-    const sync=()=>{ const ms=mgrsFor(role); const mf=sh.querySelector('#eMf'); mf.hidden=role==='admin'||role==='fin';
+    const sync=()=>{ const ms=mgrsFor(role); const mf=sh.querySelector('#eMf'); mf.hidden=['admin','fin','emp'].includes(role);
       sh.querySelector('#eM').innerHTML=ms.length?ms.map(m=>`<option value="${esc(m.uid)}">${esc(m.name)} (${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''})</option>`).join(''):`<option value="">${t('noMgr')}</option>`;
       const df=sh.querySelector('#eD'); if(role==='admin') df.value='Admin'; else if(role==='fin'||role==='fteam') df.value='Finance'; else if(role==='hrteam') df.value='HR';
-      if(role==='staff'&&ms.length){ const m=ms.find(x=>x.uid===sh.querySelector('#eM').value)||ms[0]; if(m&&m.dept) df.value=m.dept; } };
+      if(['staff','sup'].includes(role)&&ms.length){ const m=ms.find(x=>x.uid===sh.querySelector('#eM').value)||ms[0]; if(m&&m.dept) df.value=m.dept; } };
     sh.querySelectorAll('[data-er]').forEach(b=>b.onclick=()=>{ role=b.dataset.er; sh.querySelectorAll('[data-er]').forEach(x=>x.setAttribute('aria-pressed',x===b)); sync(); });
-    sh.querySelector('#eM').onchange=()=>{ const m=byUid(sh.querySelector('#eM').value); if(m&&m.dept&&role==='staff') sh.querySelector('#eD').value=m.dept; };
+    sh.querySelector('#eM').onchange=()=>{ const m=byUid(sh.querySelector('#eM').value); if(m&&m.dept&&['staff','sup'].includes(role)) sh.querySelector('#eD').value=m.dept; };
     sync();
     sh.querySelector('#eGo').onclick=async()=>{
-      const mp=(role==='admin'||role==='fin')?'':sh.querySelector('#eM').value;
-      if(!(role==='admin'||role==='fin')&&!mp){ toast(t('noMgr')); return; }
+      const mp=['admin','fin','emp'].includes(role)?'':sh.querySelector('#eM').value;
+      if(!['admin','fin','emp'].includes(role)&&!mp){ toast(t('noMgr')); return; }
       const dept=sh.querySelector('#eD').value||''; const name=sh.querySelector('#eN').value.trim(); const email=sh.querySelector('#eE').value.trim().toLowerCase();
       const code=genCode(); sh.querySelector('#eGo').disabled=true;
-      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,mp,name,email,createdAt:Date.now()});
+      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,mp,name,email,createdAt:Date.now()}); ensureDept(dept);
         logAct('employee',(name||email||code)+' · '+t('r_'+role),0);
         sh.querySelector('#eOut').innerHTML=`<div class="card" style="margin-top:12px;text-align:center"><div class="code">${code}</div><p class="muted" style="font-size:.9rem">${email?t('empAuto',email):t('codeReady')}</p><button class="btn gold" id="eSh">${t('share')}</button></div>`;
         sh.querySelector('#eSh').onclick=()=>shareCode(code);
@@ -468,7 +693,7 @@ function finHomeView(){
   const pendReq=freqs.filter(r=>r.status==='pending');
   const admins=members.filter(x=>x.role==='admin'&&x.active!==false);
   const byDept=sumBy(monthExp,x=>x.dept).slice(0,5);
-  return `<div class="card wallet"><small>${t('coAcctBal')} · ${t('r_'+me.role)}</small><div class="big">${fmt(w.bal)}</div>
+  return `${attCardHTML()}<div class="card wallet"><small>${t('coAcctBal')} · ${t('r_'+me.role)}</small><div class="big">${fmt(w.bal)}</div>
    <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('released')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('coSpendM')}</small><b>${fmt(spent)}</b></div><div><small>${t('pendReq')}</small><b>${pendReq.length}</b></div></div></div>
    <div class="qa">${isFinHead()?`<button id="qaFAdd"><span>${IC.plus}</span>${esc(t('qaAddCo'))}</button><button id="qaFRel"><span>${IC.send}</span>${esc(t('release'))}</button>`:`<button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button><button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}<button id="qaFReq"><span>${IC.req}</span>${esc(t('tReq'))}</button><button id="qaFRep"><span>${IC.chart}</span>${esc(t('reports'))}</button></div>
    ${pendReq.length?`<button class="alert" id="goReq">💳 ${esc(t('reqN',pendReq.length))} ›</button>`:''}
@@ -526,7 +751,7 @@ function billsView(){
    <h3>${t('renewal')}</h3><div class="card">${list.filter(x=>x.b.kind==='renewal').map(row).join('')||`<div class="empty">—</div>`}</div>`;
 }
 function codesHTML(){ return codes.length?`<h3>${t('myCodes')}</h3><div class="card">${codes.map(c=>`<div class="row"><div class="mid"><b class="code" style="font-size:1.05rem">${esc(c.code)}</b>${c.name||c.email?`<small style="display:block;color:var(--ink)">${esc([c.name,c.email].filter(Boolean).join(' · '))}</small>`:''}<small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''}${c.mp?' · '+esc(t('reportsTo',nameOf(c.mp))):''}</small></div><button class="btn sm" data-sharecode="${esc(c.code)}">${t('share')}</button><button class="btn sm" data-delcode="${esc(c.code)}">✕</button></div>`).join('')}</div>`:''; }
-function peopleHTML(list){ list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)); return `<h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${(canPeople()||isHR())&&(m.uid!==user.uid||isHR())?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}${(m.role==="hr"||m.role==="hrteam"||isHR())?"":`<div class="amt" style="min-width:74px">${fmt(w.bal)}</div>`}</div>`; }).join('')}</div>`; }
+function peopleHTML(list){ list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)); return `<h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${(canPeople()||isHR())&&(m.uid!==user.uid||isHR())?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}${(m.role==="hr"||m.role==="hrteam"||isHR()||noMoney()||["emp","staff","sup","hod"].includes(m.role))?"":`<div class="amt" style="min-width:74px">${fmt(w.bal)}</div>`}</div>`; }).join('')}</div>`; }
 function teamView(){
   const nextRole=hasHR()&&!isHR()?'':NEXT[me.role];
   const list=(canPeople()||isFin())?members.slice():[me,...descendants(me.uid)];
@@ -535,16 +760,19 @@ function teamView(){
   const cross=hasHR()?'':me.role==='admin'&&!hasFin()?'fin':me.role==='fin'&&!hasAdmin()?'admin':'';
   if(isHR()) return `<button class="btn gold full" data-addemp style="margin-bottom:10px">➕ ${t('addEmp')}</button>${codesHTML()}${peopleHTML(members.slice())}`;
   return `${incomingHTML}${nextRole?`<button class="btn pri full" id="inv" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+nextRole))}</button>`:''}${cross?`<button class="btn full" id="invX" data-role="${cross}" style="margin-bottom:12px">➕ ${t('inviteAs',t('r_'+cross))}</button>`:''}
+   ${(canManage()?['emp']:me.role==='hod'?['staff']:[]).map(r=>`<button class="btn full" data-invrole="${r}" style="margin-bottom:12px">➕ ${esc(t('inviteAs',t('r_'+r)))}</button>`).join('')}
    ${codes.length?`<h3>${t('myCodes')}</h3><div class="card">${codes.map(c=>`<div class="row"><div class="mid"><b class="code" style="font-size:1.05rem">${esc(c.code)}</b>${c.name||c.email?`<small style="display:block;color:var(--ink)">${esc([c.name,c.email].filter(Boolean).join(' · '))}</small>`:''}<small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''}${c.mp?' · '+esc(t('reportsTo',nameOf(c.mp))):''}</small></div><button class="btn sm" data-sharecode="${esc(c.code)}">${t('share')}</button><button class="btn sm" data-delcode="${esc(c.code)}">✕</button></div>`).join('')}</div>`:''}
-   <h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${(canPeople()||isHR())&&(m.uid!==user.uid||isHR())?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}${(m.role==="hr"||m.role==="hrteam"||isHR())?"":`<div class="amt" style="min-width:74px">${fmt(w.bal)}</div>`}</div>`; }).join('')}</div>`;
+   <h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${(canPeople()||isHR())&&(m.uid!==user.uid||isHR())?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}${(m.role==="hr"||m.role==="hrteam"||isHR()||noMoney()||["emp","staff","sup","hod"].includes(m.role))?"":`<div class="amt" style="min-width:74px">${fmt(w.bal)}</div>`}</div>`; }).join('')}</div>`;
 }
 function coView(){
   const depts=Array.isArray(co.depts)?co.depts:[];
   return `${canPeople()?`<h3>${t('logo')} / ${t('coName')}</h3><div class="card"><div class="field"><label for="cN">${t('coName')}</label><input id="cN" maxlength="60" value="${esc(co.name)}"></div><div class="field"><label for="cL">${t('logo')}</label><input id="cL" type="file" accept="image/*"></div><button class="btn pri" id="cSave">${t('saveBtn')}</button></div>`:''}
    <h3>${t('depts')}</h3><div class="card"><div class="chips">${depts.map(d=>`<span class="chip">${esc(d)}${canPeople()?` <button data-deldept="${esc(d)}" style="border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>`:''}</span>`).join('')}</div>
    ${canPeople()?`<div style="display:flex;gap:8px;margin-top:12px"><input id="dN" maxlength="30" placeholder="${esc(t('deptPh'))}" style="flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px"><button class="btn" id="dAdd">${t('addDept')}</button></div>`:''}</div>
-   ${['admin','hod','fin','fteam',...LEGACY_TOP].includes(me.role)?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['fleet','🚗',t('fleet')],['purchase','🛒',t('purchase')],['assets','🪑',t('assets')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['limits','📏',t('limits')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>me.role==='hod'?['fleet','purchase','assets'].includes(x[0]):isFin()?['reports','vendors','closing','activity'].includes(x[0])&&(x[0]!=='closing'||isFinHead()):(x[0]!=='closing'||canClose())).map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
+   ${canManage()?`<h3>${t('cmpSet')}</h3><div class="card"><div class="row" id="cmpSet" style="cursor:pointer"><div class="av">🛠️</div><div class="mid"><b>${t('cmpSet')}</b><small>${esc(t('cmpSetSub',cmpCfg().esc1/60,cmpCfg().esc2/60))}</small></div><span class="muted">›</span></div></div>`:''}
+   ${['admin','fin','fteam',...LEGACY_TOP].includes(me.role)?`<h3>${t('hubTitle')}</h3><div class="card">${[['reports','📊',t('reports')],['fleet','🚗',t('fleet')],['purchase','🛒',t('purchase')],['assets','🪑',t('assets')],['vendors','🏪',t('vendors')],['advances','💸',t('advances')],['limits','📏',t('limits')],['closing','🔒',t('closing')],['activity','📜',t('activity')]].filter(x=>me.role==='hod'?['fleet','purchase','assets'].includes(x[0]):isFin()?['reports','vendors','closing','activity'].includes(x[0])&&(x[0]!=='closing'||isFinHead()):(x[0]!=='closing'||canClose())).map(([k,i,l])=>`<div class="row" data-hub="${k}" style="cursor:pointer"><div class="av">${i}</div><div class="mid"><b>${l}</b>${k==='closing'?`<small>${esc(t('closedUntil',co.closedUntil||''))}</small>`:''}</div><span class="muted">›</span></div>`).join('')}</div>`:''}
    ${canManage()?`<h3>${t('policy')}</h3><div class="card"><div class="field"><label for="rMin">${t('receiptMin')}</label><input id="rMin" type="number" inputmode="numeric" min="0" value="${esc(co.receiptMin==null?1000:co.receiptMin)}"></div><button class="btn" id="rSave">${t('saveBtn')}</button></div>`:''}
+   ${isHR()?`<h3>${t('hrSettings')}</h3><div class="card"><div class="row" id="hrSet" style="cursor:pointer"><div class="av">⚙️</div><div class="mid"><b>${t('hrSettings')}</b><small>${esc(hrCfg().start)} – ${esc(hrCfg().end)} · ${t('grace')} ${hrCfg().grace} min</small></div><span class="muted">›</span></div></div>`:''}
    <h3>${t('myFile')}</h3><div class="card"><div class="row" id="myFile" style="cursor:pointer"><div class="av">📁</div><div class="mid"><b>${t('myFileOpen')}</b><small>${t('myFileSub')}</small></div><span class="muted">›</span></div></div>
    <h3>${t('lang')}</h3><div class="card"><div class="seg">${['en','ru'].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>
    <h3>${t('account')}</h3><div class="card"><div class="row"><div class="av">${esc(initials(me.name))}</div><div class="mid"><b>${esc(me.name)}</b><small>${esc(me.email)} · ${t('r_'+me.role)}</small></div><button class="btn sm" id="so">${t('signout')}</button></div></div>`;
@@ -555,6 +783,18 @@ function bind(){
   const ix=$('#invX'); if(ix) ix.onclick=()=>inviteSheet(ix.dataset.role);
   root.querySelectorAll('[data-invh]').forEach(b=>b.onclick=()=>inviteSheet(b.dataset.invh));
   root.querySelectorAll('[data-addemp]').forEach(b=>b.onclick=addEmpSheet);
+  const ci=$('#chkIn'); if(ci) ci.onclick=()=>checkInOut('in');
+  const co2=$('#chkOut'); if(co2) co2.onclick=()=>checkInOut('out');
+  const lv=$('#askLeave'); if(lv) lv.onclick=leaveSheet;
+  const ml=$('#myLeaves'); if(ml) ml.onclick=myLeavesSheet;
+  const gl=$('#goLeave'); if(gl) gl.onclick=()=>{ if(isHR()) setTab('leave'); else leaveApprSheet(); };
+  const ga2=$('#goAtt'); if(ga2) ga2.onclick=()=>setTab('att');
+  const ad=$('#attD'); if(ad) ad.onchange=e=>{ attDate=e.target.value||today(); watchAttDay(attDate); };
+  root.querySelectorAll('[data-attu]').forEach(b=>b.onclick=()=>attEditSheet(b.dataset.attu));
+  const ax=$('#attXl'); if(ax) ax.onclick=attExcel;
+  root.querySelectorAll('[data-lva]').forEach(b=>b.onclick=()=>decideLeave(b.dataset.lva,'ok'));
+  root.querySelectorAll('[data-lvr]').forEach(b=>b.onclick=()=>{ const r=prompt(t('rejReason'))||''; decideLeave(b.dataset.lvr,'no',r); });
+  const hs=$('#hrSet'); if(hs) hs.onclick=hrSettingsSheet;
   const qr=$('#qaReq'); if(qr) qr.onclick=reqSheet;
   root.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>giveSheet(b.dataset.rel));
   root.querySelectorAll('[data-fra]').forEach(b=>b.onclick=()=>decideReq(b.dataset.fra,'approved'));
@@ -582,6 +822,16 @@ function bind(){
   root.querySelectorAll('[data-appr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); decide(b.dataset.appr,'approved'); });
   root.querySelectorAll('[data-rej]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); rejectSheet(b.dataset.rej); });
   const gb=$('#goBills'); if(gb) gb.onclick=()=>setTab('bills');
+  root.querySelectorAll('[data-newcmp]').forEach(b=>b.onclick=cmpNewSheet);
+  root.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>cmpDetail(b.dataset.cmp));
+  root.querySelectorAll('[data-take]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const c=cmps.find(x=>x.id===b.dataset.take); if(c) cmpTake(c); });
+  root.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ cmpF=b.dataset.cf; render(); });
+  root.querySelectorAll('[data-cdf]').forEach(b=>b.onclick=()=>{ cmpDF=b.dataset.cdf; render(); });
+  root.querySelectorAll('[data-gocmp]').forEach(b=>b.onclick=()=>{ cmpF=b.dataset.gocmp||'all'; setTab('cmp'); });
+  root.querySelectorAll('[data-invrole]').forEach(b=>b.onclick=()=>inviteSheet(b.dataset.invrole));
+  root.querySelectorAll('[data-asg]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); cmpDetail(b.dataset.asg); });
+  root.querySelectorAll('[data-cdfgo]').forEach(b=>b.onclick=()=>{ cmpDF=b.dataset.cdfgo; cmpF='all'; setTab('cmp'); });
+  const cmsB=$('#cmpSet'); if(cmsB) cmsB.onclick=cmpSettingsSheet;
   const q=id=>$('#'+id); if(q('qaExp')) q('qaExp').onclick=expenseSheet; if(q('qaMine')) q('qaMine').onclick=()=>setTab('exp'); if(q('qaBills')) q('qaBills').onclick=()=>setTab('bills'); if(q('qaTeam')) q('qaTeam').onclick=()=>setTab('team'); if(q('qaRep')) q('qaRep').onclick=reportSheet; if(q('qaCo')) q('qaCo').onclick=()=>setTab('co');
   if(q('qaGive')) q('qaGive').onclick=()=>{ const tm=teamOf(user.uid); if(tm.length===1) giveSheet(tm[0].uid); else { const el=document.querySelector('[data-give]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); else setTab('team'); } };
   const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
@@ -690,16 +940,16 @@ function giveSheet(to,fromCo){
   });
 }
 function inviteSheet(xrole){
-  const role=xrole||NEXT[me.role]; if(!role) return; const mp=xrole?'':user.uid;
-  const depts=Array.isArray(co.depts)?co.depts:[];
-  const fixedDept=me.role==='hod'?me.dept:'';
+  const role=xrole||NEXT[me.role]; if(!role) return; const mp=['admin','fin','emp'].includes(xrole)?'':user.uid;
+  const depts=allDepts().filter(d=>role==='emp'||!['Admin','Finance','HR','Management'].includes(d));
+  const fixedDept=['hod','sup'].includes(me.role)?me.dept:'';
   let dept=fixedDept||(role==='admin'?'Admin':(role==='fin'||role==='fteam')?'Finance':(depts.find(d=>!['Management','Finance','Admin'].includes(d))||depts[0]||''));
   openSheet(`<h2>${esc(t('inviteAs',t('r_'+role)))}</h2>
    ${(fixedDept||role==='fin'||role==='fteam'||role==='admin')?`<p class="muted">${t('dept')}: <b>${esc(fixedDept||dept)}</b></p>`:`<div class="field"><label>${t('dept')}</label><div class="chips" id="dc">${depts.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join('')}</div></div>`}
    <button class="btn pri full" id="mk">${t('makeCode')}</button><div id="out"></div>`,(sh,close)=>{
     sh.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ dept=b.dataset.d; sh.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
     sh.querySelector('#mk').onclick=async()=>{ const code=genCode(); sh.querySelector('#mk').disabled=true;
-      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,mp,createdAt:Date.now()}); if((role==='fin'||role==='fteam')&&!(co.depts||[]).includes('Finance')) db.collection('companies').doc(cid).update({depts:[...(co.depts||[]),'Finance']}).catch(()=>{});
+      try{ await db.collection('invites').doc(code).set({cid,coName:co.name,role,dept,parent:user.uid,mp,createdAt:Date.now()}); ensureDept(dept); if((role==='fin'||role==='fteam')&&!(co.depts||[]).includes('Finance')) db.collection('companies').doc(cid).update({depts:[...(co.depts||[]),'Finance']}).catch(()=>{});
         sh.querySelector('#out').innerHTML=`<div class="card" style="margin-top:12px;text-align:center"><div class="code">${code}</div><p class="muted" style="font-size:.9rem">${t('codeReady')}</p><button class="btn gold" id="sh">${t('share')}</button></div>`;
         sh.querySelector('#sh').onclick=()=>shareCode(code);
       }catch(e){ console.error(e); toast(t('err')); sh.querySelector('#mk').disabled=false; } };
@@ -708,6 +958,129 @@ function inviteSheet(xrole){
 function shareCode(code){
   const msg=t('shareText',code,co.name,location.origin+location.pathname);
   if(navigator.share) navigator.share({text:msg}).catch(()=>{}); else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+const LV_TYPES=['annual','sick','casual','unpaid'];
+function hrCfg(){ const h=(co&&co.hr)||{}; return {start:h.start||'09:00',end:h.end||'18:00',grace:h.grace!=null?+h.grace:15,leaves:{annual:14,sick:8,casual:10,unpaid:0,...(h.leaves||{})}}; }
+const hm=ts=>{ if(!ts) return '—'; const d=new Date(ts); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+function isLateTs(ts){ const c=hrCfg(); const d=new Date(ts); const [h,m]=c.start.split(':').map(Number); return d.getHours()*60+d.getMinutes()>h*60+m+c.grace; }
+function onLeave(uid,date){ return leaves.some(l=>l.uid===uid&&l.status==='approved'&&l.from<=date&&l.to>=date); }
+function attCardHTML(){
+  const a=myAtt; const lv=onLeave(user.uid,today());
+  const st=lv?`🌴 ${t('onLeave')}`:!a?t('notCheckedIn'):!a.out?`🟢 ${t('inAt',hm(a.in))}${a.late?' · ⏰ '+t('late'):''}`:`✅ ${t('inAt',hm(a.in))} · ${t('outAt',hm(a.out))}`;
+  return `<div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:12px"><div style="flex:1;min-width:0"><small class="muted">${t('todayAtt')} · ${esc(today())}</small><div style="font-weight:700">${st}</div></div>
+   ${lv?'':!a?`<button class="btn gold" id="chkIn">${t('checkIn')}</button>`:!a.out?`<button class="btn pri" id="chkOut">${t('checkOut')}</button>`:''}</div>
+   <div style="display:flex;gap:8px;margin:-4px 0 12px"><button class="btn sm" id="askLeave" style="flex:1">🌴 ${t('askLeave')}</button><button class="btn sm" id="myLeaves" style="flex:1">📋 ${t('myLeavesBtn')}</button></div>`;
+}
+function getLoc(){ return new Promise(res=>{ if(!navigator.geolocation) return res(null); let done=false; const tm=setTimeout(()=>{ if(!done){ done=true; res(null); } },6000);
+  navigator.geolocation.getCurrentPosition(p=>{ if(done) return; done=true; clearTimeout(tm); res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),acc:Math.round(p.coords.accuracy)}); },()=>{ if(done) return; done=true; clearTimeout(tm); res(null); },{enableHighAccuracy:true,timeout:5500,maximumAge:60000}); }); }
+async function checkInOut(kind){
+  const id=user.uid+'_'+today(); const ref=db.collection('companies').doc(cid).collection('att').doc(id); const now=Date.now();
+  toast(t('locating')); const loc=await getLoc();
+  try{ if(kind==='in'){ await ref.set({uid:user.uid,name:me.name||'',dept:me.dept||'',date:today(),in:now,late:isLateTs(now),inLoc:loc,viewers:[...new Set([user.uid,...ancestors(user.uid)])]}); toast(t('checkedIn',hm(now))); }
+    else { await ref.update({out:now,outLoc:loc}); toast(t('checkedOut',hm(now))); } }
+  catch(e){ console.error(e); toast(t('err')); }
+}
+let attUnsub=null;
+function watchAttDay(d){ attDate=d; if(attUnsub){ try{attUnsub();}catch(e){} } attUnsub=db.collection('companies').doc(cid).collection('att').where('date','==',d).onSnapshot(qs=>{ attDay=qs.docs.map(x=>({id:x.id,...x.data()})); render(); },()=>{}); unsubs.push(()=>{ if(attUnsub){ attUnsub(); attUnsub=null; } }); }
+function attStatus(m,d){ const a=attDay.find(x=>x.uid===m.uid&&x.date===d); if(onLeave(m.uid,d)) return {k:'v',a}; if(!a||!a.in) return {k:'a',a}; return {k:a.late?'l':'p',a}; }
+function attSummary(d){ const act=members.filter(m=>m.active!==false); const r={p:0,l:0,v:0,a:0}; act.forEach(m=>{ const s=attStatus(m,d).k; if(s==='l'){ r.l++; r.p++; } else r[s]++; }); return r; }
+function attView(){
+  const d=attDate||today(); const act=members.filter(m=>m.active!==false).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)); const sm=attSummary(d);
+  const lab={p:'✅ '+t('present'),l:'⏰ '+t('late'),v:'🌴 '+t('onLeave'),a:'❌ '+t('notIn')};
+  return `<div class="field"><label for="attD">${t('date')}</label><input id="attD" type="date" value="${esc(d)}" max="${today()}"></div>
+   <div class="card"><div class="trio" style="grid-template-columns:repeat(4,1fr);margin:8px 0"><div style="background:var(--soft)"><small class="muted">${t('present')}</small><b>${sm.p}</b></div><div style="background:var(--soft)"><small class="muted">${t('late')}</small><b>${sm.l}</b></div><div style="background:var(--soft)"><small class="muted">${t('onLeave')}</small><b>${sm.v}</b></div><div style="background:var(--soft)"><small class="muted">${t('notIn')}</small><b>${sm.a}</b></div></div></div>
+   <button class="btn full" id="attXl" style="margin:10px 0">📥 ${t('attExcel')}</button>
+   <div class="card">${act.map(m=>{ const s=attStatus(m,d); return `<div class="row" data-attu="${esc(m.uid)}" style="cursor:pointer"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name)}</b><small>${t('r_'+m.role)}${m.dept?' · '+esc(m.dept):''}${s.a&&s.a.in?' · '+hm(s.a.in)+' – '+hm(s.a.out):''}${s.a&&s.a.inLoc?' · 📍':''}${s.a&&s.a.edited?' · ✏️':''}</small></div><span class="st ${s.k==='p'?'st-approved':s.k==='a'?'st-rejected':'st-pending'}">${lab[s.k]}</span></div>`; }).join('')}</div>`;
+}
+function attEditSheet(uid){
+  const m=byUid(uid); const d=attDate||today(); const a=attDay.find(x=>x.uid===uid&&x.date===d)||{};
+  const tv=ts=>ts?hm(ts):'';
+  openSheet(`<h2>${esc(m.name)} · ${esc(d)}</h2>${a.inLoc?`<p class="muted" style="margin-top:-6px">📍 <a href="https://maps.google.com/?q=${a.inLoc.lat},${a.inLoc.lng}" target="_blank" rel="noopener">${t('seeMap')}</a> (±${a.inLoc.acc}m)</p>`:''}
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="aI">${t('checkIn')}</label><input id="aI" type="time" value="${tv(a.in)}"></div><div class="field" style="flex:1"><label for="aO">${t('checkOut')}</label><input id="aO" type="time" value="${tv(a.out)}"></div></div>
+   <div class="field"><label for="aN">${t('note')}</label><input id="aN" maxlength="80" value="${esc(a.note||'')}"></div>
+   <div style="display:flex;gap:8px"><button class="btn pri" id="aS" style="flex:1">${t('saveBtn')}</button>${a.in?`<button class="btn" id="aX" style="color:var(--red)">${t('markAbsent')}</button>`:''}</div>`,(sh,close)=>{
+    const toTs=v=>{ if(!v) return null; const [h,mi]=v.split(':').map(Number); const x=new Date(d+'T00:00:00'); x.setHours(h,mi,0,0); return x.getTime(); };
+    const ref=db.collection('companies').doc(cid).collection('att').doc(uid+'_'+d);
+    sh.querySelector('#aS').onclick=async()=>{ const i=toTs(sh.querySelector('#aI').value), o=toTs(sh.querySelector('#aO').value); if(!i){ toast(t('enterTime')); return; }
+      try{ await ref.set({uid,name:m.name||'',dept:m.dept||'',date:d,in:i,out:o||null,late:isLateTs(i),note:sh.querySelector('#aN').value.trim(),edited:true,editedBy:user.uid,inLoc:a.inLoc||null,viewers:[...new Set([uid,...ancestors(uid)])]}); logAct('attendance',m.name+' '+d,0); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+    const x=sh.querySelector('#aX'); if(x) x.onclick=async()=>{ try{ await ref.delete(); logAct('attendance',m.name+' '+d+' absent',0); close(); }catch(e){ toast(t('noPerm')); } };
+  });
+}
+async function attExcel(){
+  const mth=(attDate||today()).slice(0,7); toast(t('makingXl'));
+  try{ await loadXlsx(); const qs=await db.collection('companies').doc(cid).collection('att').where('date','>=',mth+'-01').where('date','<=',mth+'-31').get();
+    const rows=qs.docs.map(x=>x.data()); const days=new Date(+mth.slice(0,4),+mth.slice(5,7),0).getDate();
+    const act=members.filter(m=>m.active!==false);
+    const head=['Name','Role','Department',...Array.from({length:days},(_,i)=>String(i+1)),'Present','Late','Leave','Absent'];
+    const sheet=[head,...act.map(m=>{ const r=[m.name,t('r_'+m.role),m.dept||'']; let P=0,L=0,V=0,A=0;
+      for(let i=1;i<=days;i++){ const d=mth+'-'+String(i).padStart(2,'0'); const a=rows.find(x=>x.uid===m.uid&&x.date===d); let c='';
+        if(onLeave(m.uid,d)){ c='LV'; V++; } else if(a&&a.in){ c=a.late?'L':'P'; P++; if(a.late) L++; } else if(d<=today()){ c='A'; A++; }
+        r.push(c); }
+      return [...r,P,L,V,A]; })];
+    const det=rows.sort((a,b)=>a.date.localeCompare(b.date)).map(a=>({Date:a.date,Name:a.name,Department:a.dept||'',In:hm(a.in),Out:hm(a.out),Late:a.late?'Yes':'',Location:a.inLoc?a.inLoc.lat+','+a.inLoc.lng:'',Edited:a.edited?'Yes':'',Note:a.note||''}));
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheet),'Monthly'); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(det),'Details');
+    XLSX.writeFile(wb,`${(co.name||'Company').replace(/[^A-Za-z0-9 -]/g,'')} - Attendance ${mth}.xlsx`);
+  }catch(e){ console.error(e); toast(t('err')); }
+}
+/* ---- leave ---- */
+const leaveDays=(a,b)=>Math.max(1,Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)+1);
+function leaveBal(uid){ const y=today().slice(0,4); const q=hrCfg().leaves; const used={annual:0,sick:0,casual:0,unpaid:0};
+  leaves.filter(l=>l.uid===uid&&l.status==='approved'&&String(l.from).startsWith(y)).forEach(l=>{ used[l.type]=(used[l.type]||0)+(+l.days||0); });
+  const out={}; LV_TYPES.forEach(k=>out[k]={q:+q[k]||0,u:used[k]||0,left:Math.max(0,(+q[k]||0)-(used[k]||0))}); return out; }
+function leavesForMe(){ if(isHR()) return leaves.filter(l=>l.status==='mgr_ok'); return leaves.filter(l=>l.status==='pending'&&l.mgr===user.uid); }
+function leaveSheet(){
+  let type='annual'; const b=leaveBal(user.uid);
+  openSheet(`<h2>🌴 ${t('askLeave')}</h2>
+   <div class="chips" id="lt">${LV_TYPES.map(k=>`<button class="chip" data-lt="${k}" aria-pressed="${k===type}">${t('lv_'+k)}${k!=='unpaid'?' ('+b[k].left+')':''}</button>`).join('')}</div>
+   <div style="display:flex;gap:8px;margin-top:10px"><div class="field" style="flex:1"><label for="lF">${t('from')}</label><input id="lF" type="date" value="${today()}"></div><div class="field" style="flex:1"><label for="lT">${t('to')}</label><input id="lT" type="date" value="${today()}"></div></div>
+   <div class="field"><label for="lR">${t('reason')}</label><input id="lR" maxlength="120"></div>
+   <p class="muted" id="lInfo" style="font-size:.88rem"></p>
+   <button class="btn gold full" id="lGo">${t('sendReq')}</button>`,(sh,close)=>{
+    const info=()=>{ const f=sh.querySelector('#lF').value, to=sh.querySelector('#lT').value; const n=f&&to&&to>=f?leaveDays(f,to):0; sh.querySelector('#lInfo').textContent=n?t('daysN',n)+(type!=='unpaid'&&n>b[type].left?' · ⚠️ '+t('overBal'):''):''; };
+    sh.querySelectorAll('[data-lt]').forEach(x=>x.onclick=()=>{ type=x.dataset.lt; sh.querySelectorAll('[data-lt]').forEach(y=>y.setAttribute('aria-pressed',y===x)); info(); });
+    sh.querySelector('#lF').onchange=info; sh.querySelector('#lT').onchange=info; info();
+    sh.querySelector('#lGo').onclick=async()=>{ const f=sh.querySelector('#lF').value, to=sh.querySelector('#lT').value; if(!f||!to||to<f){ toast(t('badDates')); return; }
+      const mgr=me.parent||''; const doc={uid:user.uid,name:me.name||'',dept:me.dept||'',type,from:f,to,days:leaveDays(f,to),reason:sh.querySelector('#lR').value.trim(),status:mgr?'pending':'mgr_ok',mgr,viewers:[...new Set([user.uid,...ancestors(user.uid)])],ts:Date.now()};
+      try{ await db.collection('companies').doc(cid).collection('leaves').add(doc); close(); toast(mgr?t('leaveSentMgr',nameOf(mgr)):t('leaveSentHR')); }catch(e){ console.error(e); toast(t('err')); } };
+  });
+}
+function lvStatusLabel(l){ return l.status==='pending'?t('lvWaitMgr',nameOf(l.mgr)):l.status==='mgr_ok'?t('lvWaitHR'):l.status==='approved'?t('approved'):t('rejected')+(l.reason?': '+l.reason:''); }
+function lvRow(l,act){ return `<div class="row"><div class="mid"><b>${esc(l.name||nameOf(l.uid))} · ${t('lv_'+l.type)} · ${t('daysN',l.days)}</b><small>${esc(l.from)} → ${esc(l.to)}${l.reason?' · '+esc(l.reason):''}</small><small style="display:block">${esc(lvStatusLabel(l))}</small></div>${act?`<button class="btn sm" data-lvr="${esc(l.id)}">✕</button><button class="btn sm gold" data-lva="${esc(l.id)}">✓</button>`:''}</div>`; }
+function myLeavesSheet(){
+  const b=leaveBal(user.uid); const mine=leaves.filter(l=>l.uid===user.uid);
+  openSheet(`<h2>📋 ${t('myLeavesBtn')}</h2><div class="card"><div class="trio" style="grid-template-columns:repeat(3,1fr);margin:8px 0">${['annual','sick','casual'].map(k=>`<div style="background:var(--soft)"><small class="muted">${t('lv_'+k)}</small><b>${b[k].left} / ${b[k].q}</b></div>`).join('')}</div></div>
+   <h3>${t('history')}</h3><div class="card">${mine.map(l=>lvRow(l,false)).join('')||`<div class="empty">${t('noLeaves')}</div>`}</div>`);
+}
+function leaveApprSheet(){
+  openSheet(`<h2>🌴 ${t('leaveApprovals')}</h2><div class="card" id="lvA">${leavesForMe().map(l=>lvRow(l,true)).join('')||`<div class="empty">${t('noLeaves')}</div>`}</div>`,(sh,close)=>{
+    sh.querySelectorAll('[data-lva]').forEach(b=>b.onclick=async()=>{ await decideLeave(b.dataset.lva,'ok'); close(); });
+    sh.querySelectorAll('[data-lvr]').forEach(b=>b.onclick=async()=>{ const r=prompt(t('rejReason'))||''; await decideLeave(b.dataset.lvr,'no',r); close(); });
+  });
+}
+async function decideLeave(id,ok,reason){
+  const l=leaves.find(x=>x.id===id); if(!l) return;
+  const status=ok==='no'?'rejected':isHR()?'approved':'mgr_ok';
+  const upd={status,reason:reason||''}; if(isHR()){ upd.hrBy=user.uid; upd.hrAt=Date.now(); } else { upd.mgrBy=user.uid; upd.mgrAt=Date.now(); }
+  try{ await db.collection('companies').doc(cid).collection('leaves').doc(id).update(upd); logAct('leave',(l.name||'')+' '+status,0); toast(status==='rejected'?t('didReject'):t('didApprove')); }catch(e){ console.error(e); toast(t('noPerm')); }
+}
+function leaveView(){
+  const pend=leavesForMe(); const others=leaves.filter(l=>l.status==='pending');
+  const act=members.filter(m=>m.active!==false);
+  return `<h3>⏳ ${t('leaveApprovals')} (${pend.length})</h3><div class="card">${pend.map(l=>lvRow(l,true)).join('')||`<div class="empty">${t('noLeaves')}</div>`}</div>
+   ${others.length?`<h3>${t('withManagers')} (${others.length})</h3><div class="card">${others.map(l=>lvRow(l,isHRMgr())).join('')}</div>`:''}
+   <h3>${t('balances')} · ${today().slice(0,4)}</h3><div class="card">${act.map(m=>{ const b=leaveBal(m.uid); return `<div class="row"><div class="mid"><b>${esc(m.name)}</b><small>${['annual','sick','casual'].map(k=>t('lv_'+k)+' '+b[k].left+'/'+b[k].q).join(' · ')}${b.unpaid.u?' · '+t('lv_unpaid')+' '+b.unpaid.u:''}</small></div></div>`; }).join('')}</div>
+   <h3>${t('history')}</h3><div class="card">${leaves.filter(l=>['approved','rejected'].includes(l.status)).slice(0,40).map(l=>lvRow(l,false)).join('')||`<div class="empty">—</div>`}</div>`;
+}
+function hrSettingsSheet(){
+  const c=hrCfg();
+  openSheet(`<h2>⚙️ ${t('hrSettings')}</h2>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="hS">${t('officeStart')}</label><input id="hS" type="time" value="${c.start}"></div><div class="field" style="flex:1"><label for="hE">${t('officeEnd')}</label><input id="hE" type="time" value="${c.end}"></div></div>
+   <div class="field"><label for="hG">${t('grace')} (min)</label><input id="hG" type="number" min="0" max="120" value="${c.grace}"></div>
+   <h3>${t('lvQuota')}</h3>${['annual','sick','casual'].map(k=>`<div class="field"><label for="hq_${k}">${t('lv_'+k)}</label><input id="hq_${k}" type="number" min="0" max="60" value="${c.leaves[k]}"></div>`).join('')}
+   <button class="btn pri full" id="hSave">${t('saveBtn')}</button>`,(sh,close)=>{
+    sh.querySelector('#hSave').onclick=async()=>{ const nl={}; ['annual','sick','casual'].forEach(k=>nl[k]=Math.max(0,Math.round(+sh.querySelector('#hq_'+k).value||0)));
+      try{ await db.collection('companies').doc(cid).update({hr:{start:sh.querySelector('#hS').value||'09:00',end:sh.querySelector('#hE').value||'18:00',grace:Math.max(0,Math.round(+sh.querySelector('#hG').value||0)),leaves:nl}}); close(); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
+  });
 }
 async function nextEmpId(){
   const qs=await db.collection('companies').doc(cid).collection('hrfiles').get();
@@ -766,7 +1139,7 @@ async function empFileSheet(uid,self){
 }
 function editSheet(uid){
   const m=byUid(uid); if(!m||!canPeople()) return;
-  const depts=Array.isArray(co.depts)?co.depts:[];
+  const depts=allDepts();
   const parents=members.filter(x=>x.uid!==uid&&x.role!=='hr'&&ROLES.indexOf(x.role)<ROLES.indexOf(m.role)&&x.active!==false);
   openSheet(`<h2>${t('editMember')}: ${esc(m.name)}</h2>
    <div class="field"><label for="eR">${t('role')}</label><select id="eR">${ROLES.filter(r=>r!=='hr').map(r=>`<option value="${r}" ${m.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select></div>
@@ -785,6 +1158,9 @@ function alertItems(){
   toApprove().forEach(x=>out.push({ic:'⏳',text:t('alApprove',nameOf(x.by),fmt(x.amt)),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.ts||0,keep:true,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   exps.filter(x=>x.by===user.uid&&x.status!=='pending'&&x.decidedBy&&x.decidedBy!==user.uid).forEach(x=>out.push({ic:x.status==='approved'?'✅':'❌',text:x.status==='approved'?t('alMineOk',fmt(x.amt),nameOf(x.decidedBy)):t('alMineNo',fmt(x.amt),nameOf(x.decidedBy),x.reason),sub:catName(x.cat)+(x.note?' · '+x.note:''),ts:x.decidedAt||0,go:()=>{ setTab('exp'); expDetail(x.id); }}));
   funds.filter(f=>f.to===user.uid&&f.from!==user.uid).forEach(f=>out.push({ic:'💰',text:t('alFund',nameOf(f.from),fmt(f.amt)),sub:(f.note||'')+(f.date?' · '+f.date:''),ts:f.ts||0,go:()=>setTab('home')}));
+  leavesForMe().forEach(l=>out.push({ic:'🌴',text:t('alLeave',l.name||nameOf(l.uid),l.days),sub:t('lv_'+l.type)+' · '+l.from,ts:l.ts||0,keep:true,go:()=>{ if(isHR()) setTab('leave'); else leaveApprSheet(); }}));
+  leaves.filter(l=>l.uid===user.uid&&['approved','rejected'].includes(l.status)).forEach(l=>out.push({ic:l.status==='approved'?'✅':'❌',text:l.status==='approved'?t('alLeaveOk',l.days):t('alLeaveNo',l.days,l.reason),sub:l.from+' → '+l.to,ts:l.hrAt||l.mgrAt||0,go:myLeavesSheet}));
+  if(canCmp()) cmpAlerts().forEach(x=>out.push(x));
   if(isFinHead()) freqs.filter(r=>r.status==='pending').forEach(r=>out.push({ic:'💳',text:t('alReq',nameOf(r.by),fmt(r.amt)),sub:r.note||'',ts:r.ts||0,keep:true,go:()=>setTab('req')}));
   freqs.filter(r=>r.by===user.uid&&r.status!=='pending').forEach(r=>out.push({ic:r.status==='approved'?'✅':'❌',text:r.status==='approved'?t('alReqOk',fmt(r.amt)):t('alReqNo',fmt(r.amt),r.reason),sub:'',ts:r.decidedAt||0,go:()=>setTab('home')}));
   if(canBills()){ billAlerts().forEach(({b,d})=>out.push({ic:'📅',text:t('alBill',b.name,t('dueIn',d.days)),sub:d.date+(b.amt?' · ~'+fmt(b.amt):''),ts:0,keep:true,go:()=>setTab('bills')}));
