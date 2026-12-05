@@ -183,7 +183,7 @@ const STR={
   toApprove:'Waiting for your approval',approve:'Approve',reject:'Reject',rejReason:'Reason for rejecting',rejPh:'No receipt / wrong amount',didApprove:'Approved',didReject:'Rejected',
   myExp:'My expenses',teamExp:'Team expenses',noExp:'No expenses yet. Tap + to add one.',view:'View',delExp:'Delete',delQ:'Delete this pending expense?',
   pendingN:n=>`${n} waiting for your approval`,needReceipt:'Add the receipt photo',all:'All',
-  receiptMin:'Receipt required from (Rs)',policy:'Expense policy',coAcct:'Company account',addCoFunds:'Add company funds',addCoHint:'Money that came into your hands from the company bank or owner.',saveBtn:'Save',reportsToLbl:'Reports to',tag:'YOUR BUSINESS. YOUR CONTROL.',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Sign in with Google',signing:'Signing in…',loading:'Loading…',
+  receiptMin:'Receipt required from (Rs)',policy:'Expense policy',coAcct:'Company account',addCoFunds:'Add company funds',addCoHint:'Money that came into your hands from the company bank or owner.',saveBtn:'Save',reportsToLbl:'Reports to',tag:'YOUR BUSINESS. YOUR CONTROL',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Sign in with Google',signing:'Signing in…',loading:'Loading…',
   welcome:'Welcome',setupQ:'How do you want to start?',createCo:'Create a company',createCoSub:'Usually HR creates the company',joinCo:'Join with a code',joinCoSub:'Your company gave you a code',
   coName:'Company name',coLogo:'Company logo (optional)',create:'Create company',back:'Back',codeLbl:'Invite code',join:'Join',badCode:'Wrong or expired code',
   r_owner:'Admin Head',r_finance:'Admin Head',r_admin:'Admin Head',r_hod:'HOD',r_staff:'Staff',
@@ -218,7 +218,7 @@ const STR={
   toApprove:'Aap ki approval ka intezar',approve:'Approve',reject:'Reject',rejReason:'Reject karne ki wajah',rejPh:'Raseed nahi / raqam ghalat',didApprove:'Approve ho gaya',didReject:'Reject ho gaya',
   myExp:'Mere kharche',teamExp:'Team ke kharche',noExp:'Abhi koi kharcha nahi. + daba kar jorein.',view:'Dekhein',delExp:'Delete',delQ:'Yeh pending kharcha delete karein?',
   pendingN:n=>`${n} kharche aap ki approval ke intezar mein`,needReceipt:'Raseed ki photo lagayein',all:'Sab',
-  receiptMin:'Raseed lazmi (Rs se upar)',policy:'Kharche ki policy',coAcct:'Company account',addCoFunds:'Company fund jorein',addCoHint:'Jo paisa company ke bank ya maalik se aap ke haath aaya.',saveBtn:'Save karein',reportsToLbl:'Kis ke neeche',tag:'YOUR BUSINESS. YOUR CONTROL.',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Google se login karein',signing:'Login ho raha hai…',loading:'Load ho raha hai…',
+  receiptMin:'Raseed lazmi (Rs se upar)',policy:'Kharche ki policy',coAcct:'Company account',addCoFunds:'Company fund jorein',addCoHint:'Jo paisa company ke bank ya maalik se aap ke haath aaya.',saveBtn:'Save karein',reportsToLbl:'Kis ke neeche',tag:'YOUR BUSINESS. YOUR CONTROL',sub:'EXPENSE & PETTY CASH MANAGEMENT',signin:'Google se login karein',signing:'Login ho raha hai…',loading:'Load ho raha hai…',
   welcome:'Khush aamdeed',setupQ:'Kaise shuru karna hai?',createCo:'Company banayein',createCoSub:'Aam taur par HR company banata hai',joinCo:'Code se shamil hon',joinCoSub:'Company ne aap ko code diya hai',
   coName:'Company ka naam',coLogo:'Company ka logo (ikhtiyari)',create:'Company banayein',back:'Wapas',codeLbl:'Invite code',join:'Shamil hon',badCode:'Code ghalat ya purana hai',
   r_owner:'Admin Head',r_finance:'Admin Head',r_admin:'Admin Head',r_hod:'HOD',r_staff:'Staff',
@@ -249,7 +249,7 @@ let unsubs=[];
 const root=$('#root');
 
 function loginView(busy){
-  root.innerHTML=`<div class="login"><img src="${LOGO}" alt=""><h1>MS ZENVORA</h1><div class="tg2" style="color:var(--gold);letter-spacing:.3em">BUSINESS</div><div class="tg" style="margin-top:10px">${t('tag')}</div><div class="tg2">${t('sub')}</div>
+  root.innerHTML=`<div class="login"><img src="${LOGO}" alt=""><h1>MS ZENVORA</h1><div class="tg2" style="color:var(--gold);letter-spacing:.3em;font-size:1.25rem;font-weight:800;margin-top:2px">BUSINESS</div><div class="tg" style="margin-top:12px">${t('tag')}</div>
   <button class="gbtn" id="gl" ${busy?'disabled':''}><b style="font-size:1.1rem">G</b>${esc(busy?t('signing'):t('signin'))}</button>
   <div class="chips" style="margin-top:18px;justify-content:center">${['en','ru'].map(l=>`<button class="chip" data-lang="${l}" aria-pressed="${lang===l}">${l==='en'?'English':'Roman Urdu'}</button>`).join('')}</div></div>`;
   const b=$('#gl'); if(b&&!busy) b.onclick=signIn;
