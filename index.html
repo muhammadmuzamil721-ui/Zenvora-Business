@@ -348,11 +348,11 @@ nav button{color:#9AA7C0!important}
 .fold-h{cursor:pointer;user-select:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px!important;margin:12px 0 0!important;transition:background .15s}
 .fold-h:hover{background:var(--soft)}
 .fold-h[aria-expanded="true"]{margin-bottom:10px!important}
-.fold-i{margin-inline-start:auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2B4C8C,#1B2F5A);color:#fff;font:700 1.05rem/1 Sora,Manrope,sans-serif;flex:none}
+.fold-h::before{display:none!important}.fold-i{width:16px;display:grid;place-items:center;color:var(--gold);font:800 1.25rem/1 Sora,Manrope,sans-serif;flex:none;margin-top:-1px}
 .fold-x{display:none!important}
 .hrp-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:9px 11px;transition:background .15s,transform .15s}
 .hrp-t:hover{background:rgba(255,255,255,.13)}.hrp-t:active{transform:scale(.97)}.hrp-t:focus-visible{outline:2px solid #5B8DEF}
-.hrp-t small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:.74rem}.hrp-t small i{width:8px;height:8px;border-radius:50%;flex:none}
+.hrp-t small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:.74rem}.hrp-t small i{box-shadow:0 0 0 3px rgba(255,255,255,.08);width:8px;height:8px;border-radius:50%;flex:none}
 .hrp-t b{display:block;color:#fff;font:600 1.15rem/1.3 Sora,Manrope,sans-serif;margin-top:2px}.hrp-t span{position:absolute;right:10px;bottom:8px;color:rgba(255,255,255,.45)}
 .dbc[data-dept]{transition:transform .15s,box-shadow .15s}.dbc[data-dept]:hover{transform:translateY(-2px)}
 </style>
@@ -2709,7 +2709,7 @@ function hrHomeView(){
   const recent=members.slice().sort((a,b)=>(b.joinedAt||0)-(a.joinedAt||0)).slice(0,6);
   return `${attCardHTML()}${(()=>{ const st=attSummary(today()); const nd=new Set(act.map(m=>m.dept).filter(Boolean)).size; const pc=act.length?Math.round(st.p*100/act.length):0;
    return `<div class="card wallet hrp"><div class="hrp-top"><div><small>${t('hrPanel')} · ${t('r_'+me.role)}</small><div class="big">${act.length} <span>${t('peopleN')}</span></div></div><div class="hrp-ring" style="--p:${pc}"><b>${pc}%</b><small>${t('present')}</small></div></div>
-   <div class="trio hrp-k">${[['p',t('present'),st.p],['a',t('absentL'),st.a],['l',t('lateIn'),st.l],['v',t('onLeave'),st.v]].map(([k,l,n])=>`<button class="hrp-t" data-ats="${k}"><small><i style="background:${ST_CL[k]}"></i>${esc(l)}</small><b>${n}</b><span>›</span></button>`).join('')}</div></div>`; })()}
+   <div class="trio hrp-k">${[['p',t('present'),st.p],['a',t('absentL'),st.a],['l',t('lateIn'),st.l],['v',t('onLeave'),st.v]].map(([k,l,n])=>`<button class="hrp-t" data-ats="${k}"><small><i style="background:${({p:'#12B76A',a:'#F04438',l:'#F79009',v:'#5B8DEF'})[k]}"></i>${esc(l)}</small><b>${n}</b><span>›</span></button>`).join('')}</div></div>`; })()}
    <button class="btn gold full" data-addemp style="margin:14px 0 4px">＋ ${esc(t('addEmp'))}</button>${deptBoardHTML()}${hrToolsHTML()}${branchTodayHTML()}${hrUpcomingHTML()}
    ${(()=>{ const st=attSummary(today()); return `<h3>${t('whoIn')}</h3><div class="card">${inListHTML(attDay.filter(a=>a.date===today()),8)}${attDay.filter(a=>a.date===today()&&a.in).length>8?`<div class="row" id="goAtt2" style="cursor:pointer;justify-content:center"><b style="color:var(--goldd)">${t('seeAllAtt')} ›</b></div>`:''}</div>`; })()}
    ${leavesForMe().length?`<button class="alert" id="goLeave">🌴 ${esc(t('leaveN',leavesForMe().length))} ›</button>`:''}
@@ -2902,7 +2902,7 @@ function foldHome(){
   [...w.children].filter(x=>x.tagName==='H3').forEach(h=>{ const key=h.textContent.trim().toLowerCase(); const body=[]; let n=h.nextElementSibling;
     while(n&&n.tagName!=='H3'){ body.push(n); n=n.nextElementSibling; } if(!body.length) return;
     const open=!!st[key]; h.classList.add('fold-h'); h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',open);
-    const ic=document.createElement('span'); ic.className='fold-i'; ic.textContent=open?'−':'+'; h.appendChild(ic);
+    const ic=document.createElement('span'); ic.className='fold-i'; ic.textContent=open?'−':'+'; h.insertBefore(ic,h.firstChild);
     body.forEach(b=>b.classList.toggle('fold-x',!open));
     const tg=()=>{ const o=h.getAttribute('aria-expanded')!=='true'; h.setAttribute('aria-expanded',o); ic.textContent=o?'−':'+'; body.forEach(b=>b.classList.toggle('fold-x',!o)); st[key]=o; try{ localStorage.setItem('zb:fold',JSON.stringify(st)); }catch(_){} };
     h.onclick=tg; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(); } }; });
