@@ -1621,6 +1621,9 @@ const aiErr=e=>{ const m=String((e&&(e.code||''))+' '+(e&&e.message||'')); const
 function dataUrlParts(u){ const m=/^data:([^;]+);base64,(.*)$/.exec(String(u||'')); return m?{mime:m[1],data:m[2]}:null; }
 
 /* ----- context builders ----- */
+function todayCtx(){ const d=today(); const lab={p:'PRESENT',l:'LATE',v:'ON LEAVE',a:'ABSENT (not checked in yet)',h:'OFF / HOLIDAY'};
+  return members.filter(m=>m.active!==false).map(m=>{ const s=attStatus(m,d); const a=s.a||{}; const f=(hrFilesC||{})[m.uid]||{}; const pl=partLeave(m.uid,d);
+    return `- ${f.empId?f.empId+' ':''}${m.name} (${m.dept||'-'}): ${lab[s.k]||s.k}${a.in?' in '+hm(a.in):''}${a.out?' out '+hm(a.out):''}${a.inSrc==='machine'?' via machine':''}${pl?' · '+lvPartLabel(pl):''}`; }).join('\n')||'none'; }
 async function hrContext(){
   const ym=curMonth(); let att=[], warns=[];
   try{ const [a,w]=await Promise.all([CC2().collection('att').where('date','>=',ym+'-01').where('date','<=',ym+'-31').get(),CC2().collection('warnings').get()]); att=a.docs.map(d=>d.data()); warns=w.docs.map(d=>d.data()); }catch(e){ console.error(e); }
@@ -1634,27 +1637,45 @@ async function hrContext(){
   return `Company: ${co.name}. Today: ${today()}. Month: ${ym} (${work} working days so far).
 Office time ${c.start}-${c.end}, late after ${c.grace} min. Weekly off: ${weekOff().map(i=>DOW[i]).join(', ')}. Holidays: ${holidays().map(h=>h.d+' '+h.n).join('; ')||'none'}.
 Payroll rules: 1 day = monthly gross/30; 3 late = 1 day cut; overtime after 9 hours at 1.5x.
+TODAY ${today()} (${DOW[new Date(today()+'T12:00:00').getDay()]}) — attendance of every active person:
+${todayCtx()}
+
 EMPLOYEES (emp ID + name | role | dept | designation | joined | status | month stats | leave left | warnings | salary):
 ${ppl}
 LEAVES:
 ${lv||'none'}
 EXITS:
 ${ex||'none'}
-POLICIES: ${policiesL.map(p=>p.title).join(', ')||'none'}`;
+PENDING: leaves waiting HR ${leaves.filter(l=>l.status==='mgr_ok').length}, attendance corrections waiting ${attfixL.filter(x=>['pending','mgr_ok'].includes(x.status)).length}.
+POLICIES:
+${policiesL.map(p=>`### ${p.title}\n${String(p.body||'(PDF only)').slice(0,1500)}`).join('\n\n')||'none'}`;
 }
 async function myContext(){
   const ym=curMonth(); let A=[];
   try{ const qs=await CC2().collection('att').where('viewers','array-contains',user.uid).get(); A=qs.docs.map(d=>d.data()).filter(a=>a.uid===user.uid&&String(a.date).startsWith(ym)&&a.in); }catch(e){}
   const b=leaveBal(user.uid), c=hrCfg(), sf=shiftOf(user.uid);
-  const myLv=leaves.filter(l=>l.uid===user.uid).map(l=>`- ${l.type} ${l.from}→${l.to} (${l.days}d) ${l.status}`).join('\n');
+  const myLv=leaves.filter(l=>l.uid===user.uid).map(l=>`- ${l.type} ${l.part&&l.part!=='full'?lvPartLabel(l)+' ':''}${l.from}→${l.to} (${l.days}d) ${l.status}`).join('\n');
+  let sec={}, fil={}, loansT=''; try{ const [x,y]=await Promise.all([CC2().collection('hrsecure').doc(user.uid).get(),CC2().collection('hrfiles').doc(user.uid).get()]); sec=x.exists?x.data():{}; fil=y.exists?y.data():{}; }catch(e){}
+  try{ const lq=await CC2().collection('loans').where('uid','==',user.uid).get(); loansT=lq.docs.map(d=>d.data()).map(l=>`- ${l.kind||'loan'} ${l.amount}, installment ${l.inst}/month, left ${loanLeft(l)}`).join('\n'); }catch(e){}
+  const gross=R0(sec.basic)+R0(sec.allow); const ta=A.find(a=>a.date===today());
+  const days=A.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(a=>`${a.date}: in ${hm(a.in)}${a.out?' out '+hm(a.out):''}${a.late?' LATE':''}${otRawOf(a)?' OT '+otRawOf(a)+'h '+(a.otSt||'waiting approval'):''}`).join('\n');
+  const fixes=attfixL.filter(x=>x.uid===user.uid).map(x=>`- ${x.date} ${x.kind} ${x.status}`).join('\n');
   return `Company: ${co.name}. Today: ${today()}.
-Employee: ${me.name}, ${t('r_'+me.role)}, department ${me.dept||'-'}.
+Employee: ${me.name}${fil.empId?' ('+fil.empId+')':''}, ${fil.designation||t('r_'+me.role)}, department ${me.dept||'-'}${fil.doj?', joined '+fil.doj:''}.
+Today: ${ta?'checked in '+hm(ta.in)+(ta.out?', out '+hm(ta.out):'')+(ta.late?' (late)':''):'not checked in yet'}.
+My salary: ${gross?`basic ${R0(sec.basic)}, allowances ${R0(sec.allow)}, gross ${gross} per month; 1 day = ${Math.round(gross/30)}; overtime ${Math.round(gross/30/9*1.5)} per hour`:'not added by HR yet'}.
+My loans/advances:
+${loansT||'none'}
+My attendance corrections:
+${fixes||'none'}
 Work time: ${sf?sf.name+' '+sf.start+'-'+sf.end:c.start+'-'+c.end}, late after ${c.grace} min. Weekly off: ${weekOff().map(i=>DOW[i]).join(', ')}.
 Holidays: ${holidays().map(h=>h.d+' '+h.n).join('; ')||'none'}.
 Yearly leave quota: annual ${b.annual.q}, sick ${b.sick.q}, casual ${b.casual.q}. Left now: annual ${b.annual.left}, sick ${b.sick.left}, casual ${b.casual.left}.
 My leaves:
 ${myLv||'none'}
-My attendance this month (${ym}): present ${A.length} days, late ${A.filter(a=>a.late).length}.
+My attendance this month (${ym}): present ${A.length} days, late ${A.filter(a=>a.late&&!partLeave(user.uid,a.date)).length}, overtime approved ${A.reduce((x,a)=>x+otApprovedOf(a),0)}h.
+Day by day:
+${days||'none'}
 Payroll rules: 1 day = monthly gross/30; 3 late = 1 day cut; overtime after 9 hours at 1.5x.
 COMPANY POLICIES:
 ${policiesL.map(p=>`### ${p.title}\n${p.body||'(PDF only)'}`).join('\n\n')||'none'}
