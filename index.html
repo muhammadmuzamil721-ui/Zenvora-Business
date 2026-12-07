@@ -347,20 +347,22 @@ nav button{color:#9AA7C0!important}
 .stlate{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#FFF1CC;color:#6B4A00}
 nav .nav-col{display:none!important}
 @media (min-width:1024px){
- nav .nav-col{display:grid!important;place-items:center;position:absolute;top:34px;right:12px;width:32px!important;height:32px;padding:0!important;border-radius:10px!important;background:rgba(255,255,255,.06)!important;color:rgba(255,255,255,.75)!important;border:1px solid rgba(255,255,255,.1)!important;cursor:pointer}
- nav .nav-col:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+ nav{overflow:visible!important}
+ nav .nav-col{display:grid!important;place-items:center;position:absolute;top:44px;right:-14px;width:28px!important;height:28px;padding:0!important;border-radius:50%!important;background:#1B2F5A!important;color:#E3C477!important;border:1px solid rgba(201,162,74,.55)!important;box-shadow:0 4px 12px -2px rgba(0,0,0,.5);cursor:pointer;z-index:5;transition:transform .2s,background .15s}
+ nav .nav-col:hover{background:#24407A!important;color:#fff!important;transform:scale(1.08)}
+ nav .nav-col svg{width:14px;height:14px;stroke-width:2.6;transition:transform .2s}
  body,nav,.sheet-bg{transition:padding-left .2s ease,width .2s ease}
  body.navmini:has(nav){padding-left:78px}
  body.navmini nav{width:78px!important;padding:96px 10px 20px!important}
  body.navmini nav .nav-brand div{display:none}
  body.navmini nav .nav-brand{left:17px}
- body.navmini nav .nav-col{top:auto;bottom:84px;right:23px}
- body.navmini nav .nav-col svg{transform:scaleX(-1)}
+ body.navmini nav .nav-col svg{transform:rotate(180deg)}
  body.navmini nav button[data-tab]{justify-content:center!important;padding:12px 0!important;position:relative}
  body.navmini nav button[data-tab]>span:not(.nb){display:none}
  body.navmini nav button[data-tab] .nb{position:absolute!important;top:4px;right:8px}
  body.navmini nav .nav-out{left:10px!important;right:10px!important;font-size:0!important;padding:12px 0!important}
  body.navmini .sheet-bg{padding-left:78px}
+ body.navmini .wrap{max-width:1320px!important}
 }
 .fold-h{cursor:pointer;user-select:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px!important;margin:12px 0 0!important;transition:background .15s}
 .fold-h:hover{background:var(--soft)}
@@ -770,7 +772,7 @@ function render(){
   if(tab==='home') body=noticeBannerHTML()+body;
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp'&&!isHR())?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav><button class="nav-col" id="navCol" aria-label="${esc(t('navCol'))}" title="${esc(t('navCol'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg></button><button class="nav-out" id="navOut" title="${esc(t('signout'))}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M14 7l5 5-5 5"/><path d="M19 12H9"/></svg> ${esc(t('signout'))}</button><div class="nav-brand"><img src="${LOGO}" alt=""><div><b>MS ZENVORA</b><span>BUSINESS</span></div></div>${(isHR()?[['home',t('tHome'),0],['att',t('tAtt'),0],['leave',t('tLeave'),leavesForMe().length],['team',t('tTeam'),0],['co',t('tCo'),0]]:LOW?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['my',t('tMy'),0],['co',t('tProfile'),0]]:MID?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['team',t('tTeam'),leavesForMe().length],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),...(canManage()?[]:[['exp',t('tExp'),toApprove().length]]),...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),...(canCmp()?[['cmp',t('tCmp'),cmpBadge()]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" title="${esc(l)}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav><button class="nav-col" id="navCol" aria-label="${esc(t('navCol'))}" title="${esc(t('navCol'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nav-out" id="navOut" title="${esc(t('signout'))}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M14 7l5 5-5 5"/><path d="M19 12H9"/></svg> ${esc(t('signout'))}</button><div class="nav-brand"><img src="${LOGO}" alt=""><div><b>MS ZENVORA</b><span>BUSINESS</span></div></div>${(isHR()?[['home',t('tHome'),0],['att',t('tAtt'),0],['leave',t('tLeave'),leavesForMe().length],['team',t('tTeam'),0],['co',t('tCo'),0]]:LOW?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['my',t('tMy'),0],['co',t('tProfile'),0]]:MID?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['team',t('tTeam'),leavesForMe().length],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),...(canManage()?[]:[['exp',t('tExp'),toApprove().length]]),...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),...(canCmp()?[['cmp',t('tCmp'),cmpBadge()]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" title="${esc(l)}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
   { let mini=false; try{ mini=localStorage.getItem('zb:navmini')==='1'; }catch(_){} document.body.classList.toggle('navmini',mini); const nc=$('#navCol'); if(nc) nc.onclick=()=>{ const m=!document.body.classList.contains('navmini'); document.body.classList.toggle('navmini',m); try{ localStorage.setItem('zb:navmini',m?'1':'0'); }catch(_){} }; }
