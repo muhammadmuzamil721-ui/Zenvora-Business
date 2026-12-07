@@ -1900,7 +1900,7 @@ function attSettingsSheet(){
 function orgChartSheet(){
   const act=members.filter(m=>m.active!==false); const ids=new Set(act.map(m=>m.uid));
   const kids=u=>act.filter(m=>m.parent===u).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)||String(a.name).localeCompare(String(b.name)));
-  const roots=act.filter(m=>!m.parent||!ids.has(m.parent)).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
+  const roots=isHR()?act.filter(m=>!m.parent||!ids.has(m.parent)).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)):act.filter(m=>m.uid===user.uid);
   const node=(m,depth)=>{ const k=depth<8?kids(m.uid):[]; const f=(hrFilesC||{})[m.uid]||{};
     return `<li><button class="ocn" data-ocu="${esc(m.uid)}"><span class="uav" style="width:34px;height:34px;font-size:.78rem">${esc(initials(m.name))}</span><span style="text-align:start;min-width:0"><b>${esc(m.name)}</b><small>${esc(f.designation||t('r_'+m.role))}${m.dept?' · '+esc(m.dept):''}${m.branch?' · 🏢 '+esc(brName(m.branch)):''}</small></span>${k.length?`<i class="ocb">${k.length}</i>`:''}</button>${k.length?`<ul>${k.map(c=>node(c,depth+1)).join('')}</ul>`:''}</li>`; };
   openSheet(`<h2>${ico('org')} ${t('orgChart')}</h2><p class="muted" style="margin-top:-6px">${esc(co.name)} · ${act.length} ${t('peopleL')}</p>
@@ -2336,7 +2336,7 @@ function codesHTML(){ return codes.length?`<h3>${t('myCodes')}</h3><div class="c
 function peopleHTML(list){ list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)); return `<h3>${t('people')} (${list.length})</h3><div class="card">${list.map(m=>{ const w=walletOf(m.uid); return `<div class="row" ${(canPeople()||isHR())&&(m.uid!==user.uid||isHR())?`data-edit="${esc(m.uid)}" style="cursor:pointer"`:''}><div class="av" style="${m.active===false?'opacity:.4':''}">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name||m.email)}${m.uid===user.uid?' ('+t('you')+')':''}</b><small>${m.parent?esc(t('reportsTo',nameOf(m.parent))):''}${m.dept?' · '+esc(m.dept):''}</small></div>${pill(m.role)}${(m.role==="hr"||m.role==="hrteam"||isHR()||noMoney()||["emp","staff","sup","hod"].includes(m.role))?"":`<div class="amt" style="min-width:74px">${fmt(w.bal)}</div>`}</div>`; }).join('')}</div>`; }
 function teamView(){
   const nextRole='';
-  const list=(canPeople()||isFin())?members.slice():[me,...descendants(me.uid)];
+  const list=isHR()?members.slice():[me,...descendants(me.uid)];
   list.sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));
   const incomingHTML=incoming.length?`<h3>${t('incoming')}</h3><div class="card">${incoming.map(c=>`<div class="row"><div class="av">⏳</div><div class="mid"><b>${esc(c.name||c.email||c.code)}</b><small>${t('r_'+c.role)}${c.dept?' · '+esc(c.dept):''} · ${t('waitJoin')}</small></div></div>`).join('')}</div>`:'';
   const cross='';
