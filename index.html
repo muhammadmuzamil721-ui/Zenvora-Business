@@ -257,6 +257,14 @@ nav .nb{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17p
 .login h1{font-family:Sora,Manrope,sans-serif;letter-spacing:-.02em}
 
 /* ===== Corporate look v3 ===== */
+.uchip{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 4px 4px 4px;color:#fff;cursor:pointer;font:inherit;max-width:46%}
+.uav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#E6C674,#C9A24A);color:#0F1B33;font:800 .85rem Sora,Manrope,sans-serif}
+.uchip .un{display:none;text-align:start;min-width:0;padding-right:10px}.uchip .un b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uchip .un small{display:block;font-size:.7rem;color:#E3C477;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap>header .bellb{margin-inline-start:8px!important}
+nav .nav-out{display:none!important}
+@media (min-width:600px){.uchip .un{display:block}}
+@media (min-width:1024px){nav .nav-out{display:flex!important;position:absolute;left:14px;right:14px;bottom:18px;justify-content:center!important;border:1px solid rgba(255,255,255,.14)!important;color:#F3C3BE!important}}
+
 :root{--cbg:#EEF1F6;--csh:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18)}
 @media (prefers-color-scheme:dark){:root{--cbg:#0A111E;--csh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6)}}
 body{background:var(--cbg)}
@@ -284,7 +292,7 @@ nav button[aria-current="page"]{color:#0F1B33!important;background:linear-gradie
 .row:first-child{border-top:0}
 /* ---- laptop: sidebar ---- */
 @media (min-width:1024px){
- body{padding-left:256px}
+ body:has(nav){padding-left:256px}
  nav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;transform:none!important;width:256px!important;height:100vh;border-radius:0!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:4px;padding:108px 14px 20px!important;border:0!important;background:radial-gradient(120% 50% at 0% 0%,rgba(201,162,74,.18),transparent 60%),linear-gradient(180deg,#14264B 0%,#0D1830 60%,#091224 100%)!important}
  nav .nav-brand{position:absolute;left:22px;top:26px;display:flex!important;align-items:center;gap:12px}nav .nav-brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(201,162,74,.85),0 0 0 6px rgba(201,162,74,.14)}nav .nav-brand b{display:block;font:800 1.05rem/1.1 Sora,Manrope,sans-serif;color:#F3E9D2}nav .nav-brand span{display:block;font:800 .62rem/1 Manrope,sans-serif;letter-spacing:.32em;color:#C9A24A;margin-top:5px}
  .wrap>header .clogo{border-radius:50%}
@@ -636,7 +644,7 @@ const canCoFunds=()=>isFinHead()||(canManage()&&!hasFin());
 function header(){
   const logo=co&&co.logo?`<img class="clogo" src="${esc(co.logo)}" alt="">`:`<div class="clogo">${esc(initials(co&&co.name))}</div>`;
   const n=alertCount();
-  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div><button class="bellb" id="bell" aria-label="${esc(t('alerts'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bdg">${n>99?'99+':n}</span>`:''}</button></header>`;
+  return `<header>${logo}<div style="min-width:0"><div class="cname">${esc(co?co.name:'')}</div><div class="ctag">MS ZENVORA BUSINESS</div></div>${me?`<button class="uchip" id="uchip" aria-label="${esc(me.name||'')}"><span class="uav">${esc(initials(me.name||user.email))}</span><span class="un"><b>${esc(me.name||user.email||'')}</b><small>${esc(t('r_'+me.role))}${me.dept&&!['Admin','HR','Finance'].includes(me.dept)?' · '+esc(me.dept):''}</small></span></button>`:''}<button class="bellb" id="bell" aria-label="${esc(t('alerts'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bdg">${n>99?'99+':n}</span>`:''}</button></header>`;
 }
 function pill(r){ return `<span class="pill r-${r}">${t('r_'+r)}</span>`; }
 function render(){
@@ -658,9 +666,11 @@ function render(){
   if(tab==='home') body=noticeBannerHTML()+body;
   root.innerHTML=`<div class="wrap">${header()}${body}</div>
   ${(tab==='exp'&&!isHR())?`<button class="fab" id="fab" aria-label="${esc(t('newExp'))}">${IC.plus}</button>`:''}
-  <nav><div class="nav-brand"><img src="${LOGO}" alt=""><div><b>MS ZENVORA</b><span>BUSINESS</span></div></div>${(isHR()?[['home',t('tHome'),0],['att',t('tAtt'),0],['leave',t('tLeave'),leavesForMe().length],['team',t('tTeam'),0],['co',t('tCo'),0]]:LOW?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['my',t('tMy'),0],['co',t('tProfile'),0]]:MID?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['team',t('tTeam'),leavesForMe().length],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['exp',t('tExp'),toApprove().length],...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),...(canCmp()?[['cmp',t('tCmp'),cmpBadge()]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
+  <nav><button class="nav-out" id="navOut">⎋ ${esc(t('signout'))}</button><div class="nav-brand"><img src="${LOGO}" alt=""><div><b>MS ZENVORA</b><span>BUSINESS</span></div></div>${(isHR()?[['home',t('tHome'),0],['att',t('tAtt'),0],['leave',t('tLeave'),leavesForMe().length],['team',t('tTeam'),0],['co',t('tCo'),0]]:LOW?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['my',t('tMy'),0],['co',t('tProfile'),0]]:MID?[['home',t('tHome'),0],['cmp',t('tCmp'),cmpBadge()],['team',t('tTeam'),leavesForMe().length],['co',t('tCo'),0]]:[['home',t('tHome'),0],...(isFin()?[['req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['exp',t('tExp'),toApprove().length],...(canBills()?[['bills',t('tBills'),billAlerts().length]]:[]),...(canCmp()?[['cmp',t('tCmp'),cmpBadge()]]:[]),['team',t('tTeam'),0],['co',t('tCo'),0]]).map(([k,l,n])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${IC[k]}${n?`<span class="nb">${n}</span>`:''}<span>${l}</span></button>`).join('')}</nav>`;
   root.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   const bl=$('#bell'); if(bl) bl.onclick=bellSheet;
+  const no=$('#navOut'); if(no) no.onclick=()=>{ if(confirm(t('signout')+'?')) signOut(); };
+  const uc=$('#uchip'); if(uc) uc.onclick=()=>openSheet(`<div style="text-align:center;padding:6px 0 4px"><div class="uav" style="width:72px;height:72px;font-size:1.6rem;margin:0 auto 10px">${esc(initials(me.name||user.email))}</div><h2 style="margin:0">${esc(me.name||'')}</h2><p class="muted" style="margin:4px 0 0">${esc(t('r_'+me.role))}${me.dept?' · '+esc(me.dept):''}</p><p class="muted" style="margin:2px 0 14px;font-size:.85rem">${esc(user.email||'')}</p></div><button class="btn full" id="ucF">📁 ${t('myFileOpen')}</button><button class="btn full" id="ucO" style="margin-top:8px;color:#B42318;border-color:#F3C3BE">⎋ ${t('signout')}</button>`,(sh,close)=>{ sh.querySelector('#ucO').onclick=signOut; sh.querySelector('#ucF').onclick=()=>{ close(); setTimeout(()=>empFileSheet(user.uid,true),200); }; });
   checkNewAlerts();
   bind();
 }
