@@ -986,8 +986,9 @@ function myAttView(){
    <h3>${t('myLeaveBal')}</h3><div class="card"><div class="trio" style="grid-template-columns:repeat(3,1fr);margin:4px 0">${['annual','sick','casual'].map(k=>bx(t('lv_'+k),b[k].left+' / '+b[k].q)).join('')}</div></div>
    <h3>${t('history')}</h3><div class="card">${lv.map(l=>lvRow(l,false)).join('')||`<div class="empty">${t('noLeaves')}</div>`}</div>`;
 }
-const RESOLVER_RX=/house|clean|engineer|mainten|fleet|transport|vehicle|facilit|technical/i;
-function resolverDepts(){ const all=allDepts(); const r=all.filter(d=>RESOLVER_RX.test(d)); return r.length?r:all; }
+const RESOLVER_RX=/hous|keep|clean|engin|mainten|fleet|transport|vehicle|facil|fecil|technical/i;
+const NONRES_RX=/human|\bhr\b|admin|financ|account|secur|safety|sale|market|legal|procure|purchas|\bit\b|software|develop|management team|executive|ceo/i;
+function resolverDepts(){ const all=[...new Set([...allDepts(),...members.filter(m=>m.active!==false).map(m=>m.dept).filter(Boolean)])]; const r=all.filter(d=>RESOLVER_RX.test(d)||!NONRES_RX.test(d)); return r.length?r:all; }
 function cmpSettingsSheet(){
   const g=cmpCfg(); let cats=g.cats.map(c=>({...c,n:c.n||''})); const dl=resolverDepts();
   const draw=()=>`<h2>🛠️ ${t('cmpSet')}</h2>
