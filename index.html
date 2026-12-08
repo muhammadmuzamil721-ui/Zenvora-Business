@@ -2244,7 +2244,7 @@ function roleFor(dept,cat,lvl){ const ty=dtypeOf(dept);
   return 'emp'; }
 function mcat(m){ return (m&&m.cat)||(m&&['staff','sup'].includes(m.role)?'staff':'officer'); }
 function lvlOf(m){ if(m&&m.level) return m.level; const r=m&&m.role; return ['hr','fin','admin','hod'].includes(r)?'head':r==='sup'?'sup':'base'; }
-function rName(m){ if(!m) return ''; if(['hr','fin','admin','hod','sup'].includes(m.role)||!m.cat) return t('r_'+m.role); return t('cat_'+m.cat); }
+function rName(m){ if(!m) return ''; { const g=(typeof hrFilesC!=='undefined'&&hrFilesC[m.uid]||{}).designation; if(g) return g; } if(['hr','fin','admin','hod','sup'].includes(m.role)||!m.cat) return t('r_'+m.role); return t('cat_'+m.cat); }
 const rankOf=m=>LV_RANK[lvlOf(m)]||1;
 const dlvlMap=()=>(co&&co.dlvl&&typeof co.dlvl==='object')?co.dlvl:{};
 const dlvlOf=(d,g)=>(dlvlMap()[d]||{})[g]||null;
