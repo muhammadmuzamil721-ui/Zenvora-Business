@@ -2540,7 +2540,7 @@ const CATS=['staff','officer'];
 const DTYPES=['','hr','fin','admin','exec'];
 const dtypeMap=()=>(co&&co.dtype&&typeof co.dtype==='object')?co.dtype:{};
 function dtypeGuess(d){ const s=String(d||'').toLowerCase(); if(/manage?ment|executive|\bboard\b|\bceo\b|directors?\b/.test(s)&&!/project|facilit|account|financ|human/.test(s)) return 'exec'; if(/\bhr\b|human res/.test(s)) return 'hr'; if(/financ|account/.test(s)) return 'fin'; if(/\badmin/.test(s)) return 'admin'; return ''; }
-function dtypeOf(d){ const x=dtypeMap()[d]; return x!=null?x:dtypeGuess(d); }
+function dtypeOf(d){ const x=dtypeMap()[d], g=dtypeGuess(d); if(g==='exec'&&!x) return 'exec'; return x!=null?x:g; }
 const svcDepts=()=>new Set(cmpCfg().cats.map(c=>c.d).filter(Boolean));
 function roleFor(dept,cat,lvl){ const ty=dtypeOf(dept);
   if(ty==='exec'&&(lvl==='head'||lvl==='owner')) return 'exec';
