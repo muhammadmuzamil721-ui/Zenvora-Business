@@ -895,7 +895,7 @@ function startFunds(){
   if(isHR()||isExec()) watchAttDay(today());
   unsubs.push(C.collection('photos').doc(user.uid).onSnapshot(d=>{ const v=d.exists?(d.data().d||''):''; if(v!==myPhoto){ myPhoto=v; render(); } },()=>{}));
   { const fq=isHR()?C.collection('attfix').where('status','in',['pending','mgr_ok']):C.collection('attfix').where('viewers','array-contains',user.uid); unsubs.push(fq.onSnapshot(qs=>{ attfixL=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{})); }
-  if(isHR()) unsubs.push(C.collection('att').where('date','==',today()).onSnapshot(qs=>{ attTodayL=qs.docs.map(d=>d.data()); render(); },()=>{}));
+  if(isHR()||isExec()) unsubs.push(C.collection('att').where('date','==',today()).onSnapshot(qs=>{ attTodayL=qs.docs.map(d=>d.data()); render(); },()=>{}));
   if(isHR()){ unsubs.push(C.collection('hrfiles').onSnapshot(qs=>{ hrFilesC={}; qs.docs.forEach(d=>hrFilesC[d.id]=d.data()); render(); ensureEmpIds(); ensureLevels(); },()=>{})); if(can('pay')) unsubs.push(C.collection('hrsecure').onSnapshot(qs=>{ hrSecC={}; qs.docs.forEach(d=>hrSecC[d.id]=d.data()); render(); applyDueIncs(); },()=>{})); }
   else unsubs.push(C.collection('hrfiles').doc(user.uid).onSnapshot(d=>{ if(d.exists){ hrFilesC[user.uid]=d.data(); render(); } },()=>{}));
   unsubs.push(C.collection('roster').doc(weekStart()).onSnapshot(d=>{ rosterWeek=d.exists?(d.data().cells||{}):{}; },()=>{}));
