@@ -546,6 +546,7 @@ const ROLES=['hr','hrteam','admin','hod','sup','staff','emp','fin','fteam'];
 const LEGACY_TOP=['owner','finance'];
 const NEXT={admin:'hod',hod:'sup',sup:'staff',fin:'fteam',owner:'hod',finance:'hod'};
 const DEF_DEPTS=['Admin','Security','Fleet','Cafeteria','Facilities'];
+const CORP_DEPTS=['Management','HR','Finance','Admin','Procurement','IT','Operations','Sales','Marketing','Customer Service','Legal & Compliance','Engineering','Housekeeping','Security','Fleet','Cafeteria'];
 const IC={
    cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
    my:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="m9 15 2 2 4-4"/></svg>',
@@ -794,7 +795,7 @@ async function createCompany(name,logo,crole,req){
   crole=['hr','fin'].includes(crole)?crole:'admin';
   const ref=db.collection('companies').doc(); const m=meInfo();
   const b=db.batch();
-  b.set(ref,{name,logo:logo||'',ownerUid:user.uid,depts:crole==='admin'?DEF_DEPTS:['HR','Finance',...DEF_DEPTS],createdAt:Date.now()});
+  b.set(ref,{name,logo:logo||'',ownerUid:user.uid,depts:CORP_DEPTS.slice(),createdAt:Date.now()});
   b.set(ref.collection('members').doc(user.uid),{...m,role:crole,dept:crole==='fin'?'Finance':crole==='hr'?'HR':'Admin',parent:'',active:true,joinedAt:Date.now(),code:''});
   b.set(db.collection('users').doc(user.uid),{companyId:ref.id},{merge:true});
   await b.commit();
