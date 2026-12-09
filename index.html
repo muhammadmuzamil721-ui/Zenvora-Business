@@ -5739,10 +5739,10 @@ async function superSheet(){
   let tab='req', R=[], C=[], cnt={};
   openSheet(`<h2>${ICS(LU['shield-check'])} ${t('suT')}</h2><div id="suB"><div class="empty">${t('loading')}</div></div>`,(sh,close)=>{
     const box=()=>sh.querySelector('#suB');
-    const load=async()=>{ try{ const [rq,cs]=await Promise.all([db.collection('planreq').get(),db.collection('companies').get()]);
+    const load=async()=>{ let step='token'; try{ try{ await auth.currentUser.getIdToken(true); }catch(_){} step='planreq'; const rq=await db.collection('planreq').get(); step='companies'; const cs=await db.collection('companies').get();
         R=rq.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); C=cs.docs.map(d=>({id:d.id,...d.data()}));
         await Promise.all(C.map(async c=>{ try{ const m=await db.collection('companies').doc(c.id).collection('members').get(); cnt[c.id]=m.docs.filter(d=>d.data().active!==false).length; }catch(_){ cnt[c.id]=0; } }));
-        draw(); }catch(e){ console.error(e); box().innerHTML=`<div class="empty">${t('suNoAccess')}</div>`; } };
+        draw(); }catch(e){ console.error(e); box().innerHTML=`<div class="empty"><b style="display:block;margin-bottom:6px">${t('suNoAccess')}</b><small class="muted">${esc(step)} · ${esc((e&&e.code)||'')} · ${esc(String(user.email||''))} · verified: ${auth.currentUser&&auth.currentUser.emailVerified?'yes':'no'}</small></div>`; } };
     const exp7=c=>{ const s=planState(c); return s.st==='grace'||(s.st==='active'&&s.until&&!c.planFree&&s.until<=addDays(today(),7)); };
     const pillC=c=>{ const s=planState(c), n=cnt[c.id]||0, lim=planOf(s.k)[1]; if(s.st==='grace') return `<span class="ctrP r">${t('plGraceP')}</span>`; if(s.st==='expired') return `<span class="ctrP r">${t('plExpiredP')}</span>`; if(n>lim) return `<span class="ctrP a">${t('plOverP')}</span>`; if(exp7(c)) return `<span class="ctrP r">${t('suDaysLeft',daysBetween(today(),s.until))}</span>`; return `<span class="ctrP ok">${t('plActiveP')}</span>`; };
     const rowC=c=>{ const s=planState(c); return `<div class="row" data-suc="${esc(c.id)}" style="cursor:pointer"><div class="mid"><b>${esc(c.name||c.id)}</b><small>${esc(planName(s.k))} · ${t('suStaff',cnt[c.id]||0)}${c.planFree&&s.k!=='free'?' · '+t('plComp'):s.until?' · '+t('plTill',rpFD(s.until)):''}</small></div>${pillC(c)}</div>`; };
