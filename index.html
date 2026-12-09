@@ -479,6 +479,21 @@ a.btn{text-decoration:none;color:inherit}
 .aeH{font:700 .74rem/1.2 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:18px 2px 8px;padding-top:12px;border-top:1px solid var(--line)}.aeH small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:600}
 .aeG{display:grid;grid-template-columns:1fr;gap:0 12px}@media (min-width:560px){.aeG{grid-template-columns:1fr 1fr}}
 .field input.aeBad,.field select.aeBad{border-color:#D92D20!important;box-shadow:0 0 0 3px rgba(217,45,32,.15)}
+.fsrc{width:36px;height:36px;border-radius:11px;display:inline-grid;place-items:center;flex:none;background:#EEF2FF;color:#3B5BDB}.fsrc svg,.row .fsrc svg{width:18px!important;height:18px!important}.empty>svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:4px;color:#12B76A}.fnote svg{width:16px!important;height:16px!important}
+.fs-po{background:#FFF4E5;color:#B54708}.fs-bill{background:#FEF7C3;color:#A15C07}.fs-pay{background:#E8F5EE;color:#0D7A4A}.fs-vb{background:#F4EBFF;color:#6941C6}.fs-tr,.fs-tra{background:#E0F2FE;color:#026AA2}.fs-man{background:#F2F4F7;color:#344054}.fs-in{background:#E8F5EE;color:#0D7A4A}.fs-out{background:#FDECEA;color:#B42318}.fs-cnt{background:#F2F4F7;color:#344054}
+.frow{gap:12px}.fr-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;text-align:end}.fr-r b{font-size:.95rem;white-space:nowrap}
+.fbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 46px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.card .fbar:last-child,.card>div:last-child>.fbar{border-bottom:0}
+.fbar span{min-width:0}.fbar span b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fbar span small{color:var(--muted);font-size:.74rem}
+.fbar>i{display:block;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.fbar>i>i{display:block;height:100%;border-radius:9px}.fbar em{font-style:normal;font-weight:800;text-align:end;font-size:.85rem}
+.fsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px}.fsum small{display:block;color:var(--muted);font-size:.74rem;margin-bottom:4px}.fsum b{font-size:1.05rem}
+.fnote{display:flex;gap:8px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:#FFF8E6;color:#7A4D00;font-size:.85rem;margin:0 0 12px}.fnote svg{width:16px;height:16px;flex:none;margin-top:2px}.fnote.ok{background:#E8F5EE;color:#0D5A33}.fnote.bad{background:#FDECEA;color:#8A1C1C}
+.fsearch{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 12px;font:inherit}
+.fage{padding:14px 16px}.fage h4{margin:0 0 10px;font-size:.85rem}.fage-b{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--soft);gap:2px}.fage-b i{display:block}
+.fage-l{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.76rem;color:var(--muted)}.fage-l span{display:inline-flex;align-items:center;gap:6px}.fage-l i{width:8px;height:8px;border-radius:50%;display:inline-block}.fage-l b{color:var(--ink)}
+.fck{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font-weight:800;font-size:.85rem}.fck.ok{background:#E8F5EE;color:#0D7A4A}.fck.no{background:#FDECEA;color:#B42318}.fck.na{background:var(--soft);color:var(--muted)}.fck svg{width:14px;height:14px}
+.fbin{width:120px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 10px;text-align:end;font:inherit}
+.fled td,.fled th{white-space:nowrap}.fl-hint{font-size:.8rem;margin:-2px 2px 10px}
+@media(max-width:600px){.fbar{grid-template-columns:minmax(0,1fr) 64px 40px;gap:10px}.fsum b{font-size:.92rem}.fbin{width:100px}}
 </style>
 <script defer src="firebase-app-compat.js"></script>
 <script defer src="firebase-auth-compat.js"></script>
@@ -850,7 +865,7 @@ function startFunds(){
     unsubs.push(C.collection('rooms').onSnapshot(qs=>{ rooms=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{}));
     unsubs.push(C.collection('bookings').where('date','>=',today()).onSnapshot(qs=>{ bookings=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
     unsubs.push((canA('mail')||canSecDesk()?C.collection('mail'):C.collection('mail').where('forUid','==',user.uid)).onSnapshot(qs=>{ mailL=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
-    unsubs.push((canManage()||canA('travel')?C.collection('travel'):me.role==='hod'?C.collection('travel').where('dept','==',me.dept||''):C.collection('travel').where('by','==',user.uid)).onSnapshot(qs=>{ travel=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{})); }
+    unsubs.push((canManage()||canA('travel')||isFinU()?C.collection('travel'):me.role==='hod'?C.collection('travel').where('dept','==',me.dept||''):C.collection('travel').where('by','==',user.uid)).onSnapshot(qs=>{ travel=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{})); }
   { const gq=(canManage()||canSecDesk())?C.collection('gatepass'):me.role==='hod'?C.collection('gatepass').where('dept','==',me.dept||''):C.collection('gatepass').where('by','==',user.uid); unsubs.push(gq.onSnapshot(qs=>{ gatepass=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{})); }
   if(canA('fac')||isFinU()){ unsubs.push(C.collection('meters').onSnapshot(qs=>{ meters=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(b.name)); render(); },()=>{})); unsubs.push(C.collection('utilread').onSnapshot(qs=>{ utilread=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{})); }
   if(canA('ctr')||isFinU()) unsubs.push(C.collection('contracts').onSnapshot(qs=>{ contracts=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
@@ -868,6 +883,7 @@ function startFunds(){
   if(['admin','hod',...LEGACY_TOP].includes(me.role)){ unsubs.push(C.collection('purchases').onSnapshot(qs=>{ prs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); },()=>{})); unsubs.push(C.collection('assets').onSnapshot(qs=>{ assets=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.tag).localeCompare(b.tag)); render(); },()=>{})); }
   const aq=canManage()?C.collection('advances'):C.collection('advances').where('to','==',user.uid);
   unsubs.push(aq.onSnapshot(qs=>{ advs=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{}));
+  startFin(C);
   unsubs.push(()=>{ if(fundsUnsub) fundsUnsub(); fundsUnsub=null; fundsMode=''; });
   unsubs.push(C.collection('att').doc(user.uid+'_'+today()).onSnapshot(d=>{ myAtt=d.exists?d.data():null; render(); },()=>{}));
   { const lq=isHR()?C.collection('leaves'):C.collection('leaves').where('viewers','array-contains',user.uid); unsubs.push(lq.onSnapshot(qs=>{ leaves=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)); render(); },()=>{})); }
@@ -1152,6 +1168,7 @@ function adminHomeView(){
    <div class="card wallet hrp hrp-sm"><div class="trio hrp-k">${tiles.map(([k,l,n,c,at])=>`<button class="hrp-t" ${at}><small><i style="background:${c}"></i>${esc(l)}</small><b>${n}</b><span>›</span></button>`).join('')}</div></div>
    ${leavesForMe().length?`<button class="alert" id="goLeave">🌴 ${esc(t('leaveN',leavesForMe().length))} ›</button>`:''}
    ${incOpen().filter(i=>['high','critical'].includes(i.sev)).length?`<button class="alert" data-hrt="a_sec" style="border-color:#F04438">🚨 ${esc(t('incBan',incOpen().filter(i=>['high','critical'].includes(i.sev)).length))} ›</button>`:''}
+   ${finAppr()&&fpAppr().length?`<button class="alert" data-hrt="f_appr">⏳ ${esc(t('fApprBan',fpAppr().length))} ›</button>`:''}
    ${prFor().length?`<button class="alert" data-hrt="a_purchase">🛒 ${esc(t('prBan',prFor().length))} ›</button>`:''}
    ${srMyQueue().length?`<button class="alert" data-hrt="a_store">📦 ${esc(t(canManage()?'srBan':'srBanIssue',srMyQueue().length))} ›</button>`:''}
    ${pmDue().filter(i=>pmLeft(i)<0).length?`<button class="alert" data-hrt="a_fac">🛠️ ${esc(t('pmBan',pmDue().filter(i=>pmLeft(i)<0).length))} ›</button>`:''}
@@ -1166,7 +1183,7 @@ function adminHomeView(){
    ${myTeam.length?`<h3>${t('myTeam')}</h3><div class="card">${myTeam.map(m=>`<div class="row"><div class="av">${esc(initials(m.name))}</div><div class="mid"><b>${esc(m.name)}</b><small>${rName(m)}${m.dept?' · '+esc(m.dept):''}</small></div></div>`).join('')}</div>`:''}`;
 }
 function admToolsHTML(){
-  const T=[['a_cmp',t('tCmp'),cmps.filter(c=>lateLvl(c)>0).length],['a_fleet',t('fleet'),fleetAlertsAll().length+vrPending().length],['a_sec',t('secT'),incOpen().length+armAlerts().length+keysLate().length],['a_fac',t('facT'),pmDue().filter(i=>pmLeft(i)<0).length],['a_bills',t('tBills'),canBills()?billAlerts().length:0],['a_purchase',t('purchase'),prFor().length],['a_assets',t('assets')],['a_pantry',t('pantryT'),teaOpen().length+roundsDue().length],['a_store',t('stT'),stLow().length+srMyQueue().length],['a_ctr',t('ctrT'),canA('ctr')?ctrDue().length:0],['a_gp',t('gpT'),(canManage()||canA('sec'))?gpToApprove().length+gpAtGate().length+gpOverdue().length:0],['a_util',t('utT'),canA('fac')?utSpikes().length+utMissing().length:0],['a_cafe',t('cfT')],['a_room',t('rmT')],['a_mail',t('mlRegT'),mailDesk()?mailWaiting().length:0],['a_travel',t('trDesk'),trToAppr().length+trToBook().length],['a_vendors',t('vendors')],['a_adv',t('advances')],['a_team',t('tTeam')],['a_rep',t('reports')],['a_act',t('activity')],['a_cmpset',t('cmpSet')],['a_perm',t('apT')]].filter(([k])=>k!=='a_bills'||canBills()).filter(([k])=>canManage()||(({a_fleet:'fleet',a_fac:'fac',a_assets:'assets',a_sec:'sec',a_store:'store',a_purchase:'proc',a_pantry:'pantry',a_ctr:'ctr',a_gp:'sec',a_util:'fac',a_cafe:'pantry',a_room:'fac',a_mail:'mail',a_travel:'travel'}[k]&&canA({a_fleet:'fleet',a_fac:'fac',a_assets:'assets',a_sec:'sec',a_store:'store',a_purchase:'proc',a_pantry:'pantry',a_ctr:'ctr',a_gp:'sec',a_util:'fac',a_cafe:'pantry',a_room:'fac',a_mail:'mail',a_travel:'travel'}[k]))||(k==='a_purchase'&&canA('store'))||(k==='a_rep'&&canRep())));
+  const T=[...(canManage()&&!hasFin()?[['a_fin',t('fDesk'),fqLate().length+fpAppr().length]]:[]),['a_cmp',t('tCmp'),cmps.filter(c=>lateLvl(c)>0).length],['a_fleet',t('fleet'),fleetAlertsAll().length+vrPending().length],['a_sec',t('secT'),incOpen().length+armAlerts().length+keysLate().length],['a_fac',t('facT'),pmDue().filter(i=>pmLeft(i)<0).length],['a_bills',t('tBills'),canBills()?billAlerts().length:0],['a_purchase',t('purchase'),prFor().length],['a_assets',t('assets')],['a_pantry',t('pantryT'),teaOpen().length+roundsDue().length],['a_store',t('stT'),stLow().length+srMyQueue().length],['a_ctr',t('ctrT'),canA('ctr')?ctrDue().length:0],['a_gp',t('gpT'),(canManage()||canA('sec'))?gpToApprove().length+gpAtGate().length+gpOverdue().length:0],['a_util',t('utT'),canA('fac')?utSpikes().length+utMissing().length:0],['a_cafe',t('cfT')],['a_room',t('rmT')],['a_mail',t('mlRegT'),mailDesk()?mailWaiting().length:0],['a_travel',t('trDesk'),trToAppr().length+trToBook().length],['a_vendors',t('vendors')],['a_adv',t('advances')],['a_team',t('tTeam')],['a_rep',t('reports')],['a_act',t('activity')],['a_cmpset',t('cmpSet')],['a_perm',t('apT')]].filter(([k])=>k!=='a_bills'||canBills()).filter(([k])=>canManage()||(({a_fleet:'fleet',a_fac:'fac',a_assets:'assets',a_sec:'sec',a_store:'store',a_purchase:'proc',a_pantry:'pantry',a_ctr:'ctr',a_gp:'sec',a_util:'fac',a_cafe:'pantry',a_room:'fac',a_mail:'mail',a_travel:'travel'}[k]&&canA({a_fleet:'fleet',a_fac:'fac',a_assets:'assets',a_sec:'sec',a_store:'store',a_purchase:'proc',a_pantry:'pantry',a_ctr:'ctr',a_gp:'sec',a_util:'fac',a_cafe:'pantry',a_room:'fac',a_mail:'mail',a_travel:'travel'}[k]))||(k==='a_purchase'&&canA('store'))||(k==='a_rep'&&canRep())));
   let ord=[]; try{ ord=JSON.parse(localStorage.getItem('zb:hrt:'+user.uid)||'[]'); }catch(_){}
   const T2=T.slice().sort((a,b)=>{ const ia=ord.indexOf(a[0]), ib=ord.indexOf(b[0]); return (ia<0?999+T.indexOf(a):ia)-(ib<0?999+T.indexOf(b):ib); });
   return `<h3>${t('admTools')}</h3><div class="hrt-bar">${hrtArr?`<span class="muted">${t('hrtHint')}</span><button class="btn sm" id="hrtRst">${t('hrtReset')}</button><button class="btn sm gold" id="hrtArr">✓ ${t('hrtDone')}</button>`:`<button class="btn sm" id="hrtArr"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg> ${t('hrtArrange')}</button>`}</div><div class="hrt${hrtArr?' arr':''}">${T2.map(([k,l,n])=>`<button data-hrt="${k}">${ico(k)}${esc(l)}${n?`<i class="nb" style="position:absolute;top:6px;right:8px;left:auto">${n}</i>`:''}</button>`).join('')}</div>`;
@@ -1319,7 +1336,7 @@ function hrToolsHTML(){
   const T2=T.filter(([k])=>(k!=='hperm'||isHRMgr())&&(!TOOL_PERM[k]||can(TOOL_PERM[k]))).sort((a,b)=>{ const ia=ord.indexOf(a[0]), ib=ord.indexOf(b[0]); return (ia<0?999+T.indexOf(a):ia)-(ib<0?999+T.indexOf(b):ib); });
   return `<h3>${t('hrTools')}</h3><div class="hrt-bar">${hrtArr?`<span class="muted">${t('hrtHint')}</span><button class="btn sm" id="hrtRst">${t('hrtReset')}</button><button class="btn sm gold" id="hrtArr">✓ ${t('hrtDone')}</button>`:`<button class="btn sm" id="hrtArr"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg> ${t('hrtArrange')}</button>`}</div><div class="hrt${hrtArr?' arr':''}">${T2.map(([k,i,l,n])=>`<button data-hrt="${k}">${ico(k)}${esc(l)}${n?`<i class="nb" style="position:absolute;top:6px;right:8px;left:auto">${n}</i>`:''}</button>`).join('')}</div>`;
 }
-function openHrTool(k){ ({a_cmp:()=>{ cmpF='all'; setTab('cmp'); },a_fleet:fleetSheet,a_fac:facSheet,a_sec:secSheet,a_store:storeSheet,a_pantry:pantrySheet,a_ctr:()=>ctrSheet(),a_gp:()=>gpListSheet(),a_util:utilSheet,a_cafe:cafeSheet,a_room:roomSheet,a_mail:mailSheet,a_travel:()=>trDeskSheet(),my_mail:myMailSheet,plan_me:()=>planSheet(),super:superPage,a_bills:()=>setTab('bills'),a_purchase:()=>procSheet(),a_assets:assetSheet,a_vendors:vendorSheet,a_adv:advSheet,a_team:()=>setTab('team'),a_rep:()=>repHub(),a_act:activitySheet,a_cmpset:cmpSettingsSheet,a_perm:aPermSheet,a_co:coProfileSheet,empatt:()=>empAttSheet(),ot:()=>otApprSheet(),attfix:attFixApprSheet,incr:()=>incSheet(),bulk:bkSheet,payroll:payrollSheet,notice:noticesSheet,warn:warningsSheet,exit:exitsSheet,holi:holidaysSheet,shift:shiftsSheet,rec:recruitSheet,policy:policiesSheet,loan:loansSheet,roster:rosterSheet,req:requestsSheet,taxc:taxCertSheet,attset:attSettingsSheet,branch:branchesSheet,dept:deptsSheet,jd:jdListSheet,hperm:hrPermSheet,bio:bioImportSheet,org:orgChartSheet,audit:auditSheet,ai:hrAssistant,aiins:aiInsightsSheet,ailet:aiLetterSheet,onb:onboardingSheet,rev:reviewsSheet,train:trainingSheet,letter:lettersSheet,rep:hrReportsSheet}[k]||(()=>{}))(); }
+function openHrTool(k){ ({a_cmp:()=>{ cmpF='all'; setTab('cmp'); },a_fleet:fleetSheet,a_fac:facSheet,a_sec:secSheet,a_store:storeSheet,a_pantry:pantrySheet,a_ctr:()=>ctrSheet(),a_gp:()=>gpListSheet(),a_util:utilSheet,a_cafe:cafeSheet,a_room:roomSheet,a_mail:mailSheet,a_travel:()=>trDeskSheet(),my_mail:myMailSheet,plan_me:()=>planSheet(),super:superPage,a_bills:()=>setTab('bills'),a_purchase:()=>procSheet(),a_assets:assetSheet,a_vendors:vendorSheet,a_adv:advSheet,a_team:()=>setTab('team'),a_rep:()=>repHub(),a_act:activitySheet,a_cmpset:cmpSettingsSheet,a_perm:aPermSheet,a_co:coProfileSheet,empatt:()=>empAttSheet(),ot:()=>otApprSheet(),attfix:attFixApprSheet,incr:()=>incSheet(),bulk:bkSheet,payroll:payrollSheet,notice:noticesSheet,warn:warningsSheet,exit:exitsSheet,holi:holidaysSheet,shift:shiftsSheet,rec:recruitSheet,policy:policiesSheet,loan:loansSheet,roster:rosterSheet,req:requestsSheet,taxc:taxCertSheet,attset:attSettingsSheet,branch:branchesSheet,dept:deptsSheet,jd:jdListSheet,hperm:hrPermSheet,bio:bioImportSheet,org:orgChartSheet,audit:auditSheet,ai:hrAssistant,aiins:aiInsightsSheet,ailet:aiLetterSheet,onb:onboardingSheet,rev:reviewsSheet,train:trainingSheet,letter:lettersSheet,rep:hrReportsSheet}[k]||finTool(k)||(()=>{}))(); }
 
 /* ---------- Holidays + weekly off ---------- */
 function holidaysSheet(){
@@ -3414,22 +3431,6 @@ function pwSetView(next){
     try{ await auth.currentUser.updatePassword(a); await db.collection('users').doc(user.uid).set({mustChange:false},{merge:true}); toast(t('pwSaved')); next(); }
     catch(e){ console.error(e); g.disabled=false; if(e&&e.code==='auth/requires-recent-login'){ signOut(); return; } err(auErr(e)); } };
 }
-function finHomeView(){
-  const w=walletOf(user.uid); const m=curMonth();
-  const monthExp=exps.filter(x=>x.status==='approved'&&String(x.date||'').startsWith(m));
-  const spent=monthExp.reduce((s,x)=>s+(+x.amt||0),0);
-  const pendReq=freqs.filter(r=>r.status==='pending');
-  const admins=members.filter(x=>x.role==='admin'&&x.active!==false);
-  const byDept=sumBy(monthExp,x=>x.dept).slice(0,5);
-  return `${attCardHTML()}${planBan()}${prFor().length?`<button class="alert" id="goPay">💳 ${esc(t('prPayBan',prFor().length))} ›</button>`:''}<div class="card wallet"><small>${t('coAcctBal')} · ${rName(me)}</small><div class="big">${fmt(w.bal)}</div>
-   <div class="trio"><div><small>${t('received')}</small><b>${fmt(w.rec)}</b></div><div><small>${t('released')}</small><b>${fmt(w.giv)}</b></div><div><small>${t('coSpendM')}</small><b>${fmt(spent)}</b></div><div><small>${t('pendReq')}</small><b>${pendReq.length}</b></div></div></div>
-   <div class="qa">${isFinHead()?`<button id="qaFAdd"><span>${IC.plus}</span>${esc(t('qaAddCo'))}</button><button id="qaFRel"><span>${IC.send}</span>${esc(t('release'))}</button>`:`<button id="qaExp"><span>${IC.plus}</span>${esc(t('qaExp'))}</button><button id="qaMine"><span>${IC.exp}</span>${esc(t('tExp'))}</button>`}<button id="qaFReq"><span>${IC.req}</span>${esc(t('tReq'))}</button><button id="qaFRep"><span>${IC.chart}</span>${esc(t('reports'))}</button></div>
-   ${pendReq.length?`<button class="alert" id="goReq">💳 ${esc(t('reqN',pendReq.length))} ›</button>`:''}
-   ${canBills()&&billAlerts().length?`<button class="alert" id="goBills">📅 ${esc(t('billsDue',billAlerts().length))} ›</button>`:''}
-   <h3>${t('adminHeads')}</h3><div class="card">${admins.length?admins.map(a=>{ const aw=walletOf(a.uid); return `<div class="row"><div class="av">${esc(initials(a.name))}</div><div class="mid"><b>${esc(a.name)}</b><small>${t('balance')} ${fmt(aw.bal)} · ${t('spent')} ${fmt(aw.sp)}</small></div>${isFinHead()?`<button class="btn sm gold" data-rel="${esc(a.uid)}">${t('release')}</button>`:''}</div>`; }).join(''):`<div class="empty">${t('noAdminYet')}</div>`}</div>
-   <h3>${t('byDept')} · ${esc(m)}</h3><div class="card">${byDept.length?byDept.map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(k)}</b></div><div class="amt">${fmt(v)}</div></div>`).join(''):`<div class="empty">${t('noData')}</div>`}</div>
-   <h3>${t('recent')}</h3><div class="card">${funds.slice(0,10).map(f=>`<div class="row"><div class="mid"><b>${esc(nameOf(f.from))} → ${esc(nameOf(f.to))}</b><small>${esc(f.date||'')}${f.note?' · '+esc(f.note):''}</small></div><div class="amt">${fmt(f.amt)}</div></div>`).join('')||`<div class="empty">${t('noMoves')}</div>`}</div>`;
-}
 function reqView(){
   const pend=freqs.filter(r=>r.status==='pending'), done=freqs.filter(r=>r.status!=='pending');
   const row=(r,act)=>`<div class="row"><div class="mid"><b>${esc(nameOf(r.by))} · ${fmt(r.amt)}</b><small>${[r.note,r.date,r.status==='rejected'?r.reason:''].filter(Boolean).map(esc).join(' · ')}</small></div>${act&&isFinHead()?`<button class="btn sm" data-frr="${esc(r.id)}">✕</button><button class="btn sm gold" data-fra="${esc(r.id)}">✓ ${t('approve')}</button>`:`<span class="st st-${r.status}">${t(r.status)}</span>`}</div>`;
@@ -3509,14 +3510,14 @@ function coView(){
 let secArr=false;
 const secKey=h=>h.textContent.replace(/[+−]/g,'').replace(/\(\d+\)/g,'').replace(/·.*$/,'').trim().toLowerCase();
 function foldHome(){
-  if(tab!=='home'||!(isHR()||root.querySelector('[data-admhome]'))) return; const w=root.querySelector('.wrap'); if(!w) return;
+  if(tab!=='home'||!(isHR()||root.querySelector('[data-admhome]')||root.querySelector('[data-finhome]'))) return; const FH=!!root.querySelector('[data-finhome]'); const w=root.querySelector('.wrap'); if(!w) return;
   let st={}; try{ st=JSON.parse(localStorage.getItem('zb:fold')||'{}'); }catch(_){}
   /* group sections: each H3 + the nodes after it */
   const kids=[...w.children]; const first=kids.findIndex(x=>x.tagName==='H3'); if(first<0) return;
   const groups=[]; let cur=null; kids.slice(first).forEach(x=>{ if(x.tagName==='H3'){ cur={h:x,key:secKey(x),body:[]}; groups.push(cur); } else if(cur) cur.body.push(x); });
   /* order: saved order, else default */
-  const okey='zb:secord:'+(isHR()?'hr':'adm')+':'+user.uid; let ord=[]; try{ ord=JSON.parse(localStorage.getItem(okey)||'[]'); }catch(_){}
-  const def=(isHR()?['hrTools','deptBoard','heads','whoIn','recentJoin']:['admTools']).map(k=>String(t(k)).toLowerCase());
+  const okey='zb:secord:'+(isHR()?'hr':FH?'fin':'adm')+':'+user.uid; let ord=[]; try{ ord=JSON.parse(localStorage.getItem(okey)||'[]'); }catch(_){}
+  const def=(isHR()?['hrTools','deptBoard','heads','whoIn','recentJoin']:FH?['fTools','fDueWeek']:['admTools']).map(k=>String(t(k)).toLowerCase());
   const rank=g=>{ const i=ord.indexOf(g.key); if(i>=0) return i; const d=def.findIndex(x=>g.key.startsWith(x)); return d>=0?100+d:200+groups.indexOf(g); };
   const sorted=groups.slice().sort((x,y)=>rank(x)-rank(y));
   const tail=kids[kids.length-1].nextSibling; sorted.forEach(g=>{ w.appendChild(g.h); g.body.forEach(n=>w.appendChild(n)); });
@@ -3602,6 +3603,7 @@ function bind(){
   root.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ cmpF=b.dataset.cf; render(); });
   root.querySelectorAll('[data-cdf]').forEach(b=>b.onclick=()=>{ cmpDF=b.dataset.cdf; render(); });
   root.querySelectorAll('[data-gocmp]').forEach(b=>b.onclick=()=>{ cmpF=b.dataset.gocmp||'all'; setTab('cmp'); });
+  root.querySelectorAll('[data-fpf]').forEach(b=>b.onclick=()=>finPaySheet(b.dataset.fpf)); root.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>finPayItem(b.dataset.fq)); root.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>fpDetail(b.dataset.fp));
   root.querySelectorAll('[data-adp]').forEach(b=>b.onclick=admPresentSheet); { const gp=root.querySelector('#goPay'); if(gp) gp.onclick=()=>procSheet('mine'); } { const gv=root.querySelector('#goVr'); if(gv) gv.onclick=()=>vrListSheet('pending'); }
   root.querySelectorAll('[data-invrole]').forEach(b=>b.onclick=()=>inviteSheet(b.dataset.invrole));
   root.querySelectorAll('[data-asg]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); cmpDetail(b.dataset.asg); });
@@ -3613,7 +3615,7 @@ function bind(){
   const ab=$('#addBill'); if(ab) ab.onclick=()=>billSheet();
   root.querySelectorAll('[data-billedit]').forEach(b=>b.onclick=()=>billSheet(b.dataset.billedit));
   root.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>paySheet(b.dataset.pay));
-  root.querySelectorAll('[data-hub]').forEach(b=>b.onclick=()=>({reports:()=>canRep()?repHub():reportSheet(),vendors:vendorSheet,advances:advSheet,closing:closingSheet,activity:activitySheet,fleet:fleetSheet,purchase:purchaseSheet,assets:assetSheet,limits:limitSheet})[b.dataset.hub]());
+  root.querySelectorAll('[data-hub]').forEach(b=>b.onclick=()=>({reports:()=>canRep()?repHub():reportSheet(),vendors:vendorSheet,advances:advSheet,closing:closeSheet,activity:activitySheet,fleet:fleetSheet,purchase:purchaseSheet,assets:assetSheet,limits:limitSheet})[b.dataset.hub]());
   const rs=$('#rSave'); if(rs) rs.onclick=async()=>{ try{ await db.collection('companies').doc(cid).update({receiptMin:Math.max(0,Math.round(+$('#rMin').value||0))}); toast(t('saved')); }catch(e){ toast(t('noPerm')); } };
 }
 const rMin=()=>co&&co.receiptMin!=null?+co.receiptMin:1000;
@@ -4832,7 +4834,7 @@ function prSheet(id){
         try{ const bt=db.batch(); const tt=ts(); I.filter(x=>x.recv>0).forEach(x=>{ const si=storeitems.find(s=>s.id===x.id); if(si){ bt.update(CC2().collection('storeitems').doc(x.id),{qty:(+si.qty||0)+x.recv}); bt.set(CC2().collection('storelog').doc(),{item:x.id,name:x.name,kind:'in',qty:x.recv,cost:0,vendor:(qs[r.chosen]||{}).vendor||'',bill:sh.querySelector('#gB').value.trim(),pr:r.id,date:today(),ts:tt,by:user.uid,byName:me.name||''}); } });
           bt.update(CC2().collection('prq').doc(r.id),{status:'received',items:I,billAmt:amt,billNo:sh.querySelector('#gB').value.trim(),grnNote:note,billPhoto:bill,grnBy:user.uid,grnAt:tt,log:lg('received')}); await bt.commit(); audit('purchase','',(r.no||'')+' received'); close(); toast(t('prGrnOk')); }catch(e){ console.error(e); gg.disabled=false; toast(t('noPerm')); } }; }
     const yg=sh.querySelector('#yGo'); if(yg) yg.onclick=()=>{ const a=Math.round(+sh.querySelector('#yA').value||0), ref=sh.querySelector('#yR').value.trim(), d=sh.querySelector('#yD').value; let bad=false; if(!(a>0)){ sh.querySelector('#yA').classList.add('aeBad'); bad=true; } if(!ref){ sh.querySelector('#yR').classList.add('aeBad'); bad=true; } if(!d) bad=true; if(bad){ toast(t('fillAll')); return; }
-      up({status:'paid',payAmt:a,payMethod:sh.querySelector('#yM').value,payRef:ref,payDate:d,paidBy:user.uid,paidAt:ts(),log:lg('paid')},t('prPaidOk')); };
+      const q0=(qs[r.chosen]||{}), need=finCfg().lim&&!finAppr()&&a>finCfg().lim; if(finClosed(d.slice(0,7))){ toast(t('monthClosed')); return; } yg.disabled=true; finRecord({k:'po',id:r.id,sid:'po:'+r.id},{src:'po',sid:'po:'+r.id,ref,method:sh.querySelector('#yM').value,date:d,ym:d.slice(0,7),note:'',photo:'',amt:a,title:(r.poNo||'PO')+' · '+(q0.vendor||''),party:q0.vendor||'',dept:r.dept||'',cat:'vendor'},need?'approval':'paid',(fpays.find(p=>p.sid==='po:'+r.id&&p.status==='approved'))).then(()=>{ close(); toast(need?t('fSentAppr'):t('prPaidOk')); }).catch(e=>{ console.error(e); yg.disabled=false; toast(t('noPerm')); }); };
     const xc=sh.querySelector('#xC'); if(xc) xc.onclick=()=>{ if(!confirm(t('prCancelQ'))) return; up({status:'cancelled',log:lg('cancelled')}); };
     const xp=sh.querySelector('#xPO'); if(xp) xp.onclick=()=>{ const q=qs[r.chosen]||{}; printDoc(r.poNo,`${coTop('Purchase Order · '+r.poNo+' · '+(r.poDate||''))}<p><b>Vendor:</b> ${esc(q.vendor||'')}</p><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="border:1px solid #ddd;padding:6px;text-align:left">Item</th><th style="border:1px solid #ddd;padding:6px">Qty</th></tr>${(r.items||[]).map(x=>`<tr><td style="border:1px solid #ddd;padding:6px">${esc(x.name)}</td><td style="border:1px solid #ddd;padding:6px;text-align:center">${x.ok!=null?x.ok:x.qty} ${esc(x.unit||'')}</td></tr>`).join('')}</table><p style="margin-top:12px"><b>Total:</b> ${fmt(q.amt||0)}</p><p>PR: ${esc(r.no||'')} · Approved by ${esc(nameOf(r.apprBy))}</p>`); };
   });
@@ -4941,7 +4943,7 @@ function rpAIPrompt(kind,F,parts){ const per=rpLabel(F.from,F.to)+(F.dept?', dep
   const data=parts.map(([h,R])=>rpCtx(h,R,kind!=='memo')).join('\n');
   const role=(parts[0]&&parts[0][1]&&parts[0][1].role)||'senior corporate administration consultant';
   return kind==='memo'?`You are writing a one-page monthly administration memo from the Admin Head to the CEO of ${co.name||'the company'} for ${per}.\n${aiLangHint()}\nUse ONLY the numbers in DATA. Never invent numbers, names or causes that are not supported. If a module has no records, say so in one short line.\nSections, in this order, each with a bold heading:\n**Summary** (3 lines)\n**Cost** (fleet, maintenance, procurement, expenses)\n**Service performance** (complaints, preventive maintenance, store, pantry)\n**Security**\n**Risks needing a decision** (from the warnings)\n**Plan for next month** (4 to 5 bullets with owner)\nProfessional business tone, under 350 words. No greeting and no signature.\n\nDATA:\n${data}`
-   :`You are a ${role} reviewing the "${parts[0][0]}" report of ${co.name||'the company'} for ${per}.\n${aiLangHint()}\nWrite for the ${role.includes('HR')?'HR Manager':'Admin Head'}. Use ONLY the numbers in DATA; never invent numbers. Name the exact vehicle, asset, department, vendor or person where the data points to it.\nSections, each with a bold heading:\n**Overall** (2 lines)\n**Going well** (2 to 3 bullets)\n**Problems and likely causes** (bullets; say "likely" when it is a guess)\n**Actions this week** (3 to 5 numbered, specific actions, each with who should do it)\nUnder 230 words. If the data is too little to judge, say so plainly.\n\nDATA:\n${data}`; }
+   :`You are a ${role} reviewing the "${parts[0][0]}" report of ${co.name||'the company'} for ${per}.\n${aiLangHint()}\nWrite for the ${role.includes('HR')?'HR Manager':role.includes('finance')?'Finance Head':'Admin Head'}. Use ONLY the numbers in DATA; never invent numbers. Name the exact vehicle, asset, department, vendor or person where the data points to it.\nSections, each with a bold heading:\n**Overall** (2 lines)\n**Going well** (2 to 3 bullets)\n**Problems and likely causes** (bullets; say "likely" when it is a guess)\n**Actions this week** (3 to 5 numbered, specific actions, each with who should do it)\nUnder 230 words. If the data is too little to judge, say so plainly.\n\nDATA:\n${data}`; }
 const rpNm=u=>((members.find(m=>m.uid===u)||{}).name)||nameOf(u);
 async function rpGet(col,F,field){ const C=db.collection('companies').doc(cid).collection(col);
   try{ const q=field==='at'?C.where('at','>=',new Date(F.from+'T00:00:00').getTime()).where('at','<=',new Date(F.to+'T23:59:59').getTime()):C.where(field||'date','>=',F.from).where(field||'date','<=',F.to);
@@ -6178,6 +6180,535 @@ function deEmoji(node){ try{
 }catch(e){} }
 (function(){ const go=()=>{ deEmoji(document.body); new MutationObserver(M=>M.forEach(r=>{ r.addedNodes.forEach(deEmoji); if(r.type==='characterData') deEmoji(r.target); })).observe(document.body,{childList:true,subtree:true,characterData:true}); };
   if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); })();
+
+Object.assign(LU,{"notebook-text": "<path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <path d=\"M9.5 8h5\" /> <path d=\"M9.5 12H16\" /> <path d=\"M9.5 16H14\" />", "banknote-arrow-up": "<path d=\"M12 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5\" /> <path d=\"M18 12h.01\" /> <path d=\"M19 22v-6\" /> <path d=\"m22 19-3-3-3 3\" /> <path d=\"M6 12h.01\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "banknote-arrow-down": "<path d=\"M12 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5\" /> <path d=\"m16 19 3 3 3-3\" /> <path d=\"M18 12h.01\" /> <path d=\"M19 16v6\" /> <path d=\"M6 12h.01\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "minus": "<path d=\"M5 12h14\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "wallet-cards": "<path d=\"M3 11h3.75a2 2 0 0 1 1.6.8l.45.6a4 4 0 0 0 6.4 0l.45-.6a2 2 0 0 1 1.6-.8H21\" /> <path d=\"M3 7h18\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />"});
+/* ===== Finance: desk, payments, vendor ledger, petty cash, budget, closing ===== */
+let fpays=[], vbills=[], pcash=[], fbud={}, fcloses=[], payF=[];
+const finU=()=>!!me&&(isFin()||me.role==='finance'||(canManage()&&!hasFin()));
+const finAppr=()=>!!me&&(canManage()||(co&&co.ownerUid===user.uid));
+const finCfg=()=>Object.assign({lim:0,pcFloat:0,terms:30},(co&&co.finCfg)||{});
+const FPC=c=>CC2().collection(c);
+const ymLast=()=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+const ymPrev=ym=>{ const [y,m]=ym.split('-').map(Number); const d=new Date(y,m-2,1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+const ymEnd=ym=>{ const [y,m]=ym.split('-').map(Number); return ym+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0'); };
+const ymLbl=ym=>{ const [y,m]=String(ym||'').split('-').map(Number); return y?new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):''; };
+const vKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const FIN_SRC={po:'shopping-cart',bill:'zap',pay:'users',vb:'receipt',tr:'plane',tra:'plane',man:'banknote'};
+const FIN_M=['bank','cash','cheque','online'];
+const FIN_CAT=['rent','tax','utility','salary','vendor','travel','repair','other'];
+const PC_HEAD=['refresh','stationery','transport','repair','courier','cleaning','misc'];
+const fSrcIco=k=>`<span class="fsrc fs-${k}">${ICS(LU[FIN_SRC[k]]||LU.banknote)}</span>`;
+function startFin(C){
+  if(!(finU()||finAppr())) return;
+  const W=(c,f)=>unsubs.push(C.collection(c).onSnapshot(qs=>{ f(qs.docs.map(d=>({id:d.id,...d.data()}))); render(); },()=>{}));
+  W('fpay',x=>fpays=x.sort((a,b)=>(b.at||0)-(a.at||0)));
+  W('vbills',x=>vbills=x.sort((a,b)=>String(b.date).localeCompare(a.date)));
+  W('pcash',x=>pcash=x.sort((a,b)=>String(b.date).localeCompare(a.date)||(b.ts||0)-(a.ts||0)));
+  W('fbudget',x=>{ fbud={}; x.forEach(d=>fbud[d.id]=d); });
+  W('fclose',x=>fcloses=x.sort((a,b)=>String(b.id).localeCompare(a.id)));
+  if(finU()) unsubs.push(C.collection('payroll').where('status','in',['final','paid']).onSnapshot(qs=>{ payF=qs.docs.map(d=>({id:d.id,...d.data()})); render(); },()=>{}));
+}
+/* ---------- what the company has to pay ---------- */
+const fpBySid=()=>{ const m={}; fpays.forEach(p=>{ if(p.status==='rejected') return; (m[p.sid]=m[p.sid]||[]).push(p); }); return m; };
+function finQueue(){
+  const Q=[], S=fpBySid(), C=finCfg();
+  const st=sid=>{ const L=(S[sid]||[]).filter(p=>p.status!=='paid'); return L.length?L[0]:null; };
+  const push=o=>{ const p=st(o.sid); if(o.amt>0) Q.push({...o,fp:p,state:p?p.status:'due'}); };
+  prq.filter(r=>r.status==='received').forEach(r=>{ const q=(r.quotes||[])[r.chosen]||{}; const d=r.grnDate||(r.grnAt?ymd(r.grnAt):today()); const v=vendors.find(x=>vKey(x.name)===vKey(q.vendor))||{};
+    push({k:'po',sid:'po:'+r.id,id:r.id,title:(r.poNo||r.no||'PO')+' · '+(q.vendor||''),party:q.vendor||'',dept:r.dept||'',amt:+r.billAmt||+q.amt||0,due:addDays(d,+v.terms||C.terms),date:d}); });
+  bills.forEach(b=>{ const d=billDue(b); if(!d||d.paid||!(+b.amt)) return; if(b.kind==='renewal'&&d.days>30) return; if(b.kind!=='renewal'&&d.days>10) return;
+    const ym=b.kind==='renewal'?(b.dueDate||''):curMonth(); push({k:'bill',sid:'bill:'+b.id+':'+ym,id:b.id,ym,title:b.name+(b.kind==='renewal'?'':' · '+ymLbl(curMonth())),party:b.vendor?vendorName(b.vendor):b.name,dept:b.dept||'',amt:+b.amt,due:d.date,date:d.date}); });
+  const PM={}; payF.filter(p=>p.status==='final').forEach(p=>{ (PM[p.month]=PM[p.month]||[]).push(p); });
+  Object.entries(PM).forEach(([ym,L])=>{ const split={}; L.forEach(p=>{ const dp=((members.find(m=>m.uid===p.uid)||{}).dept)||'—'; split[dp]=(split[dp]||0)+R0(p.net); });
+    push({k:'pay',sid:'pay:'+ym,id:ym,ym,title:t('fqPayroll',ymLbl(ym)),party:t('fqStaffN',L.length),dept:'',split,amt:L.reduce((a,p)=>a+R0(p.net),0),due:addDays(ymEnd(ym),5),date:ymEnd(ym),n:L.length}); });
+  vbills.filter(v=>v.status!=='paid'&&v.status!=='void').forEach(v=>push({k:'vb',sid:'vb:'+v.id,id:v.id,title:v.vname+(v.billNo?' · #'+v.billNo:''),party:v.vname,dept:v.dept||'',amt:R0(v.amt)-R0(v.paid),due:v.due||v.date,date:v.date,part:R0(v.paid)>0}));
+  travel.filter(r=>['booked','done'].includes(r.status)&&+r.cost>0).forEach(r=>{ if((S['tr:'+r.id]||[]).some(p=>p.status==='paid')) return; push({k:'tr',sid:'tr:'+r.id,id:r.id,title:(r.no||'')+' · '+r.from+' → '+r.to,party:r.bookNote||t('fqTravelAg'),dept:r.dept||'',amt:+r.cost,due:r.depart||r.date,date:r.date}); });
+  travel.filter(r=>['approved','booked'].includes(r.status)&&+r.adv>0).forEach(r=>{ if((S['tra:'+r.id]||[]).some(p=>p.status==='paid')) return; push({k:'tra',sid:'tra:'+r.id,id:r.id,title:t('fqAdv',r.byName||''),party:r.byName||'',payee:r.by,dept:r.dept||'',amt:+r.adv,due:addDays(r.depart||today(),-1),date:r.date}); });
+  fpays.filter(p=>p.src==='man'&&['approval','approved'].includes(p.status)).forEach(p=>Q.push({k:'man',sid:p.sid,id:p.id,title:p.title||t('fc_'+(p.cat||'other')),party:p.party||'',dept:p.dept||'',amt:+p.amt,due:p.date,date:p.date,fp:p,state:p.status}));
+  return Q.map(x=>({...x,days:daysBetween(today(),x.due||today())})).sort((a,b)=>(a.state==='approved'?-1:0)-(b.state==='approved'?-1:0)||a.days-b.days);
+}
+const fqDue=()=>finQueue().filter(x=>x.state!=='approval');
+const fqLate=()=>finQueue().filter(x=>x.state!=='approval'&&x.days<0);
+const fpAppr=()=>fpays.filter(p=>p.status==='approval');
+const fpReady=()=>fpays.filter(p=>p.status==='approved');
+/* ---------- spend, balance ---------- */
+function finSpend(ym,dept){
+  const I=[]; const add=(date,dp,amt,src,title)=>{ if(String(date).slice(0,7)!==ym||!(amt>0)) return; if(dept&&dp!==dept) return; I.push({date,dept:dp||t('fUnassigned'),amt:R0(amt),src,title}); };
+  exps.filter(x=>x.status==='approved').forEach(x=>add(x.date,x.dept,+x.amt,'exp',x.note||t('fsExp')));
+  fpays.filter(p=>p.status==='paid').forEach(p=>{ if(p.split&&Object.keys(p.split).length){ Object.entries(p.split).forEach(([d,a])=>add(p.date,d,+a,p.src,p.title)); } else add(p.date,p.dept,+p.amt,p.src,p.title); });
+  pcash.filter(x=>x.kind==='out').forEach(x=>add(x.date,x.dept,+x.amt,'pc',x.note||t('pch_'+(x.head||'misc'))));
+  const S=new Set(fpays.map(p=>p.sid)); prq.filter(r=>r.status==='paid'&&!S.has('po:'+r.id)).forEach(r=>add(r.payDate||r.paidDate||'',r.dept,+r.payAmt||+r.billAmt||0,'po',(r.poNo||'PO')));
+  const byDept={}; I.forEach(x=>byDept[x.dept]=(byDept[x.dept]||0)+x.amt);
+  return {total:I.reduce((a,x)=>a+x.amt,0),byDept,items:I.sort((a,b)=>String(b.date).localeCompare(a.date))};
+}
+const finUsers=()=>{ const F=members.filter(m=>['fin','fteam'].includes(m.role)&&m.active!==false); return F.length?F:members.filter(m=>m.role==='admin'&&m.active!==false); };
+function finBal(){ const U=finUsers().map(m=>m.uid); const w=U.reduce((a,u)=>a+walletOf(u).bal,0); const paid=fpays.filter(p=>p.status==='paid'&&p.method!=='pc').reduce((a,p)=>a+R0(p.amt),0); const tu=pcash.filter(x=>x.kind==='in'&&x.from==='acct').reduce((a,x)=>a+R0(x.amt),0); return w-paid-tu; }
+const pcBal=()=>pcash.reduce((a,x)=>a+(x.kind==='in'?R0(x.amt):x.kind==='out'?-R0(x.amt):x.kind==='adj'?R0(x.amt):0),0);
+const pcLastCount=()=>pcash.find(x=>x.kind==='count');
+const budOf=ym=>(fbud[ym]&&fbud[ym].d)||{};
+const budOver=ym=>{ const B=budOf(ym), S=finSpend(ym).byDept; return Object.keys(B).filter(d=>+B[d]>0&&(S[d]||0)>=+B[d]*.8).map(d=>({d,b:+B[d],s:S[d]||0,p:Math.round((S[d]||0)*100/+B[d])})).sort((a,b)=>b.p-a.p); };
+const finClosed=ym=>!!co.closedUntil&&ym<=co.closedUntil;
+/* ---------- home ---------- */
+function finHomeView(){
+  const m=curMonth(), Q=finQueue(), D=Q.filter(x=>x.state!=='approval'), L=D.filter(x=>x.days<0), sp=finSpend(m), pendReq=freqs.filter(r=>r.status==='pending');
+  const tiles=[['b',t('fBank'),fmt(finBal()),'#12B76A','data-hrt="f_addco"'],['p',t('fToPay'),fmt(D.reduce((a,x)=>a+x.amt,0)),'#5B8DEF','data-hrt="f_pay"'],['l',t('fOverdue'),L.length,'#F04438','data-fpf="late"'],['s',t('fSpentM'),fmt(sp.total),'#9E77ED','data-hrt="f_budget"']];
+  const ov=budOver(m).filter(x=>x.p>100), ready=fpReady(), apprW=fpAppr(), lm=ymLast(), lmOpen=!finClosed(lm)&&new Date().getDate()>=7;
+  const cnt=pcLastCount(), pcStale=pcash.length&&(!cnt||daysBetween(cnt.date,today())>31);
+  const due7=D.filter(x=>x.days<=7).slice(0,6);
+  const B=budOf(m), bd=Object.keys({...B,...sp.byDept}).map(d=>({d,b:+B[d]||0,s:sp.byDept[d]||0})).sort((a,b)=>(b.b?b.s/b.b:0)-(a.b?a.s/a.b:0)||b.s-a.s).slice(0,6);
+  const admins=members.filter(x=>x.role==='admin'&&x.active!==false);
+  return `<div data-finhome hidden></div>${L.length?`<button class="alert" data-fpf="late" style="margin-top:0;margin-bottom:12px;border-color:#F04438">🚨 ${esc(t('fLateBan',L.length,fmt(L.reduce((a,x)=>a+x.amt,0))))} ›</button>`:''}${attCardHTML()}${planBan()}
+   <div class="card wallet hrp hrp-sm"><div class="trio hrp-k">${tiles.map(([k,l,n,c,at])=>`<button class="hrp-t" ${at}><small><i style="background:${c}"></i>${esc(l)}</small><b>${n}</b><span>›</span></button>`).join('')}</div></div>
+   ${ready.length?`<button class="alert" data-fpf="approved">✅ ${esc(t('fReadyBan',ready.length))} ›</button>`:''}
+   ${apprW.length?`<button class="alert" ${finAppr()?'data-hrt="f_appr"':'data-fpf="approval"'}>⏳ ${esc(t(finAppr()?'fApprBan':'fApprWait',apprW.length))} ›</button>`:''}
+   ${pendReq.length?`<button class="alert" id="goReq">💳 ${esc(t('reqN',pendReq.length))} ›</button>`:''}
+   ${prFor().length?`<button class="alert" data-fpf="po">🛒 ${esc(t('prPayBan',prFor().length))} ›</button>`:''}
+   ${ov.length?`<button class="alert" data-hrt="f_budget" style="border-color:#F04438">📊 ${esc(t('fBudBan',ov.length,ov[0].d))} ›</button>`:''}
+   ${pcStale?`<button class="alert" data-hrt="f_petty">💰 ${esc(t('fPcBan'))} ›</button>`:''}
+   ${lmOpen?`<button class="alert" data-hrt="f_close">🔒 ${esc(t('fCloseBan',ymLbl(lm)))} ›</button>`:''}
+   ${finToolsHTML()}
+   <h3>${t('fDueWeek')}</h3><div class="card">${due7.length?due7.map(fqRow).join('')+(D.length>due7.length?`<div class="row" data-hrt="f_pay" style="cursor:pointer;justify-content:center"><b style="color:var(--goldd)">${t('fSeeAll',D.length)} ›</b></div>`:''):`<div class="empty">${ICS(LU['circle-check'])} ${t('fNothingDue')}</div>`}</div>
+   <h3>${t('fBudget')} · ${esc(ymLbl(m))}</h3><div class="card" data-hrt="f_budget" style="cursor:pointer">${bd.length?bd.map(budBar).join(''):`<div class="empty">${t('fNoBud')}</div>`}</div>
+   <h3>${t('adminHeads')}</h3><div class="card">${admins.length?admins.map(a=>{ const aw=walletOf(a.uid); return `<div class="row"><div class="av">${esc(initials(a.name))}</div><div class="mid"><b>${esc(a.name)}</b><small>${t('balance')} ${fmt(aw.bal)} · ${t('spent')} ${fmt(aw.sp)}</small></div>${isFinHead()?`<button class="btn sm gold" data-rel="${esc(a.uid)}">${t('release')}</button>`:''}</div>`; }).join(''):`<div class="empty">${t('noAdminYet')}</div>`}</div>
+   <h3>${t('fRecentPay')}</h3><div class="card">${fpays.filter(p=>p.status==='paid').slice(0,8).map(fpRow).join('')||`<div class="empty">${t('fNoPay')}</div>`}</div>`;
+}
+function finToolsHTML(noArr){
+  const Q=finQueue();
+  const T=[['f_pay',t('fPayT'),Q.filter(x=>x.state!=='approval'&&x.days<=7).length],...(isFin()?[['f_req',t('tReq'),freqs.filter(r=>r.status==='pending').length]]:[]),['f_vend',t('fVendT'),vbills.filter(v=>v.status!=='paid'&&v.status!=='void'&&(v.due||v.date)<today()).length],['f_petty',t('fPcT')],['f_budget',t('fBudget'),budOver(curMonth()).filter(x=>x.p>100).length],['f_close',t('fCloseT')],...(canBills()?[['a_bills',t('tBills'),billAlerts().length]]:[]),...(isFin()?[['f_exp',t('tExp')]]:[]),
+    ...(canCoFunds()?[['f_addco',t('addCoFunds')]]:[]),...(isFinHead()?[['f_rel',t('release')]]:[]),['f_rep',t('fRepT')],['f_ai',t('fAiT')],['a_vendors',t('vendors')],...(finAppr()?[['f_appr',t('fApprT'),fpAppr().length]]:[]),...(isFinHead()||canManage()?[['f_set',t('fSetT')]]:[]),['a_act',t('activity')]];
+  if(noArr) return `<div class="hrt">${T.map(([k,l,n])=>`<button data-hrt="${k}">${ico(k)}${esc(l)}${n?`<i class="nb" style="position:absolute;top:6px;right:8px;left:auto">${n}</i>`:''}</button>`).join('')}</div>`;
+  let ord=[]; try{ ord=JSON.parse(localStorage.getItem('zb:hrt:'+user.uid)||'[]'); }catch(_){}
+  const T2=T.slice().sort((a,b)=>{ const ia=ord.indexOf(a[0]), ib=ord.indexOf(b[0]); return (ia<0?999+T.indexOf(a):ia)-(ib<0?999+T.indexOf(b):ib); });
+  return `<h3>${t('fTools')}</h3><div class="hrt-bar">${hrtArr?`<span class="muted">${t('hrtHint')}</span><button class="btn sm" id="hrtRst">${t('hrtReset')}</button><button class="btn sm gold" id="hrtArr">✓ ${t('hrtDone')}</button>`:`<button class="btn sm" id="hrtArr">${ICS(LU['arrow-up-down'])} ${t('hrtArrange')}</button>`}</div><div class="hrt${hrtArr?' arr':''}">${T2.map(([k,l,n])=>`<button data-hrt="${k}">${ico(k)}${esc(l)}${n?`<i class="nb" style="position:absolute;top:6px;right:8px;left:auto">${n}</i>`:''}</button>`).join('')}</div>`;
+}
+const fDueLbl=x=>x.state==='approved'?`<span class="ist ist-done">${t('fsReady')}</span>`:x.state==='approval'?`<span class="ist ist-taken">${t('fsAppr')}</span>`:x.days<0?`<span class="ist ist-late">${esc(t('fLateD',-x.days))}</span>`:x.days===0?`<span class="ist ist-taken">${t('fToday')}</span>`:`<span class="ist ist-open">${esc(t('fInD',x.days))}</span>`;
+const fqRow=x=>`<div class="row frow" data-fq="${esc(x.sid)}" style="cursor:pointer">${fSrcIco(x.k)}<div class="mid"><b>${esc(x.title)}</b><small>${esc([t('fk_'+x.k),x.dept,x.part?t('fPart'):''].filter(Boolean).join(' · '))}</small></div><div class="fr-r"><b>${fmt(x.amt)}</b>${fDueLbl(x)}</div></div>`;
+const fpRow=p=>`<div class="row frow" data-fp="${esc(p.id)}" style="cursor:pointer">${fSrcIco(p.src)}<div class="mid"><b>${esc(p.title||'')}</b><small>${esc([p.no,rpFD(p.date),t('fm_'+(p.method||'bank')),p.ref].filter(Boolean).join(' · '))}</small></div><div class="fr-r"><b>${fmt(p.amt)}</b>${p.status==='paid'?`<span class="ist ist-done">${t('fsPaid')}</span>`:p.status==='rejected'?`<span class="ist ist-late">${t('fsRej')}</span>`:p.status==='approved'?`<span class="ist ist-done">${t('fsReady')}</span>`:`<span class="ist ist-taken">${t('fsAppr')}</span>`}</div></div>`;
+const budBar=x=>{ const p=x.b?Math.round(x.s*100/x.b):0, c=!x.b?'#98A2B3':p>100?'#F04438':p>=80?'#F79009':'#12B76A'; return `<div class="fbar"><span><b>${esc(x.d)}</b><small>${fmt(x.s)}${x.b?' / '+fmt(x.b):' · '+t('fNoBudSet')}</small></span><i><i style="width:${Math.min(100,x.b?p:0)}%;background:${c}"></i></i><em style="color:${c}">${x.b?p+'%':'—'}</em></div>`; };
+/* ---------- payments queue ---------- */
+function finPaySheet(f0){
+  let f=f0||'due', k='';
+  const draw=()=>{ const Q=finQueue(), D=Q.filter(x=>x.state!=='approval');
+    let L=f==='paid'?[]:f==='approval'?Q.filter(x=>x.state==='approval'):f==='approved'?Q.filter(x=>x.state==='approved'):f==='late'?D.filter(x=>x.days<0):f==='po'?D.filter(x=>x.k==='po'):D;
+    if(k&&f!=='paid') L=L.filter(x=>x.k===k||(k==='tr'&&x.k==='tra'));
+    const P=fpays.filter(p=>p.status==='paid'||p.status==='rejected').filter(p=>!k||p.src===k||(k==='tr'&&p.src==='tra'));
+    const ff=['due','late','approval','paid'];
+    return `<h2>${ico('f_pay')} ${t('fPayT')}</h2>
+     ${flTiles([[t('fToPay'),fmt(D.reduce((a,x)=>a+x.amt,0)),'#5B8DEF','data-fpf2="due"'],[t('fOverdue'),D.filter(x=>x.days<0).length,'#F04438','data-fpf2="late"'],[t('fsAppr'),Q.filter(x=>x.state==='approval').length,'#F79009','data-fpf2="approval"'],[t('fPaidM'),fmt(fpays.filter(p=>p.status==='paid'&&String(p.date).startsWith(curMonth())).reduce((a,p)=>a+R0(p.amt),0)),'#12B76A','data-fpf2="paid"']])}
+     <div class="seg">${ff.map(x=>`<button data-fpf2="${x}" aria-pressed="${f===x||(x==='due'&&['approved','po'].includes(f))}">${t('fpf_'+x)}</button>`).join('')}</div>
+     <div class="chips" style="margin:0 0 12px">${['','po','bill','pay','vb','tr','man'].map(x=>`<button class="chip" data-fpk="${x}" aria-pressed="${k===x}">${x?esc(t('fk_'+x)):t('all')}</button>`).join('')}</div>
+     <div class="card">${f==='paid'?(P.slice(0,80).map(fpRow).join('')||`<div class="empty">${t('fNoPay')}</div>`):(L.map(fqRow).join('')||`<div class="empty" style="padding:22px 12px">${ICS(LU['circle-check'])} ${t('fNothingDue')}</div>`)}</div>
+     <button class="btn gold full" id="fpMan" style="margin-top:12px">${ICS(LU.plus)} ${t('fManNew')}</button>`; };
+  openSheet(draw(),(sh,close)=>{ const bind=()=>{
+      sh.querySelectorAll('[data-fpf2]').forEach(b=>b.onclick=()=>{ f=b.dataset.fpf2; sh.innerHTML=draw(); bind(); });
+      sh.querySelectorAll('[data-fpk]').forEach(b=>b.onclick=()=>{ k=b.dataset.fpk; sh.innerHTML=draw(); bind(); });
+      sh.querySelectorAll('[data-fq]').forEach(r=>r.onclick=()=>{ close(); setTimeout(()=>finPayItem(r.dataset.fq),220); });
+      sh.querySelectorAll('[data-fp]').forEach(r=>r.onclick=()=>{ close(); setTimeout(()=>fpDetail(r.dataset.fp),220); });
+      sh.querySelector('#fpMan').onclick=()=>{ close(); setTimeout(()=>finPayItem(null),220); }; };
+    bind(); });
+}
+function finPayItem(sid){
+  const x=sid?finQueue().find(q=>q.sid===sid):{k:'man',sid:'',amt:0,title:'',party:'',dept:'',state:'due'};
+  if(!x){ toast(t('fGone')); return; }
+  const P=x.fp, man=x.k==='man'&&!P, lim=finCfg().lim, ready=x.state==='approved', wait=x.state==='approval';
+  let photo='', M=(P&&P.method)||(x.k==='tra'?'cash':'bank');
+  const amtV=P?P.amt:x.amt;
+  openSheet(`<h2>${fSrcIco(x.k)} ${esc(man?t('fManNew'):x.title)}</h2>
+   ${man?'':`<p class="muted" style="margin:-6px 0 10px">${esc([t('fk_'+x.k),x.party,x.dept].filter(Boolean).join(' · '))}</p>`}
+   ${man?'':`<div class="card fsum"><div><small>${t(x.k==='vb'&&x.part?'fBalDue':'fAmtDue')}</small><b>${fmt(x.amt)}</b></div><div><small>${t('fDueOn')}</small><b>${esc(rpFD(x.due))}</b></div><div><small>${t('rpStatus')}</small>${fDueLbl(x)}</div></div>`}
+   ${x.k==='pay'&&x.split?`<div class="card" style="padding:6px 16px">${Object.entries(x.split).sort((a,b)=>b[1]-a[1]).map(([d,a])=>`<div class="row"><div class="mid"><b>${esc(d)}</b></div><div class="amt">${fmt(a)}</div></div>`).join('')}</div>`:''}
+   ${P&&P.status==='approved'?`<div class="fnote ok">${ICS(LU['circle-check'])} ${esc(t('fApprBy',P.apName||'',rpFD(ymd(P.apAt||0))))}</div>`:''}
+   ${wait?`<div class="fnote">${ICS(LU.hourglass)} ${esc(t('fWaitAppr',fmt(P.amt),P.byName||''))}</div>${finAppr()?`<div class="rpAct"><button class="btn" id="fpRj" style="color:#D92D20">${t('fReject')}</button><button class="btn gold" id="fpAp">✓ ${t('fApprove')}</button></div>`:''}`:`
+   ${man?`<div class="field"><label for="fT">${t('fPayTo')} *</label><input id="fT" maxlength="60" list="fVl"><datalist id="fVl">${vendors.map(v=>`<option value="${esc(v.name)}">`).join('')}</datalist></div>
+     <div class="rp2"><div class="field"><label for="fC">${t('fCat')}</label><select id="fC">${FIN_CAT.map(c=>`<option value="${c}">${esc(t('fc_'+c))}</option>`).join('')}</select></div><div class="field"><label for="fDp">${t('rpDept')}</label><select id="fDp"><option value="">—</option>${rpAllDepts().map(d=>`<option>${esc(d)}</option>`).join('')}</select></div></div>
+     <div class="field"><label for="fTi">${t('fFor')} *</label><input id="fTi" maxlength="80" placeholder="${esc(t('fForPh'))}"></div>`:''}
+   <div class="rp2"><div class="field"><label for="fA">${t('amount')} *</label><input id="fA" type="number" inputmode="numeric" min="1" value="${amtV||''}" ${x.k==='pay'||ready?'readonly':''}></div><div class="field"><label for="fD">${t('fPayDate')} *</label><input id="fD" type="date" value="${today()}" max="${today()}"></div></div>
+   <div class="field"><label>${t('fMethod')}</label><div class="seg">${FIN_M.map(m=>`<button data-fm="${m}" aria-pressed="${M===m}">${t('fm_'+m)}</button>`).join('')}</div></div>
+   <div class="field"><label for="fR">${t('fRef')} <span id="fRq">${M==='cash'?'':'*'}</span></label><input id="fR" maxlength="40" placeholder="${esc(t('fRefPh'))}" value="${esc((P&&P.ref)||'')}"></div>
+   <div class="field"><label for="fN">${t('note')}</label><input id="fN" maxlength="120" value="${esc((P&&P.note)||'')}"></div>
+   <div class="field"><label>${t('fProof')}</label><button class="btn full" id="fPh" type="button">${ICS(LU.camera)} ${t('fAddProof')}</button><div id="fPv"></div></div>
+   ${lim&&!finAppr()&&!ready?`<p class="muted fl-hint" id="fLimH">${esc(t('fLimHint',fmt(lim)))}</p>`:''}
+   <button class="btn gold full" id="fGo">${ready?t('fConfirmPay'):t('fConfirmPay')}</button>`}
+   ${x.k==='po'?`<button class="btn full" id="fOpen" style="margin-top:8px">${t('fOpenPo')} ›</button>`:x.k==='vb'?`<button class="btn full" id="fOpen" style="margin-top:8px">${t('fOpenVend')} ›</button>`:''}`,(sh,close)=>{
+    const q=s=>sh.querySelector(s);
+    const op=q('#fOpen'); if(op) op.onclick=()=>{ close(); setTimeout(()=>x.k==='po'?procSheet('mine'):vendLedger(x.party),220); };
+    const ap=q('#fpAp'); if(ap) ap.onclick=()=>fpDecide(P,'approved',close);
+    const rj=q('#fpRj'); if(rj) rj.onclick=()=>{ const r=prompt(t('rejReason')); if(r==null) return; fpDecide(P,'rejected',close,r); };
+    if(wait) return;
+    const gBtn=()=>{ const a=R0(q('#fA').value); const need=lim&&!finAppr()&&!ready&&a>lim; q('#fGo').textContent=need?t('fSendAppr'):t('fConfirmPay'); };
+    q('#fA').oninput=gBtn; gBtn();
+    sh.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{ M=b.dataset.fm; sh.querySelectorAll('[data-fm]').forEach(y=>y.setAttribute('aria-pressed',y===b)); q('#fRq').textContent=M==='cash'?'':'*'; });
+    q('#fPh').onclick=()=>{ const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.onchange=async()=>{ const fl=inp.files&&inp.files[0]; if(!fl) return; try{ photo=await shrinkImg(fl,900); q('#fPv').innerHTML=`<img src="${esc(photo)}" alt="" style="max-width:100%;border-radius:12px;margin-top:8px">`; }catch(e){ toast(t('photoBad')); } }; inp.click(); };
+    q('#fGo').onclick=async()=>{ const a=R0(q('#fA').value), d=q('#fD').value, ref=q('#fR').value.trim(); let bad=false;
+      const mark=s=>{ const e=q(s); if(e){ e.classList.add('aeBad'); bad=true; } };
+      if(!(a>0)) mark('#fA'); if(!d) mark('#fD'); if(M!=='cash'&&!ref) mark('#fR');
+      if(man){ if(!q('#fT').value.trim()) mark('#fT'); if(!q('#fTi').value.trim()) mark('#fTi'); }
+      if(x.k==='vb'&&a>x.amt){ mark('#fA'); toast(t('fOverBal')); return; }
+      if(bad){ toast(t('fillAll')); return; }
+      if(finClosed(d.slice(0,7))){ toast(t('monthClosed')); return; }
+      const base={src:x.k,sid:x.sid||('man:'+Date.now().toString(36)),ref:ref,method:M,date:d,ym:d.slice(0,7),note:q('#fN').value.trim(),photo,amt:a,
+        title:man?q('#fTi').value.trim():x.title,party:man?q('#fT').value.trim():(x.party||''),dept:man?q('#fDp').value:(x.dept||''),cat:man?q('#fC').value:({po:'vendor',bill:'utility',pay:'salary',vb:'vendor',tr:'travel',tra:'travel'}[x.k]||'other'),...(x.split?{split:x.split}:{}),...(x.payee?{payee:x.payee}:{})};
+      if(man&&R0(q('#fA').value)>0){ const dup=fpays.find(p=>p.status!=='rejected'&&vKey(p.party)===vKey(base.party)&&R0(p.amt)===a&&Math.abs(daysBetween(p.date,d))<=7); if(dup&&!confirm(t('fDupQ',fmt(a),base.party,rpFD(dup.date)))) return; }
+      const need=lim&&!finAppr()&&!ready&&a>lim;
+      q('#fGo').disabled=true;
+      try{ await finRecord(x,base,need?'approval':'paid',P); close(); toast(need?t('fSentAppr'):t('fPaidOk')); }
+      catch(e){ console.error(e); q('#fGo').disabled=false; toast(t('noPerm')); } };
+  });
+}
+async function finRecord(x,base,status,P){
+  const b=db.batch(), now=Date.now(); const ref=P?FPC('fpay').doc(P.id):FPC('fpay').doc();
+  const no=P&&P.no?P.no:'PV-'+base.date.slice(0,4)+'-'+String(fpays.filter(p=>String(p.no||'').startsWith('PV-'+base.date.slice(0,4))).length+1).padStart(4,'0');
+  const doc={...(P||{}),...base,no,status,by:(P&&P.by)||user.uid,byName:(P&&P.byName)||me.name||'',at:(P&&P.at)||now};
+  delete doc.id; if(status==='paid'){ doc.paidBy=user.uid; doc.paidName=me.name||''; doc.paidAt=now; }
+  b.set(ref,doc);
+  if(status==='paid'){ const C=CC2(); const pd={amt:base.amt,date:base.date,by:user.uid};
+    if(x.k==='po'){ const r=prq.find(z=>z.id===x.id); if(r) b.update(C.collection('prq').doc(r.id),{status:'paid',payAmt:base.amt,payMethod:base.method,payRef:base.ref||'cash',payDate:base.date,paidBy:user.uid,paidAt:now,fpay:ref.id,log:[...(r.log||[]),{a:'paid',by:user.uid,at:now}].slice(-40)}); }
+    else if(x.k==='bill'){ const bl=bills.find(z=>z.id===x.id); if(bl) b.update(C.collection('bills').doc(bl.id),bl.kind==='renewal'?{dueDate:addMonths(bl.dueDate||base.date,+bl.every||12),lastPaid:pd}:{paid:{...(bl.paid||{}),[x.ym||curMonth()]:pd}}); }
+    else if(x.k==='pay'){ payF.filter(p=>p.month===x.ym&&p.status==='final').forEach(p=>b.update(C.collection('payroll').doc(p.id),{status:'paid',paidAt:now,paidBy:user.uid,payRef:base.ref||'',payDate:base.date})); }
+    else if(x.k==='vb'){ const v=vbills.find(z=>z.id===x.id); if(v){ const paid=R0(v.paid)+base.amt; b.update(C.collection('vbills').doc(v.id),{paid,status:paid>=R0(v.amt)?'paid':'part',pays:[...(v.pays||[]),{fp:ref.id,amt:base.amt,date:base.date}]}); } } }
+  await b.commit(); try{ audit('finance','',(status==='paid'?'Paid ':'Approval asked ')+no+' · '+base.title+' · '+fmt(base.amt)); }catch(_){}
+}
+async function fpDecide(P,st,close,reason){
+  try{ await FPC('fpay').doc(P.id).update(st==='approved'?{status:'approved',apBy:user.uid,apName:me.name||'',apAt:Date.now()}:{status:'rejected',apBy:user.uid,apName:me.name||'',apAt:Date.now(),reason:String(reason||'').slice(0,120)}); audit('finance','',(st==='approved'?'Approved ':'Rejected ')+(P.no||'')+' · '+fmt(P.amt)); if(close) close(); toast(st==='approved'?t('fApprOk'):t('didReject')); }
+  catch(e){ console.error(e); toast(t('noPerm')); }
+}
+function fpDetail(id){
+  const p=fpays.find(x=>x.id===id); if(!p) return; const kv=(k,v)=>v?`<div class="row"><div class="mid"><small>${esc(k)}</small><b>${esc(v)}</b></div></div>`:'';
+  openSheet(`<h2>${fSrcIco(p.src)} ${esc(p.title||'')}</h2><p class="muted" style="margin:-6px 0 10px">${esc(p.no||'')} · ${esc(t('fk_'+p.src))}</p>
+   <div class="card fsum"><div><small>${t('amount')}</small><b>${fmt(p.amt)}</b></div><div><small>${t('fPayDate')}</small><b>${esc(rpFD(p.date))}</b></div><div><small>${t('rpStatus')}</small>${fpRow(p).match(/<span class="ist[^<]*<\/span>/)[0]}</div></div>
+   <div class="card">${kv(t('fPayTo'),p.party)}${kv(t('rpDept'),p.dept)}${kv(t('fMethod'),t('fm_'+(p.method||'bank')))}${kv(t('fRef'),p.ref)}${kv(t('note'),p.note)}${kv(t('fPrepBy'),p.byName)}${kv(t('fApprL'),p.apName?p.apName+' · '+rpFD(ymd(p.apAt||0)):'')}${kv(t('fPaidByL'),p.paidName)}${kv(t('fRejWhy'),p.reason)}</div>
+   ${p.photo?`<img src="${esc(p.photo)}" alt="" style="max-width:100%;border-radius:14px;margin:4px 0 10px">`:''}
+   ${p.status==='paid'?`<button class="btn gold full" id="fpPv">${ICS(LU.printer)} ${t('fVoucher')}</button>`:''}`,(sh)=>{
+    const pv=sh.querySelector('#fpPv'); if(pv) pv.onclick=()=>printDoc(p.no,`${coTop(t('fVoucherT')+' · '+(p.no||''))}<table><tr><th style="width:35%">${t('fPayTo')}</th><td>${esc(p.party||'')}</td></tr><tr><th>${t('fFor')}</th><td>${esc(p.title||'')}</td></tr><tr><th>${t('rpDept')}</th><td>${esc(p.dept||(p.split?Object.keys(p.split).join(', '):'—'))}</td></tr><tr><th>${t('fPayDate')}</th><td>${esc(rpFD(p.date))}</td></tr><tr><th>${t('fMethod')}</th><td>${esc(t('fm_'+(p.method||'bank')))}${p.ref?' · '+esc(p.ref):''}</td></tr>${p.note?`<tr><th>${t('note')}</th><td>${esc(p.note)}</td></tr>`:''}<tr class="net"><th>${t('amount')}</th><td>${fmt(p.amt)}</td></tr></table><p class="muted">${esc(t('fInWords'))}: ${esc(numWords(p.amt))} ${t('fOnly')}</p><div class="sig"><div>${t('fPrepBy')}<br><b>${esc(p.byName||'')}</b></div><div>${t('fApprL')}<br><b>${esc(p.apName||'')}</b></div><div>${t('fRecvBy')}</div></div>`);
+  });
+}
+function numWords(n){ n=Math.round(+n||0); if(!n) return 'Zero'; const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'], b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const h=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:''); const th=x=>x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+h(x%100):''):h(x);
+  const parts=[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']]; let out=[]; parts.forEach(([v,l])=>{ if(n>=v){ out.push(th(Math.floor(n/v))+' '+l); n%=v; } }); if(n) out.push(th(n)); return 'Rupees '+out.join(' '); }
+function finApprSheet(){
+  const draw=()=>{ const A=fpAppr(), H=fpays.filter(p=>p.apBy).slice(0,20);
+    return `<h2>${ico('f_appr')} ${t('fApprT')}</h2><p class="muted" style="margin:-6px 0 10px">${esc(t('fApprSub',fmt(finCfg().lim)))}</p>
+     <div class="card">${A.length?A.map(p=>`<div class="row frow">${fSrcIco(p.src)}<div class="mid"><b>${esc(p.title||'')}</b><small>${esc([p.party,p.dept,t('fBy',p.byName||'')].filter(Boolean).join(' · '))}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div><div class="fr-r"><b>${fmt(p.amt)}</b><span style="display:flex;gap:6px"><button class="btn sm" data-frj="${esc(p.id)}">✕</button><button class="btn sm gold" data-fap="${esc(p.id)}">✓ ${t('fApprove')}</button></span></div></div>`).join(''):`<div class="empty">${ICS(LU['circle-check'])} ${t('fNoAppr')}</div>`}</div>
+     ${H.length?`<h3>${t('history')}</h3><div class="card">${H.map(fpRow).join('')}</div>`:''}`; };
+  openSheet(draw(),(sh)=>{ const bind=()=>{
+    sh.querySelectorAll('[data-fap]').forEach(b=>b.onclick=async()=>{ const p=fpays.find(x=>x.id===b.dataset.fap); if(p){ await fpDecide(p,'approved'); setTimeout(()=>{ sh.innerHTML=draw(); bind(); },120); } });
+    sh.querySelectorAll('[data-frj]').forEach(b=>b.onclick=async()=>{ const p=fpays.find(x=>x.id===b.dataset.frj); const r=prompt(t('rejReason')); if(!p||r==null) return; await fpDecide(p,'rejected',null,r); setTimeout(()=>{ sh.innerHTML=draw(); bind(); },120); });
+    sh.querySelectorAll('[data-fp]').forEach(r=>r.onclick=()=>fpDetail(r.dataset.fp)); };
+    bind(); });
+}
+/* ---------- vendor ledger ---------- */
+function vendLines(name){
+  const k=vKey(name), L=[];
+  vbills.filter(v=>vKey(v.vname)===k&&v.status!=='void').forEach(v=>L.push({date:v.date,due:v.due||v.date,txt:t('fBillNo',v.billNo||'—'),dr:R0(v.amt),cr:0,open:R0(v.amt)-R0(v.paid),id:v.id}));
+  prq.filter(r=>['received','paid'].includes(r.status)&&vKey(((r.quotes||[])[r.chosen]||{}).vendor)===k).forEach(r=>{ const d=r.grnDate||(r.grnAt?ymd(r.grnAt):''); L.push({date:d,due:addDays(d||today(),finCfg().terms),txt:(r.poNo||'PO')+' · '+t('fGrn'),dr:+r.billAmt||+((r.quotes||[])[r.chosen]||{}).amt||0,cr:0,open:r.status==='received'?(+r.billAmt||0):0});
+    if(r.status==='paid'&&!fpays.some(p=>p.sid==='po:'+r.id)) L.push({date:r.payDate||r.paidDate||d,txt:(r.poNo||'PO')+' · '+t('fsPaid'),dr:0,cr:+r.payAmt||+r.billAmt||0}); });
+  fpays.filter(p=>p.status==='paid'&&vKey(p.party)===k).forEach(p=>{ L.push({date:p.date,txt:(p.no||'')+' · '+t('fm_'+(p.method||'bank'))+(p.ref?' '+p.ref:''),dr:p.src==='vb'||p.src==='po'?0:R0(p.amt),cr:R0(p.amt),fp:p.id}); });
+  L.sort((a,b)=>String(a.date).localeCompare(b.date)||(b.dr-a.dr)); let bal=0; L.forEach(x=>{ bal+=x.dr-x.cr; x.bal=bal; }); return L;
+}
+function vendSummary(){
+  const names=new Map(); const add=n=>{ if(n&&!names.has(vKey(n))) names.set(vKey(n),n); };
+  vendors.forEach(v=>add(v.name)); vbills.forEach(v=>add(v.vname)); prq.filter(r=>['received','paid'].includes(r.status)).forEach(r=>add(((r.quotes||[])[r.chosen]||{}).vendor)); fpays.filter(p=>['po','vb','man'].includes(p.src)&&p.party).forEach(p=>vendors.some(v=>vKey(v.name)===vKey(p.party))&&add(p.party));
+  return [...names.values()].map(n=>{ const L=vendLines(n); const open=L.filter(x=>x.open>0); const bal=L.length?L[L.length-1].bal:0; const age=open.reduce((m,x)=>Math.max(m,daysBetween(x.due,today())),-999);
+    return {n,bal,billed:L.reduce((a,x)=>a+x.dr,0),paid:L.reduce((a,x)=>a+x.cr,0),age,open:open.length,lines:L}; }).sort((a,b)=>b.bal-a.bal||a.n.localeCompare(b.n));
+}
+function vendSheet(){
+  let f='all', s='';
+  const draw=()=>{ const V=vendSummary(), due=V.filter(v=>v.bal>0);
+    const ag=[0,0,0,0,0]; vbills.filter(v=>v.status!=='paid'&&v.status!=='void').forEach(v=>{ const d=daysBetween(v.due||v.date,today()), a=R0(v.amt)-R0(v.paid); ag[d<=0?0:d<=30?1:d<=60?2:d<=90?3:4]+=a; });
+    prq.filter(r=>r.status==='received').forEach(r=>{ const d=daysBetween(addDays(r.grnDate||ymd(r.grnAt||Date.now()),finCfg().terms),today()); ag[d<=0?0:d<=30?1:d<=60?2:d<=90?3:4]+=+r.billAmt||0; });
+    const at=ag.reduce((a,x)=>a+x,0);
+    const L=V.filter(v=>(f==='all'||(f==='due'&&v.bal>0)||(f==='late'&&v.age>0))&&(!s||vKey(v.n).includes(vKey(s))));
+    return `<h2>${ico('f_vend')} ${t('fVendT')}</h2>
+     ${flTiles([[t('fPayable'),fmt(due.reduce((a,v)=>a+v.bal,0)),'#5B8DEF','data-vf="due"'],[t('fVendDue'),due.length,'#9E77ED','data-vf="due"'],[t('fLate30'),fmt(ag[2]+ag[3]+ag[4]),'#F04438','data-vf="late"'],[t('fPaidM'),fmt(fpays.filter(p=>p.status==='paid'&&['po','vb'].includes(p.src)&&String(p.date).startsWith(curMonth())).reduce((a,p)=>a+R0(p.amt),0)),'#12B76A']])}
+     ${at?`<div class="card fage"><h4>${t('fAging')}</h4><div class="fage-b">${ag.map((v,i)=>v?`<i style="flex:${v};background:${['#12B76A','#5B8DEF','#F79009','#F97066','#D92D20'][i]}"></i>`:'').join('')}</div><div class="fage-l">${ag.map((v,i)=>`<span><i style="background:${['#12B76A','#5B8DEF','#F79009','#F97066','#D92D20'][i]}"></i>${t('fAg'+i)}<b>${fmt(v)}</b></span>`).join('')}</div></div>`:''}
+     <div class="seg">${['all','due','late'].map(k=>`<button data-vf="${k}" aria-pressed="${f===k}">${t('fvf_'+k)}</button>`).join('')}</div>
+     <input id="vS" class="fsearch" placeholder="${esc(t('fVSearch'))}" value="${esc(s)}">
+     <div class="card">${L.length?L.map(v=>`<div class="row frow" data-vl="${esc(v.n)}" style="cursor:pointer"><div class="av">${esc(initials(v.n))}</div><div class="mid"><b>${esc(v.n)}</b><small>${esc(t('fVSub',fmt(v.billed),fmt(v.paid)))}</small></div><div class="fr-r"><b>${fmt(v.bal)}</b>${v.bal>0?(v.age>0?`<span class="ist ist-late">${esc(t('fLateD',v.age))}</span>`:`<span class="ist ist-open">${t('fsDue')}</span>`):`<span class="ist ist-done">${t('fsClear')}</span>`}</div></div>`).join(''):`<div class="empty" style="padding:22px 12px">${t(V.length?'fNoMatch':'fNoVend')}</div>`}</div>
+     <div class="rpAct"><button class="btn" id="vNewV">${ICS(LU.plus)} ${t('addVendor')}</button><button class="btn gold" id="vNewB">${ICS(LU.receipt)} ${t('fVbNew')}</button></div>`; };
+  openSheet(draw(),(sh,close)=>{ const bind=()=>{
+      sh.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{ f=b.dataset.vf; sh.innerHTML=draw(); bind(); });
+      const si=sh.querySelector('#vS'); si.oninput=()=>{ s=si.value; const p=si.selectionStart; sh.innerHTML=draw(); bind(); const n=sh.querySelector('#vS'); n.focus(); n.setSelectionRange(p,p); };
+      sh.querySelectorAll('[data-vl]').forEach(r=>r.onclick=()=>{ close(); setTimeout(()=>vendLedger(r.dataset.vl),220); });
+      sh.querySelector('#vNewV').onclick=()=>{ close(); setTimeout(vendorSheet,220); };
+      sh.querySelector('#vNewB').onclick=()=>{ close(); setTimeout(()=>vbNew(''),220); }; };
+    bind(); });
+}
+function vendLedger(name){
+  const L=vendLines(name), v=vendors.find(x=>vKey(x.name)===vKey(name))||{}, bal=L.length?L[L.length-1].bal:0;
+  const rows=L.slice().reverse();
+  openSheet(`<h2>${ico('f_vend')} ${esc(name)}</h2><p class="muted" style="margin:-6px 0 10px">${esc([v.type,v.phone,t('fTermsN',+v.terms||finCfg().terms)].filter(Boolean).join(' · '))}</p>
+   <div class="card fsum"><div><small>${t('fBilled')}</small><b>${fmt(L.reduce((a,x)=>a+x.dr,0))}</b></div><div><small>${t('fPaidT')}</small><b>${fmt(L.reduce((a,x)=>a+x.cr,0))}</b></div><div><small>${t('fBalance')}</small><b style="color:${bal>0?'#B42318':'#0D5A33'}">${fmt(bal)}</b></div></div>
+   <h3>${t('fStatement')}</h3><div class="card rpT fled"><table><thead><tr><th>${t('rpDate')}</th><th>${t('fParticulars')}</th><th class="r">${t('fDr')}</th><th class="r">${t('fCr')}</th><th class="r">${t('fBalance')}</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td>${esc(rpFD(x.date))}</td><td>${esc(x.txt)}${x.open>0?` <em class="ist ist-taken">${t('fsDue')}</em>`:''}</td><td class="r">${x.dr?rpN(x.dr):''}</td><td class="r">${x.cr?rpN(x.cr):''}</td><td class="r"><b>${rpN(x.bal)}</b></td></tr>`).join(''):`<tr><td colspan="5" class="muted">${t('fNoTx')}</td></tr>`}</tbody></table></div>
+   <div class="rpAct"><button class="btn" id="vlPr">${ICS(LU.printer)} ${t('fPrintSt')}</button><button class="btn gold" id="vlB">${ICS(LU.receipt)} ${t('fVbNew')}</button></div>
+   ${bal>0?`<button class="btn full" id="vlPay" style="margin-top:8px">${ICS(LU.banknote)} ${t('fPayVend')}</button>`:''}`,(sh,close)=>{
+    sh.querySelector('#vlB').onclick=()=>{ close(); setTimeout(()=>vbNew(name),220); };
+    const vp=sh.querySelector('#vlPay'); if(vp) vp.onclick=()=>{ close(); setTimeout(()=>{ const q=finQueue().find(x=>['vb','po'].includes(x.k)&&vKey(x.party)===vKey(name)&&x.state!=='approval'); if(q) finPayItem(q.sid); else finPaySheet('due'); },220); };
+    sh.querySelector('#vlPr').onclick=()=>printDoc(name,`${coTop(t('fStatementOf',name)+' · '+rpFD(today()))}<table><tr><th>${t('rpDate')}</th><th>${t('fParticulars')}</th><th class="r">${t('fDr')}</th><th class="r">${t('fCr')}</th><th class="r">${t('fBalance')}</th></tr>${L.map(x=>`<tr><td>${esc(rpFD(x.date))}</td><td>${esc(x.txt)}</td><td class="r">${x.dr?rpN(x.dr):''}</td><td class="r">${x.cr?rpN(x.cr):''}</td><td class="r">${rpN(x.bal)}</td></tr>`).join('')}<tr class="net"><td colspan="4">${t('fBalance')}</td><td class="r">${fmt(bal)}</td></tr></table>`);
+  });
+}
+function vbNew(name){
+  let photo=''; const T=finCfg().terms;
+  openSheet(`<h2>${ico('f_vend')} ${t('fVbNew')}</h2>
+   <div class="field"><label for="bV">${t('fVendor')} *</label><input id="bV" maxlength="60" list="bVl" value="${esc(name||'')}"><datalist id="bVl">${vendors.map(v=>`<option value="${esc(v.name)}">`).join('')}</datalist></div>
+   <div class="rp2"><div class="field"><label for="bNo">${t('fBillNoL')} *</label><input id="bNo" maxlength="30"></div><div class="field"><label for="bA">${t('amount')} *</label><input id="bA" type="number" inputmode="numeric" min="1"></div></div>
+   <div class="rp2"><div class="field"><label for="bD">${t('fBillDate')} *</label><input id="bD" type="date" value="${today()}" max="${today()}"></div><div class="field"><label for="bDu">${t('fDueOn')} *</label><input id="bDu" type="date" value="${addDays(today(),T)}"></div></div>
+   <div class="field"><label for="bDp">${t('rpDept')}</label><select id="bDp"><option value="">—</option>${rpAllDepts().map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>
+   <div class="field"><label for="bN">${t('fBillFor')}</label><input id="bN" maxlength="120"></div>
+   <div class="field"><label>${t('fBillCopy')}</label><button class="btn full" id="bPh" type="button">${ICS(LU.camera)} ${t('fAddProof')}</button><div id="bPv"></div></div>
+   <button class="btn gold full" id="bGo">${t('fVbSave')}</button>`,(sh,close)=>{
+    const q=s=>sh.querySelector(s);
+    q('#bV').onchange=()=>{ const v=vendors.find(x=>vKey(x.name)===vKey(q('#bV').value)); if(v&&+v.terms) q('#bDu').value=addDays(q('#bD').value||today(),+v.terms); };
+    q('#bD').onchange=()=>{ const v=vendors.find(x=>vKey(x.name)===vKey(q('#bV').value)); q('#bDu').value=addDays(q('#bD').value||today(),+(v&&v.terms)||T); };
+    q('#bPh').onclick=()=>{ const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.onchange=async()=>{ const fl=inp.files&&inp.files[0]; if(!fl) return; try{ photo=await shrinkImg(fl,900); q('#bPv').innerHTML=`<img src="${esc(photo)}" alt="" style="max-width:100%;border-radius:12px;margin-top:8px">`; }catch(e){ toast(t('photoBad')); } }; inp.click(); };
+    q('#bGo').onclick=async()=>{ const vn=q('#bV').value.trim(), no=q('#bNo').value.trim(), a=R0(q('#bA').value), d=q('#bD').value, du=q('#bDu').value; let bad=false;
+      [['#bV',vn],['#bNo',no],['#bA',a>0],['#bD',d],['#bDu',du]].forEach(([s,v])=>{ if(!v){ q(s).classList.add('aeBad'); bad=true; } }); if(bad){ toast(t('fillAll')); return; }
+      if(finClosed(d.slice(0,7))){ toast(t('monthClosed')); return; }
+      if(vbills.some(v=>v.status!=='void'&&vKey(v.vname)===vKey(vn)&&vKey(v.billNo)===vKey(no))){ q('#bNo').classList.add('aeBad'); toast(t('fDupBill')); return; }
+      const near=vbills.find(v=>v.status!=='void'&&vKey(v.vname)===vKey(vn)&&R0(v.amt)===a&&Math.abs(daysBetween(v.date,d))<=10); if(near&&!confirm(t('fDupAmtQ',fmt(a),near.billNo||''))) return;
+      q('#bGo').disabled=true;
+      try{ await FPC('vbills').add({vname:vn,billNo:no,amt:a,date:d,due:du,ym:d.slice(0,7),dept:q('#bDp').value,note:q('#bN').value.trim(),photo,paid:0,status:'unpaid',by:user.uid,byName:me.name||'',ts:Date.now()});
+        if(!vendors.some(v=>vKey(v.name)===vKey(vn))) try{ await CC2().collection('vendors').add({name:vn,type:'',phone:'',ts:Date.now()}); }catch(_){}
+        audit('finance','','Vendor bill '+vn+' #'+no+' · '+fmt(a)); close(); toast(t('fVbOk')); }catch(e){ console.error(e); q('#bGo').disabled=false; toast(t('noPerm')); } };
+  });
+}
+/* ---------- petty cash ---------- */
+function pettySheet(){
+  let m=curMonth();
+  const draw=()=>{ const M=pcash.filter(x=>x.ym===m), inn=M.filter(x=>x.kind==='in').reduce((a,x)=>a+R0(x.amt),0), out=M.filter(x=>x.kind==='out').reduce((a,x)=>a+R0(x.amt),0), bal=pcBal(), lc=pcLastCount(), fl=finCfg().pcFloat;
+    return `<h2>${ico('f_petty')} ${t('fPcT')}</h2>
+     ${flTiles([[t('fPcBal'),fmt(bal),bal<0?'#F04438':'#12B76A'],[t('fPcIn'),fmt(inn),'#5B8DEF'],[t('fPcOut'),fmt(out),'#F79009'],[t('fPcCount'),lc?rpFD(lc.date):'—',lc&&R0(lc.diff)?'#F04438':'#9E77ED']])}
+     ${fl&&bal<fl*.25?`<div class="fnote bad">${ICS(LU['triangle-alert'])} ${esc(t('fPcLow',fmt(bal),fmt(fl)))}</div>`:''}
+     ${lc&&R0(lc.diff)?`<div class="fnote bad">${ICS(LU['triangle-alert'])} ${esc(t('fPcDiff',fmt(Math.abs(lc.diff)),R0(lc.diff)<0?t('fShort'):t('fExcess'),rpFD(lc.date)))}</div>`:''}
+     <div class="rpBar"><input id="pcM" type="month" value="${m}" max="${curMonth()}"><span class="muted">${esc(t('fPcN',M.length))}</span></div>
+     <div class="card">${M.length?M.map(x=>`<div class="row frow">${x.kind==='in'?`<span class="fsrc fs-in">${ICS(LU['banknote-arrow-down']||LU.banknote)}</span>`:x.kind==='out'?`<span class="fsrc fs-out">${ICS(LU['banknote-arrow-up']||LU.banknote)}</span>`:`<span class="fsrc fs-cnt">${ICS(LU.calculator||LU['list-checks'])}</span>`}<div class="mid"><b>${esc(x.kind==='in'?t('fPcTop')+(x.from==='acct'?' · '+t('fFromAcct'):''):x.kind==='out'?(x.note||t('pch_'+(x.head||'misc'))):x.kind==='count'?t('fPcCounted',fmt(x.counted)):t('fPcAdj'))}</b><small>${esc([rpFD(x.date),x.kind==='out'?t('pch_'+(x.head||'misc')):'',x.dept,x.to,x.byName].filter(Boolean).join(' · '))}</small></div><div class="fr-r"><b style="color:${x.kind==='in'?'#0D5A33':x.kind==='out'?'#B42318':'var(--ink)'}">${x.kind==='count'?(R0(x.diff)?(R0(x.diff)>0?'+':'−')+rpN(Math.abs(x.diff)):'✓'):((x.kind==='out'||(x.kind==='adj'&&R0(x.amt)<0))?'−':'+')+rpN(Math.abs(x.amt))}</b>${x.photo?`<span class="muted" style="font-size:.7rem">${ICS(LU.paperclip)}</span>`:''}</div></div>`).join(''):`<div class="empty" style="padding:22px 12px">${t('fPcNone')}</div>`}</div>
+     <div class="rpAct"><button class="btn" id="pcIn">${ICS(LU.plus)} ${t('fPcTop')}</button><button class="btn gold" id="pcOut">${ICS(LU.minus||LU.plus)} ${t('fPcSpend')}</button></div>
+     <div class="rpAct" style="margin-top:8px"><button class="btn" id="pcCnt">${ICS(LU.calculator||LU['list-checks'])} ${t('fPcCountBtn')}</button><button class="btn" id="pcPr">${ICS(LU.printer)} ${t('fPcPrint')}</button></div>`; };
+  openSheet(draw(),(sh,close)=>{ const bind=()=>{
+      sh.querySelector('#pcM').onchange=e=>{ m=e.target.value||curMonth(); sh.innerHTML=draw(); bind(); };
+      sh.querySelector('#pcIn').onclick=()=>{ close(); setTimeout(()=>pcEntry('in'),220); };
+      sh.querySelector('#pcOut').onclick=()=>{ close(); setTimeout(()=>pcEntry('out'),220); };
+      sh.querySelector('#pcCnt').onclick=()=>{ close(); setTimeout(()=>pcEntry('count'),220); };
+      sh.querySelector('#pcPr').onclick=()=>{ const L=pcash.filter(x=>x.ym===m&&x.kind!=='count').slice().reverse(); const open=pcash.filter(x=>x.ym<m).reduce((a,x)=>a+(x.kind==='in'?R0(x.amt):x.kind==='out'?-R0(x.amt):x.kind==='adj'?R0(x.amt):0),0); let b=open;
+        printDoc(t('fPcT'),`${coTop(t('fPcBook')+' · '+ymLbl(m))}<table><tr><th>${t('rpDate')}</th><th>${t('fParticulars')}</th><th>${t('rpDept')}</th><th class="r">${t('fPcIn')}</th><th class="r">${t('fPcOut')}</th><th class="r">${t('fBalance')}</th></tr><tr><td></td><td><b>${t('fOpening')}</b></td><td></td><td></td><td></td><td class="r">${rpN(open)}</td></tr>${L.map(x=>{ b+=x.kind==='in'?R0(x.amt):x.kind==='out'?-R0(x.amt):R0(x.amt); return `<tr><td>${esc(rpFD(x.date))}</td><td>${esc(x.kind==='in'?t('fPcTop'):x.kind==='adj'?t('fPcAdj'):(x.note||t('pch_'+(x.head||'misc')))+(x.to?' · '+x.to:''))}</td><td>${esc(x.dept||'')}</td><td class="r">${x.kind==='in'||(x.kind==='adj'&&R0(x.amt)>0)?rpN(Math.abs(x.amt)):''}</td><td class="r">${x.kind==='out'||(x.kind==='adj'&&R0(x.amt)<0)?rpN(Math.abs(x.amt)):''}</td><td class="r">${rpN(b)}</td></tr>`; }).join('')}<tr class="net"><td colspan="5">${t('fClosingBal')}</td><td class="r">${fmt(b)}</td></tr></table><div class="sig"><div>${t('fCustodian')}</div><div>${t('fCheckedBy')}</div><div>${t('fApprL')}</div></div>`); }; };
+    bind(); });
+}
+function pcEntry(kind){
+  let photo='';
+  openSheet(`<h2>${ico('f_petty')} ${t(kind==='in'?'fPcTop':kind==='out'?'fPcSpend':'fPcCountBtn')}</h2>
+   ${kind==='count'?`<p class="muted" style="margin:-6px 0 10px">${esc(t('fPcCountHint',fmt(pcBal())))}</p><div class="field"><label for="cA">${t('fPcCash')} *</label><input id="cA" type="number" inputmode="numeric" min="0"></div><div id="cDf" class="muted" style="margin:-4px 2px 10px"></div>`:`
+   <div class="rp2"><div class="field"><label for="cA">${t('amount')} *</label><input id="cA" type="number" inputmode="numeric" min="1"></div><div class="field"><label for="cD">${t('rpDate')} *</label><input id="cD" type="date" value="${today()}" max="${today()}"></div></div>
+   ${kind==='in'?`<div class="field"><label>${t('fFrom')}</label><div class="seg"><button data-cf="acct" aria-pressed="true">${t('fFromAcct')}</button><button data-cf="other" aria-pressed="false">${t('fFromOther')}</button></div></div>`:`
+   <div class="rp2"><div class="field"><label for="cH">${t('fHead')}</label><select id="cH">${PC_HEAD.map(h=>`<option value="${h}">${esc(t('pch_'+h))}</option>`).join('')}</select></div><div class="field"><label for="cDp">${t('rpDept')} *</label><select id="cDp"><option value="">—</option>${rpAllDepts().map(d=>`<option>${esc(d)}</option>`).join('')}</select></div></div>
+   <div class="field"><label for="cTo">${t('fPaidTo')}</label><input id="cTo" maxlength="50"></div>
+   <div class="field"><label>${t('fReceipt')}</label><button class="btn full" id="cPh" type="button">${ICS(LU.camera)} ${t('fAddProof')}</button><div id="cPv"></div></div>`}
+   <div class="field"><label for="cN">${t('note')}${kind==='out'?' *':''}</label><input id="cN" maxlength="100"></div>`}
+   <button class="btn gold full" id="cGo">${t('saveBtn')}</button>`,(sh,close)=>{
+    const q=s=>sh.querySelector(s); let from='acct';
+    sh.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ from=b.dataset.cf; sh.querySelectorAll('[data-cf]').forEach(y=>y.setAttribute('aria-pressed',y===b)); });
+    if(kind==='count') q('#cA').oninput=()=>{ const d=R0(q('#cA').value)-pcBal(); q('#cDf').innerHTML=q('#cA').value===''?'':d?`<b style="color:#B42318">${esc(t('fPcDiffNow',fmt(Math.abs(d)),d<0?t('fShort'):t('fExcess')))}</b>`:`<b style="color:#0D5A33">✓ ${t('fPcMatch')}</b>`; };
+    const ph=q('#cPh'); if(ph) ph.onclick=()=>{ const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.capture='environment'; inp.onchange=async()=>{ const fl=inp.files&&inp.files[0]; if(!fl) return; try{ photo=await shrinkImg(fl,720); q('#cPv').innerHTML=`<img src="${esc(photo)}" alt="" style="max-width:100%;border-radius:12px;margin-top:8px">`; }catch(e){ toast(t('photoBad')); } }; inp.click(); };
+    q('#cGo').onclick=async()=>{ const a=R0(q('#cA').value), d=kind==='count'?today():q('#cD').value; let bad=false;
+      if(kind==='count'?q('#cA').value==='':!(a>0)){ q('#cA').classList.add('aeBad'); bad=true; }
+      if(kind==='out'){ if(!q('#cDp').value){ q('#cDp').classList.add('aeBad'); bad=true; } if(!q('#cN').value.trim()){ q('#cN').classList.add('aeBad'); bad=true; } }
+      if(bad){ toast(t('fillAll')); return; } if(finClosed(d.slice(0,7))){ toast(t('monthClosed')); return; }
+      if(kind==='out'&&a>pcBal()&&!confirm(t('fPcNeg',fmt(pcBal())))) return;
+      const base={kind,date:d,ym:d.slice(0,7),by:user.uid,byName:me.name||'',ts:Date.now()};
+      const doc=kind==='count'?{...base,counted:a,book:pcBal(),diff:a-pcBal(),amt:0}:kind==='in'?{...base,amt:a,from,note:q('#cN').value.trim()}:{...base,amt:a,head:q('#cH').value,dept:q('#cDp').value,to:q('#cTo').value.trim(),note:q('#cN').value.trim(),photo};
+      q('#cGo').disabled=true;
+      try{ const b=db.batch(); b.set(FPC('pcash').doc(),doc); if(kind==='count'&&doc.diff) b.set(FPC('pcash').doc(),{...base,kind:'adj',amt:doc.diff,ts:Date.now()+1,note:t('fPcAdj')}); await b.commit(); audit('finance','','Petty cash '+kind+' · '+fmt(kind==='count'?a:a)); close(); toast(t('saved')); setTimeout(pettySheet,250); }
+      catch(e){ console.error(e); q('#cGo').disabled=false; toast(t('noPerm')); } };
+  });
+}
+/* ---------- budget vs spend ---------- */
+function budgetSheet(ym0){
+  let m=ym0||curMonth(), ed=false, dd='';
+  const depts=()=>[...new Set([...(co.depts||[]),...Object.keys(budOf(m)),...Object.keys(finSpend(m).byDept)])].filter(Boolean);
+  const draw=()=>{ const B=budOf(m), S=finSpend(m), tb=Object.values(B).reduce((a,v)=>a+(+v||0),0), rows=depts().map(d=>({d,b:+B[d]||0,s:S.byDept[d]||0})).sort((a,b)=>(b.b?b.s/b.b:-1)-(a.b?a.s/a.b:-1)||b.s-a.s);
+    const over=rows.filter(r=>r.b&&r.s>r.b).length, closed=finClosed(m);
+    if(dd){ const I=S.items.filter(x=>x.dept===dd); return `<button class="btn sm" id="bdBack">‹ ${t('fBudget')}</button><h2 style="margin-top:10px">${esc(dd)} · ${esc(ymLbl(m))}</h2>${flTiles([[t('fBudgetL'),fmt(B[dd]||0),'#5B8DEF'],[t('fSpent'),fmt(S.byDept[dd]||0),'#F79009'],[t('fLeft'),fmt((+B[dd]||0)-(S.byDept[dd]||0)),(+B[dd]||0)-(S.byDept[dd]||0)<0?'#F04438':'#12B76A'],[t('fItems'),I.length,'#9E77ED']])}
+      <div class="card">${I.length?I.map(x=>`<div class="row frow">${fSrcIco(x.src==='exp'?'man':x.src==='pc'?'man':x.src)}<div class="mid"><b>${esc(x.title||'')}</b><small>${esc(rpFD(x.date)+' · '+t('fsrc_'+x.src))}</small></div><div class="amt">${fmt(x.amt)}</div></div>`).join(''):`<div class="empty">${t('noData')}</div>`}</div>`; }
+    return `<h2>${ico('f_budget')} ${t('fBudget')}</h2>
+     <div class="rpBar"><input id="bdM" type="month" value="${m}"><span class="muted">${closed?'🔒 '+t('fClosedM'):''}</span></div>
+     ${flTiles([[t('fBudgetL'),fmt(tb),'#5B8DEF'],[t('fSpent'),fmt(S.total),'#F79009'],[t('fUsed'),tb?Math.round(S.total*100/tb)+'%':'—',tb&&S.total>tb?'#F04438':'#12B76A'],[t('fOverN'),over,'#F04438']])}
+     ${ed?`<div class="card">${depts().map(d=>`<div class="row"><div class="mid"><b>${esc(d)}</b><small>${t('fLastM')}: ${fmt(finSpend(ymPrev(m)).byDept[d]||0)}</small></div><input class="fbin" data-bd="${esc(d)}" type="number" inputmode="numeric" min="0" value="${+B[d]||''}" placeholder="0"></div>`).join('')}</div>
+       <div class="rpAct"><button class="btn" id="bdCp">${ICS(LU['copy']||LU.list)} ${t('fCopyLast')}</button><button class="btn gold" id="bdSv">✓ ${t('saveBtn')}</button></div>`:`
+     <div class="card">${rows.length?rows.map(r=>`<div data-bdd="${esc(r.d)}" style="cursor:pointer">${budBar(r)}</div>`).join(''):`<div class="empty">${t('fNoBud')}</div>`}</div>
+     <p class="muted" style="font-size:.8rem;margin:8px 2px">${t('fBudNote')}</p>
+     ${closed||me.role==='fteam'?'':`<button class="btn gold full" id="bdEd">${ICS(LU.pencil||LU['square-pen']||'')} ${tb?t('fBudEdit'):t('fBudSet')}</button>`}`}`; };
+  openSheet(draw(),(sh)=>{ const bind=()=>{
+      const mm=sh.querySelector('#bdM'); if(mm) mm.onchange=()=>{ m=mm.value||curMonth(); ed=false; sh.innerHTML=draw(); bind(); };
+      const e=sh.querySelector('#bdEd'); if(e) e.onclick=()=>{ ed=true; sh.innerHTML=draw(); bind(); };
+      const bk=sh.querySelector('#bdBack'); if(bk) bk.onclick=()=>{ dd=''; sh.innerHTML=draw(); bind(); };
+      sh.querySelectorAll('[data-bdd]').forEach(r=>r.onclick=()=>{ dd=r.dataset.bdd; sh.innerHTML=draw(); bind(); });
+      const cp=sh.querySelector('#bdCp'); if(cp) cp.onclick=()=>{ const P=budOf(ymPrev(m)); if(!Object.keys(P).length){ toast(t('fNoLast')); return; } sh.querySelectorAll('[data-bd]').forEach(i=>{ if(P[i.dataset.bd]!=null) i.value=P[i.dataset.bd]; }); };
+      const sv=sh.querySelector('#bdSv'); if(sv) sv.onclick=async()=>{ const d={}; sh.querySelectorAll('[data-bd]').forEach(i=>{ const v=R0(i.value); if(v>0) d[i.dataset.bd]=v; });
+        try{ await FPC('fbudget').doc(m).set({ym:m,d,by:user.uid,byName:me.name||'',at:Date.now()}); audit('finance','','Budget '+m+' · '+fmt(Object.values(d).reduce((a,v)=>a+v,0))); toast(t('saved')); ed=false; setTimeout(()=>{ sh.innerHTML=draw(); bind(); },150); }catch(err){ console.error(err); toast(t('noPerm')); } }; };
+    bind(); });
+}
+/* ---------- monthly closing ---------- */
+function finChecks(m){
+  const end=ymEnd(m), C=[];
+  const add=(k,n,go,ok)=>C.push({k,n,go,ok:ok===undefined?!n:ok});
+  add('exp',exps.filter(x=>x.status==='pending'&&String(x.date).slice(0,7)<=m).length,isFin()?'f_exp':'a_act');
+  add('appr',fpays.filter(p=>p.status==='approval'&&String(p.date).slice(0,7)<=m).length,finAppr()?'f_appr':'f_pay');
+  if(isFin()) add('req',freqs.filter(r=>r.status==='pending'&&String(r.date).slice(0,7)<=m).length,'f_req');
+  const pm=payF.filter(p=>p.month===m); const pn=pm.filter(p=>p.status==='final').length; add('pay',pn,'f_pay',pm.length?!pn:null);
+  add('bill',bills.filter(b=>b.kind!=='renewal'&&+b.amt&&!(b.paid&&b.paid[m])).length,'a_bills');
+  add('po',prq.filter(r=>r.status==='received'&&String(r.grnDate||ymd(r.grnAt||0))<=end).length,'f_pay');
+  add('vb',vbills.filter(v=>v.status!=='paid'&&v.status!=='void'&&(v.due||v.date)<=end).length,'f_vend');
+  const cnt=pcash.some(x=>x.kind==='count'&&x.ym===m); add('pc',cnt?0:1,'f_petty',pcash.length?cnt:null);
+  const hb=Object.keys(budOf(m)).length>0; add('bud',hb?0:1,'f_budget',hb?true:null);
+  return C;
+}
+function closeSheet(){
+  const open=()=>{ const L=[]; const s=co.closedUntil||''; let m=ymLast(); for(let i=0;i<6;i++){ if(m>s) L.unshift(m); m=ymPrev(m); } return L; };
+  let m=co.closedUntil?(open()[0]||ymLast()):ymLast();
+  const draw=()=>{ const C=finChecks(m), S=finSpend(m), B=budOf(m), tb=Object.values(B).reduce((a,v)=>a+(+v||0),0), bad=C.filter(c=>c.ok===false).length, closed=finClosed(m), H=fcloses.filter(x=>x.closed!==false);
+    const src={}; S.items.forEach(x=>src[x.src]=(src[x.src]||0)+x.amt);
+    return `<h2>${ico('f_close')} ${t('fCloseT')}</h2><p class="muted" style="margin:-6px 0 10px">${esc(t('closedUntil',co.closedUntil?ymLbl(co.closedUntil):''))}</p>
+     <div class="field"><label for="clM">${t('month')}</label><select id="clM">${[...new Set([...open(),m])].sort().reverse().map(x=>`<option value="${x}" ${x===m?'selected':''}>${esc(ymLbl(x))}${finClosed(x)?' 🔒':''}</option>`).join('')}</select></div>
+     ${flTiles([[t('fSpent'),fmt(S.total),'#F79009'],[t('fBudgetL'),tb?fmt(tb):'—','#5B8DEF'],[t('fOpenItems'),bad,bad?'#F04438':'#12B76A'],[t('fPayCount'),fpays.filter(p=>p.status==='paid'&&p.ym===m).length,'#9E77ED']])}
+     <h3>${t('fChecklist')}</h3><div class="card fchk">${C.map(c=>`<div class="row" ${c.ok===false?`data-hrt="${c.go}" style="cursor:pointer"`:''}><span class="fck ${c.ok===false?'no':c.ok?'ok':'na'}">${c.ok===false?'!':c.ok?'✓':'–'}</span><div class="mid"><b>${t('fck_'+c.k)}</b><small>${esc(c.ok===false?t('fckOpen',c.n):c.ok?t('fckOk'):t('fckNa_'+c.k))}</small></div>${c.ok===false?'<span class="muted">›</span>':''}</div>`).join('')}</div>
+     <h3>${t('fSpendBy')}</h3><div class="card">${Object.keys(src).length?Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><div class="mid"><b>${esc(t('fsrc_'+k))}</b></div><div class="amt">${fmt(v)}</div></div>`).join(''):`<div class="empty">${t('noData')}</div>`}</div>
+     ${closed?`<div class="fnote ok">${ICS(LU.lock)} ${esc(t('fIsClosed',ymLbl(m)))}</div>${m===co.closedUntil&&canClose()?`<button class="btn full" id="clRe" style="margin-top:8px">${ICS(LU['lock-open'])} ${t('fReopen')}</button>`:''}`:canClose()?`<button class="btn gold full" id="clGo">${ICS(LU.lock)} ${t('fCloseBtn',ymLbl(m))}</button>`:`<p class="muted">${t('fCloseWho')}</p>`}
+     <button class="btn full" id="clPr" style="margin-top:8px">${ICS(LU.printer)} ${t('fCloseRep')}</button>
+     ${H.length?`<h3>${t('fClosedHist')}</h3><div class="card">${H.slice(0,12).map(x=>`<div class="row"><span class="fck ok">${ICS(LU.lock)}</span><div class="mid"><b>${esc(ymLbl(x.id))}</b><small>${esc(t('fClosedBy',x.byName||'',rpFD(ymd(x.at||0))))}${x.open?' · '+esc(t('fckOpen',x.open)):''}</small></div><div class="amt">${fmt(x.total)}</div></div>`).join('')}</div>`:''}`; };
+  openSheet(draw(),(sh,close)=>{ const bind=()=>{
+      sh.querySelector('#clM').onchange=e=>{ m=e.target.value; sh.innerHTML=draw(); bind(); };
+      sh.querySelectorAll('.fchk [data-hrt]').forEach(r=>r.onclick=()=>{ close(); setTimeout(()=>openHrTool(r.dataset.hrt),220); });
+      sh.querySelector('#clPr').onclick=()=>{ const S=finSpend(m), B=budOf(m), C=finChecks(m); const ds=[...new Set([...Object.keys(B),...Object.keys(S.byDept)])];
+        printDoc(t('fCloseT'),`${coTop(t('fCloseRepT')+' · '+ymLbl(m))}<h2>${t('fSpendByDept')}</h2><table><tr><th>${t('rpDept')}</th><th class="r">${t('fBudgetL')}</th><th class="r">${t('fSpent')}</th><th class="r">${t('fVar')}</th></tr>${ds.map(d=>`<tr><td>${esc(d)}</td><td class="r">${B[d]?rpN(B[d]):'—'}</td><td class="r">${rpN(S.byDept[d]||0)}</td><td class="r">${B[d]?rpN(B[d]-(S.byDept[d]||0)):''}</td></tr>`).join('')}<tr class="net"><td>${t('fTotal')}</td><td class="r">${rpN(Object.values(B).reduce((a,v)=>a+(+v||0),0))}</td><td class="r">${rpN(S.total)}</td><td></td></tr></table><h2>${t('fChecklist')}</h2><table>${C.map(c=>`<tr><td>${t('fck_'+c.k)}</td><td>${c.ok===false?t('fckOpen',c.n):c.ok?'✓':'—'}</td></tr>`).join('')}</table><h2>${t('fPaymentsM')}</h2><table><tr><th>No.</th><th>${t('rpDate')}</th><th>${t('fPayTo')}</th><th>${t('fFor')}</th><th class="r">${t('amount')}</th></tr>${fpays.filter(p=>p.status==='paid'&&p.ym===m).map(p=>`<tr><td>${esc(p.no||'')}</td><td>${esc(rpFD(p.date))}</td><td>${esc(p.party||'')}</td><td>${esc(p.title||'')}</td><td class="r">${rpN(p.amt)}</td></tr>`).join('')}</table><div class="sig"><div>${t('fPrepBy')}</div><div>${t('fFinHead')}</div><div>${t('fCEO')}</div></div>`); };
+      const g=sh.querySelector('#clGo'); if(g) g.onclick=async()=>{ const C=finChecks(m), bad=C.filter(c=>c.ok===false); if(bad.length&&!confirm(t('fCloseWarn',bad.length))) return; if(!confirm(t('closeQ',ymLbl(m)))) return;
+        const S=finSpend(m); try{ const b=db.batch(); if(!co.closedUntil||m>co.closedUntil) b.update(CC2(),{closedUntil:m}); b.set(FPC('fclose').doc(m),{closed:true,total:S.total,byDept:S.byDept,budget:budOf(m),open:bad.length,by:user.uid,byName:me.name||'',at:Date.now()}); await b.commit(); audit('finance','','Month closed '+m+' · '+fmt(S.total)); toast(t('closedOk',ymLbl(m))); setTimeout(()=>{ sh.innerHTML=draw(); bind(); },200); }catch(e){ console.error(e); toast(t('noPerm')); } };
+      const r=sh.querySelector('#clRe'); if(r) r.onclick=async()=>{ if(!confirm(t('fReopenQ',ymLbl(m)))) return; try{ const b=db.batch(); b.update(CC2(),{closedUntil:ymPrev(m)}); b.set(FPC('fclose').doc(m),{closed:false,reBy:user.uid,reName:me.name||'',reAt:Date.now()},{merge:true}); await b.commit(); audit('finance','','Month reopened '+m); toast(t('fReopenOk')); setTimeout(()=>{ sh.innerHTML=draw(); bind(); },200); }catch(e){ toast(t('noPerm')); } }; };
+    bind(); });
+}
+/* ---------- settings ---------- */
+function finSetSheet(){
+  const c=finCfg();
+  openSheet(`<h2>${ico('f_set')} ${t('fSetT')}</h2>
+   <div class="field"><label for="sL">${t('fLimL')}</label><input id="sL" type="number" inputmode="numeric" min="0" value="${c.lim||''}" placeholder="0"><small class="muted">${t('fLimS')}</small></div>
+   <div class="field"><label for="sT">${t('fTermsL')}</label><input id="sT" type="number" inputmode="numeric" min="0" max="180" value="${c.terms}"><small class="muted">${t('fTermsS')}</small></div>
+   <div class="field"><label for="sF">${t('fFloatL')}</label><input id="sF" type="number" inputmode="numeric" min="0" value="${c.pcFloat||''}" placeholder="0"><small class="muted">${t('fFloatS')}</small></div>
+   <button class="btn gold full" id="sGo">${t('saveBtn')}</button>
+   <h3>${t('fMore')}</h3><div class="card"><div class="row" id="sExp" style="cursor:pointer"><div class="av"><span style="width:20px;height:20px;display:inline-flex;color:var(--gold)">${HRI.a_lim||''}</span></div><div class="mid"><b>${t('limits')}</b><small>${t('limitHint')}</small></div><span class="muted">›</span></div></div>`,(sh,close)=>{
+    sh.querySelector('#sExp').onclick=()=>{ close(); setTimeout(limitSheet,220); };
+    sh.querySelector('#sGo').onclick=async()=>{ const v={lim:R0(sh.querySelector('#sL').value),terms:Math.min(180,Math.max(0,R0(sh.querySelector('#sT').value))),pcFloat:R0(sh.querySelector('#sF').value)};
+      try{ await CC2().update({finCfg:v}); audit('settings','','Finance settings · approval above '+fmt(v.lim)); close(); toast(t('saved')); }catch(e){ console.error(e); toast(t('noPerm')); } };
+  });
+}
+/* finance hub for an Admin Head when the company has no Finance Head */
+function finHubSheet(){
+  const Q=finQueue(), D=Q.filter(x=>x.state!=='approval');
+  openSheet(`<h2>${ico('a_fin')} ${t('fDesk')}</h2>${flTiles([[t('fBank'),fmt(finBal()),'#12B76A'],[t('fToPay'),fmt(D.reduce((a,x)=>a+x.amt,0)),'#5B8DEF'],[t('fOverdue'),D.filter(x=>x.days<0).length,'#F04438'],[t('fSpentM'),fmt(finSpend(curMonth()).total),'#9E77ED']])}${finToolsHTML(true)}`,(sh,close)=>{
+    sh.querySelectorAll('[data-hrt]').forEach(b=>b.onclick=()=>{ close(); setTimeout(()=>openHrTool(b.dataset.hrt),220); }); });
+}
+function finTool(k){ return ({f_pay:()=>finPaySheet(),f_req:()=>setTab('req'),f_vend:vendSheet,f_petty:pettySheet,f_budget:()=>budgetSheet(),f_close:closeSheet,f_exp:()=>setTab('exp'),f_addco:()=>giveSheet(user.uid,true),f_rel:()=>{ const ad=members.filter(m=>m.role==='admin'&&m.active!==false); if(ad.length===1) giveSheet(ad[0].uid); else setTab('team'); },f_rep:()=>repHub('fin'),f_ai:()=>repHub('fin'),f_appr:finApprSheet,f_set:finSetSheet,a_fin:finHubSheet})[k]; }
+Object.assign(HRI,{f_pay:SV(LU["banknote"]),f_req:SV(LU["hand-coins"]),f_vend:SV(LU["notebook-text"]),f_petty:SV(LU["wallet"]),f_budget:SV(LU["chart-pie"]),f_close:SV(LU["lock"]),f_exp:SV(LU["receipt"]),f_addco:SV(LU["landmark"]),f_rel:SV(LU["banknote-arrow-up"]),f_rep:SV(LU["chart-column"]),f_ai:SV(LU["sparkles"]),f_appr:SV(LU["badge-check"]),f_set:SV(LU["settings"]),a_fin:SV(LU["landmark"])});
+const ymNext=ym=>{ const [y,m]=ym.split('-').map(Number); const d=new Date(y,m,1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+REP_MODS.push(['fin','f_rep',()=>finU()||finAppr()]);
+RP.fin=async function(F){
+  const yms=[]; for(let m=F.from.slice(0,7);m<=F.to.slice(0,7)&&yms.length<36;m=ymNext(m)) yms.push(m);
+  const inR=d=>d>=F.from&&d<=F.to;
+  const I=yms.flatMap(ym=>finSpend(ym,F.dept).items).filter(x=>inR(x.date)), tot=I.reduce((a,x)=>a+x.amt,0);
+  const P=fpays.filter(p=>p.status==='paid'&&inR(p.date)&&(!F.dept||p.dept===F.dept||(p.split&&p.split[F.dept])));
+  const Q=finQueue().filter(x=>!F.dept||x.dept===F.dept), out=Q.reduce((a,x)=>a+x.amt,0), late=Q.filter(x=>x.state!=='approval'&&x.days<0);
+  const bud={}; yms.forEach(ym=>Object.entries(budOf(ym)).forEach(([d,v])=>{ if(!F.dept||d===F.dept) bud[d]=(bud[d]||0)+(+v||0); }));
+  const sd={}; I.forEach(x=>sd[x.dept]=(sd[x.dept]||0)+x.amt); const tb=Object.values(bud).reduce((a,v)=>a+v,0);
+  const FL=[];
+  Object.keys(bud).filter(d=>bud[d]&&(sd[d]||0)>bud[d]).forEach(d=>FL.push(['r',t('ffOver',d,Math.round((sd[d]||0)*100/bud[d]),fmt((sd[d]||0)-bud[d]))]));
+  if(late.length) FL.push(['r',t('ffLate',late.length,fmt(late.reduce((a,x)=>a+x.amt,0)))]);
+  const seen=new Set(); vbills.filter(v=>v.status!=='void').forEach(v=>{ const d=vbills.find(w=>w.id!==v.id&&w.status!=='void'&&vKey(w.vname)===vKey(v.vname)&&R0(w.amt)===R0(v.amt)&&Math.abs(daysBetween(w.date,v.date))<=10); const k=[v.id,d&&d.id].sort().join(); if(d&&!seen.has(k)){ seen.add(k); FL.push(['a',t('ffDup',v.vname,fmt(v.amt),v.billNo||'—',d.billNo||'—')]); } });
+  P.filter(p=>p.method==='cash'&&R0(p.amt)>=25000&&!p.photo).forEach(p=>FL.push(['a',t('ffCashNoProof',p.no||'',fmt(p.amt),p.party||'')]));
+  const lim=finCfg().lim; if(lim){ const g={}; P.forEach(p=>{ const k=vKey(p.party)+'|'+p.date; (g[k]=g[k]||[]).push(p); }); Object.values(g).filter(L=>L.length>1&&L.every(p=>R0(p.amt)<=lim)&&L.reduce((a,p)=>a+R0(p.amt),0)>lim).forEach(L=>FL.push(['r',t('ffSplit',L[0].party||'',L.length,fmt(L.reduce((a,p)=>a+R0(p.amt),0)),fmt(lim))])); }
+  fpAppr().filter(p=>Date.now()-(p.at||0)>2*864e5).forEach(p=>FL.push(['a',t('ffApprOld',p.no||'',fmt(p.amt),Math.floor((Date.now()-(p.at||0))/864e5))]));
+  const lc=pcLastCount(); if(lc&&R0(lc.diff)) FL.push(['r',t('fPcDiff',fmt(Math.abs(lc.diff)),R0(lc.diff)<0?t('fShort'):t('fExcess'),rpFD(lc.date))]); else if(pcash.length&&(!lc||daysBetween(lc.date,today())>31)) FL.push(['a',t('fPcBan')]);
+  if(!finClosed(ymLast())&&new Date().getDate()>=7) FL.push(['a',t('fCloseBan',ymLbl(ymLast()))]);
+  return {flags:FL,empty:!I.length&&!P.length&&!Q.length,role:'senior corporate finance controller',
+    tiles:[[t('fSpent'),fmt(tot),'#F79009'],[t('fPaymentsN'),P.length,'#5B8DEF'],[t('fOutstanding'),fmt(out),late.length?'#F04438':'#9E77ED'],[t('fUsed'),tb?Math.round(Object.keys(bud).reduce((a,d)=>a+(sd[d]||0),0)*100/tb)+'%':'—','#12B76A']],
+    note:t('fRepNote',fmt(I.filter(x=>x.src==='exp').reduce((a,x)=>a+x.amt,0)),fmt(I.filter(x=>x.src==='pc').reduce((a,x)=>a+x.amt,0)),fmt(P.reduce((a,p)=>a+R0(p.amt),0))),
+    sec:[{h:t('fSpendByDept'),rows:Object.entries(sd).sort((a,b)=>b[1]-a[1]).map(([d,v])=>[d,fmt(v),v,bud[d]?t('fOfBud',Math.round(v*100/bud[d]),fmt(bud[d])):t('fNoBudSet')])},
+      {h:t('fSpendBy'),rows:rpCount(I,x=>t('fsrc_'+x.src),x=>x.amt).map(([k,v])=>[k,fmt(v),v])},
+      {h:t('fTopPayees'),rows:rpCount(P,p=>p.party,p=>p.amt).slice(0,10).map(([k,v])=>[k,fmt(v),v,t('fNPay',P.filter(p=>p.party===k).length)])},
+      {h:t('fByMethod'),rows:rpCount(P,p=>t('fm_'+(p.method||'bank')),p=>p.amt).map(([k,v])=>[k,fmt(v),v])},
+      {h:t('fOutBy'),rows:rpCount(Q,x=>t('fk_'+x.k),x=>x.amt).map(([k,v])=>[k,fmt(v),v])}],
+    cols:['No.',t('rpDate'),t('fPayTo'),t('fFor'),t('rpDept'),t('fMethod'),t('fRef'),t('rpAmt')],
+    rows:P.slice().sort((a,b)=>String(b.date).localeCompare(a.date)).map(p=>[p.no||'',p.date||'',p.party||'',p.title||'',p.dept||(p.split?Object.keys(p.split).join(', '):''),t('fm_'+(p.method||'bank')),p.ref||'',R0(p.amt)])};
+};
+Object.assign(STR.en,{
+fDesk:'Finance desk',fTools:'Finance tools',fBank:'Company account',fToPay:'To pay',fOverdue:'Overdue',fSpentM:'Spent this month',fSpent:'Spent',fPaidM:'Paid this month',
+fLateBan:(n,a)=>`${n} payment${n>1?'s':''} overdue · ${a}`,fReadyBan:n=>`${n} approved payment${n>1?'s':''} ready to pay`,fApprBan:n=>`${n} payment${n>1?'s':''} need your approval`,fApprWait:n=>`${n} payment${n>1?'s':''} waiting for approval`,
+fBudBan:(n,d)=>n>1?`${n} departments are over budget`:`${d} is over budget`,fPcBan:'Petty cash not counted for over a month',fCloseBan:m=>`${m} is not closed yet`,
+fDueWeek:'Due this week',fSeeAll:n=>`See all ${n}`,fNothingDue:'Nothing to pay right now',fBudget:'Budget vs spend',fNoBud:'No budget or spending yet',fNoBudSet:'no budget',fRecentPay:'Recent payments',fNoPay:'No payments recorded yet',
+fPayT:'Payments',fVendT:'Vendor ledger',fPcT:'Petty cash',fCloseT:'Monthly closing',fRepT:'Finance reports',fAiT:'AI finance check',fApprT:'Payment approvals',fSetT:'Finance settings',
+fsReady:'Approved',fsAppr:'Awaiting approval',fsPaid:'Paid',fsRej:'Rejected',fsDue:'Due',fsClear:'Clear',fLateD:n=>`${n}d late`,fInD:n=>`in ${n}d`,fToday:'Today',fPart:'part paid',
+fk_po:'Purchase order',fk_bill:'Utility bill',fk_pay:'Payroll',fk_vb:'Vendor bill',fk_tr:'Travel',fk_tra:'Travel advance',fk_man:'Other payment',
+fpf_due:'To pay',fpf_late:'Overdue',fpf_approval:'Approval',fpf_paid:'History',fManNew:'Record a payment',fGone:'This item is already handled',
+fAmtDue:'Amount due',fBalDue:'Balance due',fDueOn:'Due date',fApprBy:(n,d)=>`Approved by ${n} on ${d}`,fWaitAppr:(a,n)=>`${a} sent for approval by ${n}. Payment can be made once Management approves.`,
+fReject:'Reject',fApprove:'Approve',fPayTo:'Paid to',fCat:'Category',fFor:'Paid for',fForPh:'e.g. Office rent December',fPayDate:'Payment date',fMethod:'Method',fRef:'Reference / cheque no.',fRefPh:'Bank ref, cheque or transaction no.',
+fProof:'Proof (receipt, slip)',fAddProof:'Add photo',fLimHint:a=>`Payments above ${a} go to Management for approval first.`,fConfirmPay:'Confirm payment',fSendAppr:'Send for approval',
+fOpenPo:'Open purchase order',fOpenVend:'Open vendor ledger',fOverBal:'Amount is more than the balance due',fDupQ:(a,p,d)=>`A payment of ${a} to ${p} was already recorded on ${d}. Record again?`,
+fSentAppr:'Sent to Management for approval',fPaidOk:'Payment recorded',fApprOk:'Approved',fBy:n=>`by ${n}`,fApprSub:a=>`Payments above ${a} need your approval before Finance pays.`,fNoAppr:'Nothing waiting for approval',
+fPrepBy:'Prepared by',fApprL:'Approved by',fPaidByL:'Paid by',fRejWhy:'Reason',fRecvBy:'Received by',fVoucher:'Print payment voucher',fVoucherT:'Payment voucher',fInWords:'Amount in words',fOnly:'only',
+fc_rent:'Rent',fc_tax:'Tax & govt fees',fc_utility:'Utilities',fc_salary:'Salaries',fc_vendor:'Vendor',fc_travel:'Travel',fc_repair:'Repairs',fc_other:'Other',
+fm_bank:'Bank transfer',fm_cash:'Cash',fm_cheque:'Cheque',fm_online:'Online',
+fqPayroll:m=>`Salaries · ${m}`,fqStaffN:n=>`${n} staff`,fqTravelAg:'Travel agent',fqAdv:n=>`Travel advance · ${n}`,
+fPayable:'Payable',fVendDue:'Vendors with balance',fLate30:'Over 30 days',fAging:'Payables by age',fAg0:'Not due',fAg1:'1–30 days',fAg2:'31–60',fAg3:'61–90',fAg4:'90+',
+fvf_all:'All',fvf_due:'With balance',fvf_late:'Overdue',fVSearch:'Search vendor',fVSub:(b,p)=>`Billed ${b} · Paid ${p}`,fNoMatch:'No vendor matches',fNoVend:'No vendors yet. Add a vendor bill to start the ledger.',
+fVbNew:'Add vendor bill',fTermsN:n=>`${n} days credit`,fBilled:'Billed',fPaidT:'Paid',fBalance:'Balance',fStatement:'Statement',fParticulars:'Particulars',fDr:'Bill',fCr:'Paid',fNoTx:'No entries yet',fPrintSt:'Print statement',fPayVend:'Pay this vendor',fStatementOf:n=>`Statement of account · ${n}`,
+fBillNo:n=>`Bill #${n}`,fGrn:'goods received',fVendor:'Vendor',fBillNoL:'Bill / invoice no.',fBillDate:'Bill date',fBillFor:'Bill for',fBillCopy:'Bill copy',fVbSave:'Save bill',fDupBill:'This bill number is already entered for this vendor',fDupAmtQ:(a,n)=>`A bill of ${a} from this vendor (#${n}) is already entered within 10 days. Save anyway?`,fVbOk:'Bill added to the ledger',
+fPcBal:'Cash in box',fPcIn:'Cash in',fPcOut:'Cash out',fPcCount:'Last count',fPcLow:(b,f)=>`Cash is low: ${b} left of ${f} float. Top up soon.`,fPcDiff:(a,k,d)=>`Last count was ${a} ${k} (${d})`,fShort:'short',fExcess:'excess',fPcN:n=>`${n} entries`,fPcNone:'No petty cash entries this month',
+fPcTop:'Top up',fPcSpend:'Cash out',fPcCountBtn:'Count cash',fPcPrint:'Print cash book',fFromAcct:'from company account',fPcCounted:a=>`Cash counted: ${a}`,fPcAdj:'Count adjustment',fPcBook:'Petty cash book',fOpening:'Opening balance',fClosingBal:'Closing balance',fCustodian:'Cash custodian',fCheckedBy:'Checked by',
+fPcCountHint:b=>`Book balance is ${b}. Count the cash in the box and enter the total.`,fPcCash:'Cash counted',fPcDiffNow:(a,k)=>`${a} ${k}`,fPcMatch:'Matches the book',fFrom:'Money from',fFromOther:'Other',fHead:'Head',fPaidTo:'Paid to',fReceipt:'Receipt',fPcNeg:b=>`Only ${b} is in the box. Save anyway?`,
+pch_refresh:'Tea & refreshment',pch_stationery:'Stationery',pch_transport:'Local transport',pch_repair:'Small repairs',pch_courier:'Courier',pch_cleaning:'Cleaning',pch_misc:'Misc.',
+fBudgetL:'Budget',fUsed:'Budget used',fOverN:'Over budget',fLeft:'Left',fItems:'Items',fClosedM:'Month closed',fLastM:'Last month',fCopyLast:'Copy last month',fBudNote:'Spend = approved expenses + payments + petty cash, by department.',fBudEdit:'Edit budget',fBudSet:'Set budget',fNoLast:'No budget last month',
+fsrc_exp:'Expenses',fsrc_po:'Purchase orders',fsrc_bill:'Utility bills',fsrc_pay:'Salaries',fsrc_vb:'Vendor bills',fsrc_tr:'Travel',fsrc_tra:'Travel advances',fsrc_man:'Other payments',fsrc_pc:'Petty cash',fsExp:'Expense',fUnassigned:'Unassigned',
+fOpenItems:'Open items',fPayCount:'Payments',fChecklist:'Closing checklist',fckOpen:n=>`${n} open`,fckOk:'Done',
+fck_exp:'Expenses approved',fck_appr:'Payment approvals done',fck_req:'Fund requests decided',fck_pay:'Salaries paid',fck_bill:'Utility bills paid',fck_po:'Received POs paid',fck_vb:'Vendor bills due paid',fck_pc:'Petty cash counted',fck_bud:'Budget set',
+fckNa_pay:'No payroll finalised for this month',fckNa_pc:'Petty cash not used',fckNa_bud:'No budget for this month',fckNa_exp:'',fckNa_appr:'',fckNa_req:'',fckNa_bill:'',fckNa_po:'',fckNa_vb:'',
+fSpendBy:'Spend by type',fIsClosed:m=>`${m} is closed. Entries for this month are locked.`,fReopen:'Reopen month',fCloseBtn:m=>`Close ${m}`,fCloseWho:'Only the Finance Head can close a month.',fCloseRep:'Print closing report',fClosedHist:'Closed months',fClosedBy:(n,d)=>`Closed by ${n} · ${d}`,
+fCloseWarn:n=>`${n} checklist item${n>1?'s are':' is'} still open. Close the month anyway?`,fReopenQ:m=>`Reopen ${m}? Entries for it will be allowed again.`,fReopenOk:'Month reopened',fCloseRepT:'Monthly closing report',fSpendByDept:'Spend by department',fVar:'Variance',fTotal:'Total',fPaymentsM:'Payments made',fFinHead:'Finance Head',fCEO:'CEO',
+fLimL:'Management approval above (Rs)',fLimS:'Payments above this amount need Admin Head / owner approval. 0 = no approval needed.',fTermsL:'Default vendor credit (days)',fTermsS:'Used to set due dates of vendor bills and POs.',fFloatL:'Petty cash float (Rs)',fFloatS:'Warns when the cash box falls below a quarter of this.',fMore:'More settings',
+fPaymentsN:'Payments made',fOutstanding:'Outstanding',fRepNote:(e,p,d)=>`Expenses ${e} · Petty cash ${p} · Direct payments ${d}`,fOfBud:(p,b)=>`${p}% of ${b}`,fTopPayees:'Top payees',fNPay:n=>`${n} payment${n>1?'s':''}`,fByMethod:'By payment method',fOutBy:'Outstanding by type',
+ffOver:(d,p,a)=>`${d} spent ${p}% of budget (${a} over)`,ffLate:(n,a)=>`${n} payment${n>1?'s':''} overdue, ${a} in total`,ffDup:(v,a,x,y)=>`Possible duplicate bill: ${v} ${a} (#${x} and #${y})`,ffCashNoProof:(n,a,p)=>`${n}: cash payment ${a} to ${p} has no receipt`,ffSplit:(p,n,a,l)=>`${p}: ${n} payments on one day total ${a}, above the ${l} approval limit`,ffApprOld:(n,a,d)=>`${n} (${a}) waiting for approval for ${d} days`,
+rp_fin:'Finance'});
+Object.assign(STR.ru,{
+fDesk:'Finance desk',fTools:'Finance tools',fBank:'Company account',fToPay:'Dena hai',fOverdue:'Late',fSpentM:'Is mahine kharch',fSpent:'Kharch',fPaidM:'Is mahine diya',
+fLateBan:(n,a)=>`${n} payment late · ${a}`,fReadyBan:n=>`${n} approved payment dene ke liye tayyar`,fApprBan:n=>`${n} payment aap ki approval ka intezar`,fApprWait:n=>`${n} payment approval ke intezar mein`,
+fBudBan:(n,d)=>n>1?`${n} departments budget se upar`:`${d} budget se upar`,fPcBan:'Petty cash ek mahine se gina nahi gaya',fCloseBan:m=>`${m} abhi band nahi hua`,
+fDueWeek:'Is hafte dena hai',fSeeAll:n=>`Sab ${n} dekhein`,fNothingDue:'Abhi kuch dena baqi nahi',fBudget:'Budget vs kharch',fNoBud:'Abhi budget ya kharch nahi',fNoBudSet:'budget nahi',fRecentPay:'Haal ki payments',fNoPay:'Abhi koi payment record nahi',
+fPayT:'Payments',fVendT:'Vendor ledger',fPcT:'Petty cash',fCloseT:'Mahana closing',fRepT:'Finance reports',fAiT:'AI finance check',fApprT:'Payment approvals',fSetT:'Finance settings',
+fsReady:'Approved',fsAppr:'Approval baqi',fsPaid:'Paid',fsRej:'Rejected',fsDue:'Baqi',fsClear:'Saaf',fLateD:n=>`${n} din late`,fInD:n=>`${n} din mein`,fToday:'Aaj',fPart:'kuch paid',
+fk_po:'Purchase order',fk_bill:'Utility bill',fk_pay:'Tankhwah',fk_vb:'Vendor bill',fk_tr:'Travel',fk_tra:'Travel advance',fk_man:'Doosri payment',
+fpf_due:'Dena hai',fpf_late:'Late',fpf_approval:'Approval',fpf_paid:'History',fManNew:'Payment record karein',fGone:'Yeh pehle hi ho chuka',
+fAmtDue:'Dena hai',fBalDue:'Baqi raqam',fDueOn:'Aakhri tareekh',fApprBy:(n,d)=>`${n} ne ${d} ko approve kiya`,fWaitAppr:(a,n)=>`${a} ${n} ne approval ke liye bheja. Management approve kare to payment hogi.`,
+fReject:'Reject',fApprove:'Approve',fPayTo:'Kis ko',fCat:'Qism',fFor:'Kis cheez ki',fForPh:'Masalan December ka kiraya',fPayDate:'Payment ki tareekh',fMethod:'Tareeqa',fRef:'Reference / cheque no.',fRefPh:'Bank ref, cheque ya transaction no.',
+fProof:'Saboot (raseed, slip)',fAddProof:'Photo lagayein',fLimHint:a=>`${a} se upar payment pehle Management approve karegi.`,fConfirmPay:'Payment confirm karein',fSendAppr:'Approval ke liye bhejein',
+fOpenPo:'Purchase order kholein',fOpenVend:'Vendor ledger kholein',fOverBal:'Raqam baqi se zyada hai',fDupQ:(a,p,d)=>`${p} ko ${a} ki payment ${d} ko record ho chuki. Dobara karein?`,
+fSentAppr:'Management ko approval ke liye bhej diya',fPaidOk:'Payment record ho gayi',fApprOk:'Approve ho gaya',fBy:n=>`${n} ki taraf se`,fApprSub:a=>`${a} se upar payment Finance tab kare gi jab aap approve karein.`,fNoAppr:'Koi approval baqi nahi',
+fPrepBy:'Tayyar kiya',fApprL:'Approve kiya',fPaidByL:'Payment ki',fRejWhy:'Wajah',fRecvBy:'Wusool kiya',fVoucher:'Payment voucher print',fVoucherT:'Payment voucher',fInWords:'Raqam lafzon mein',fOnly:'only',
+fc_rent:'Kiraya',fc_tax:'Tax aur sarkari fees',fc_utility:'Utilities',fc_salary:'Tankhwah',fc_vendor:'Vendor',fc_travel:'Travel',fc_repair:'Marammat',fc_other:'Doosra',
+fm_bank:'Bank transfer',fm_cash:'Cash',fm_cheque:'Cheque',fm_online:'Online',
+fqPayroll:m=>`Tankhwah · ${m}`,fqStaffN:n=>`${n} staff`,fqTravelAg:'Travel agent',fqAdv:n=>`Travel advance · ${n}`,
+fPayable:'Dena hai',fVendDue:'Baqi wale vendors',fLate30:'30 din se purana',fAging:'Baqi raqam umar ke hisaab se',fAg0:'Abhi due nahi',fAg1:'1–30 din',fAg2:'31–60',fAg3:'61–90',fAg4:'90+',
+fvf_all:'Sab',fvf_due:'Baqi wale',fvf_late:'Late',fVSearch:'Vendor dhoondein',fVSub:(b,p)=>`Bill ${b} · Diya ${p}`,fNoMatch:'Koi vendor nahi mila',fNoVend:'Abhi vendor nahi. Vendor bill jorein to ledger shuru ho ga.',
+fVbNew:'Vendor bill jorein',fTermsN:n=>`${n} din credit`,fBilled:'Bill',fPaidT:'Diya',fBalance:'Baqi',fStatement:'Statement',fParticulars:'Tafseel',fDr:'Bill',fCr:'Diya',fNoTx:'Abhi koi entry nahi',fPrintSt:'Statement print',fPayVend:'Is vendor ko payment',fStatementOf:n=>`Statement of account · ${n}`,
+fBillNo:n=>`Bill #${n}`,fGrn:'maal wusool',fVendor:'Vendor',fBillNoL:'Bill / invoice no.',fBillDate:'Bill ki tareekh',fBillFor:'Bill kis cheez ka',fBillCopy:'Bill ki copy',fVbSave:'Bill save karein',fDupBill:'Is vendor ka yeh bill number pehle se hai',fDupAmtQ:(a,n)=>`Is vendor ka ${a} ka bill (#${n}) 10 din ke andar pehle se hai. Phir bhi save karein?`,fVbOk:'Bill ledger mein jur gaya',
+fPcBal:'Dabbe mein cash',fPcIn:'Cash aaya',fPcOut:'Cash gaya',fPcCount:'Aakhri ginti',fPcLow:(b,f)=>`Cash kam hai: ${f} mein se ${b} bacha. Jald top up karein.`,fPcDiff:(a,k,d)=>`Aakhri ginti mein ${a} ${k} (${d})`,fShort:'kam',fExcess:'zyada',fPcN:n=>`${n} entries`,fPcNone:'Is mahine petty cash ki koi entry nahi',
+fPcTop:'Top up',fPcSpend:'Cash kharch',fPcCountBtn:'Cash ginein',fPcPrint:'Cash book print',fFromAcct:'company account se',fPcCounted:a=>`Cash gina: ${a}`,fPcAdj:'Ginti adjustment',fPcBook:'Petty cash book',fOpening:'Shuru ka balance',fClosingBal:'Aakhri balance',fCustodian:'Cash custodian',fCheckedBy:'Check kiya',
+fPcCountHint:b=>`Book balance ${b} hai. Dabbe ka cash gin kar total likhein.`,fPcCash:'Gina hua cash',fPcDiffNow:(a,k)=>`${a} ${k}`,fPcMatch:'Book se match',fFrom:'Paisa kahan se',fFromOther:'Doosra',fHead:'Head',fPaidTo:'Kis ko diya',fReceipt:'Raseed',fPcNeg:b=>`Dabbe mein sirf ${b} hai. Phir bhi save karein?`,
+pch_refresh:'Chai aur refreshment',pch_stationery:'Stationery',pch_transport:'Local transport',pch_repair:'Chhoti marammat',pch_courier:'Courier',pch_cleaning:'Safai',pch_misc:'Mutafarriq',
+fBudgetL:'Budget',fUsed:'Budget istemal',fOverN:'Budget se upar',fLeft:'Bacha',fItems:'Items',fClosedM:'Mahina band',fLastM:'Pichla mahina',fCopyLast:'Pichle mahine se copy',fBudNote:'Kharch = approved expenses + payments + petty cash, department ke hisaab se.',fBudEdit:'Budget badlein',fBudSet:'Budget set karein',fNoLast:'Pichle mahine budget nahi',
+fsrc_exp:'Expenses',fsrc_po:'Purchase orders',fsrc_bill:'Utility bills',fsrc_pay:'Tankhwah',fsrc_vb:'Vendor bills',fsrc_tr:'Travel',fsrc_tra:'Travel advances',fsrc_man:'Doosri payments',fsrc_pc:'Petty cash',fsExp:'Expense',fUnassigned:'Bina department',
+fOpenItems:'Khule kaam',fPayCount:'Payments',fChecklist:'Closing checklist',fckOpen:n=>`${n} baqi`,fckOk:'Ho gaya',
+fck_exp:'Expenses approve',fck_appr:'Payment approvals mukammal',fck_req:'Fund requests ka faisla',fck_pay:'Tankhwah di gayi',fck_bill:'Utility bills diye',fck_po:'Wusool POs ki payment',fck_vb:'Due vendor bills diye',fck_pc:'Petty cash gina',fck_bud:'Budget set',
+fckNa_pay:'Is mahine payroll final nahi hua',fckNa_pc:'Petty cash istemal nahi hua',fckNa_bud:'Is mahine ka budget nahi',fckNa_exp:'',fckNa_appr:'',fckNa_req:'',fckNa_bill:'',fckNa_po:'',fckNa_vb:'',
+fSpendBy:'Kharch qism ke hisaab se',fIsClosed:m=>`${m} band hai. Is mahine ki entries lock hain.`,fReopen:'Mahina dobara kholein',fCloseBtn:m=>`${m} band karein`,fCloseWho:'Sirf Finance Head mahina band kar sakta hai.',fCloseRep:'Closing report print',fClosedHist:'Band mahine',fClosedBy:(n,d)=>`${n} ne band kiya · ${d}`,
+fCloseWarn:n=>`Checklist ke ${n} kaam abhi baqi hain. Phir bhi mahina band karein?`,fReopenQ:m=>`${m} dobara kholein? Is ki entries phir ho sakein gi.`,fReopenOk:'Mahina dobara khul gaya',fCloseRepT:'Mahana closing report',fSpendByDept:'Department ke hisaab se kharch',fVar:'Farq',fTotal:'Total',fPaymentsM:'Di gayi payments',fFinHead:'Finance Head',fCEO:'CEO',
+fLimL:'Is raqam se upar Management approval (Rs)',fLimS:'Is se upar ki payment Admin Head / owner approve kare ga. 0 = approval nahi.',fTermsL:'Vendor credit (din)',fTermsS:'Vendor bills aur POs ki due date ke liye.',fFloatL:'Petty cash float (Rs)',fFloatS:'Dabba is ke chauthai se kam ho to warning.',fMore:'Aur settings',
+fPaymentsN:'Di gayi payments',fOutstanding:'Baqi',fRepNote:(e,p,d)=>`Expenses ${e} · Petty cash ${p} · Seedhi payments ${d}`,fOfBud:(p,b)=>`${b} ka ${p}%`,fTopPayees:'Sab se zyada kis ko diya',fNPay:n=>`${n} payment`,fByMethod:'Payment ke tareeqe',fOutBy:'Baqi qism ke hisaab se',
+ffOver:(d,p,a)=>`${d} ne budget ka ${p}% kharch kiya (${a} upar)`,ffLate:(n,a)=>`${n} payments late, kul ${a}`,ffDup:(v,a,x,y)=>`Shayad dohra bill: ${v} ${a} (#${x} aur #${y})`,ffCashNoProof:(n,a,p)=>`${n}: ${p} ko ${a} cash, raseed nahi`,ffSplit:(p,n,a,l)=>`${p}: ek din mein ${n} payments kul ${a}, approval hadd ${l} se upar`,ffApprOld:(n,a,d)=>`${n} (${a}) ${d} din se approval ke intezar mein`,
+rp_fin:'Finance'});
 
 boot();
 })();
