@@ -946,7 +946,7 @@ const isFinHead=()=>me&&me.role==='fin';
 const hasFin=()=>members.some(m=>m.role==='fin'&&m.active!==false);
 const hasAdmin=()=>members.some(m=>m.role==='admin'&&m.active!==false);
 const isTop=()=>canManage()||isFin()||isExec();
-const canBills=()=>isFin()||(canManage()&&!hasFin());
+const canBills=()=>isFin()||canManage();
 const canClose=()=>isFinHead()||(canManage()&&!hasFin());
 const canCoFunds=()=>isFinHead()||(canManage()&&!hasFin());
 
@@ -3482,7 +3482,7 @@ function expView(){
 const advLeft=a=>Math.max(0,(+a.amt||0)-(Array.isArray(a.rec)?a.rec.reduce((s,r)=>s+(+r.amt||0),0):0));
 function billsView(){
   const list=bills.map(b=>({b,d:billDue(b)})).sort((a,b)=>(a.d?a.d.days:999)-(b.d?b.d.days:999));
-  const row=({b,d})=>`<div class="row"><div class="mid" ${canManage()?`data-billedit="${esc(b.id)}" style="cursor:pointer"`:''}><b>${esc(b.name)}</b><small>${b.kind==='renewal'?t('renewal'):t('monthly')}${b.dept?' · '+esc(b.dept):''}${b.vendor?' · '+esc(vendorName(b.vendor)):''}${b.amt?' · ~'+fmt(b.amt):''}</small><small style="display:block;color:${d&&!d.paid&&d.days<0?'var(--red)':d&&!d.paid&&d.days<=5?'#8A5A00':'var(--muted)'}">${d?(d.paid?'✓ '+t('paidMonth'):esc(t('dueIn',d.days))+' · '+esc(d.date)):''}</small></div>${canManage()&&d&&!d.paid?`<button class="btn sm gold" data-pay="${esc(b.id)}">${t('payBill')}</button>`:''}</div>`;
+  const row=({b,d})=>`<div class="row"><div class="mid" ${canManage()?`data-billedit="${esc(b.id)}" style="cursor:pointer"`:''}><b>${esc(b.name)}</b><small>${b.kind==='renewal'?t('renewal'):t('monthly')}${b.dept?' · '+esc(b.dept):''}${b.vendor?' · '+esc(vendorName(b.vendor)):''}${b.amt?' · ~'+fmt(b.amt):''}</small><small style="display:block;color:${d&&!d.paid&&d.days<0?'var(--red)':d&&!d.paid&&d.days<=5?'#8A5A00':'var(--muted)'}">${d?(d.paid?'✓ '+t('paidMonth'):esc(t('dueIn',d.days))+' · '+esc(d.date)):''}</small></div>${canManage()&&!hasFin()&&d&&!d.paid?`<button class="btn sm gold" data-pay="${esc(b.id)}">${t('payBill')}</button>`:''}</div>`;
   return `${canManage()?`<button class="btn pri full" id="addBill" style="margin-bottom:12px">➕ ${t('addBill')}</button>`:''}
    <h3>${t('monthly')}</h3><div class="card">${list.filter(x=>x.b.kind!=='renewal').map(row).join('')||`<div class="empty">${t('noBills')}</div>`}</div>
    <h3>${t('renewal')}</h3><div class="card">${list.filter(x=>x.b.kind==='renewal').map(row).join('')||`<div class="empty">—</div>`}</div>`;
@@ -3928,7 +3928,7 @@ async function empFileSheet(uid,self){
         const nf={designation:v('fDes')||'',doj:v('fDoj')||'',probEnd:v('fPrb')||'',contractEnd:v('fCtr')||'',phone:v('fPh')||'',machineId:(v('fMid')||'').trim(),emName:v('fEmN')||'',emPhone:v('fEmP')||'',uid,updatedAt:Date.now(),updatedBy:user.uid};
         try{ if(!f.empId) nf.empId=await nextEmpId(); else nf.empId=f.empId;
           await C.collection('hrfiles').doc(uid).set({...f,...nf});
-          if(canEditSecure){ const ns={cnic:v('sCnic')||'',cnicExp:v('sCx')||'',dob:v('sDob')||'',address:v('sAddr')||'',bank:v('sBank')||'',iban:v('sIban')||'',basic:Math.round(+v('sBasic')||0),allow:Math.round(+v('sAllow')||0),uid,updatedAt:Date.now(),updatedBy:user.uid}; await C.collection('hrsecure').doc(uid).set(ns); if(R0(sec.basic)+R0(sec.allow)!==ns.basic+ns.allow) audit('salary',uid,'Salary '+fmt(R0(sec.basic)+R0(sec.allow))+' → '+fmt(ns.basic+ns.allow)); else audit('hrfile',uid,'HR file updated'); sec=ns; }
+          if(canEditSecure){ const ns={cnic:v('sCnic')||'',cnicExp:v('sCx')||'',dob:v('sDob')||'',address:v('sAddr')||'',bank:v('sBank')||'',iban:v('sIban')||'',basic:Math.round(+v('sBasic')||0),allow:Math.round(+v('sAllow')||0),uid,updatedAt:Date.now(),updatedBy:user.uid}; await C.collection('hrsecure').doc(uid).set(ns,{merge:true}); if(R0(sec.basic)+R0(sec.allow)!==ns.basic+ns.allow) audit('salary',uid,'Salary '+fmt(R0(sec.basic)+R0(sec.allow))+' → '+fmt(ns.basic+ns.allow)); else audit('hrfile',uid,'HR file updated'); sec=ns; }
           f={...f,...nf}; logAct('hrfile',m.name,0); toast(t('saved')); sh.innerHTML=draw(); bindF();
         }catch(e){ console.error(e); toast(t('noPerm')); } };
       const df=sh.querySelector('#dF'); if(df) df.onchange=async e=>{ const fl=e.target.files[0]; if(!fl) return; const data=await shrink(fl,1100);
