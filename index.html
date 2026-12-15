@@ -4418,7 +4418,7 @@ function printPO(r){
    <script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close();
 }
 /* ===== Security: visitor register + incident reports ===== */
-const SEC_RX=/secur|guard|safety/i;
+const SEC_RX=/secur|guard/i;
 const isSec=()=>!!(me&&SEC_RX.test(me.dept||''));
 const secMgr=()=>canA('sec')||(isSec()&&['hod','sup'].includes(me.role));
 const canSecDesk=()=>canA('sec')||isSec();
